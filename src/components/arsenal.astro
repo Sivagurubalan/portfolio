@@ -78,41 +78,58 @@ const domains = [
 ];
 ---
 
-<section id="stack" class="py-16 md:py-24 border-t border-white/[0.08] text-[var(--white)]">
+<section id="stack" class="domain-section relative py-16 md:py-24 border-t border-white/[0.08] text-[var(--white)] overflow-x-clip">
+  <!-- Subtle Scroll-Parallax Ambient Depth Wash -->
+  <div
+    data-stack-parallax
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-12 right-1/4 w-[520px] h-[340px] rounded-full bg-[var(--sec)]/[0.055] blur-[120px] -z-10 will-change-transform"
+  ></div>
+
   <!-- Editorial Opening Header -->
-  <div data-reveal="up" class="max-w-3xl space-y-4 mb-12 md:mb-16">
-    <p class="font-mono text-[11px] uppercase tracking-[0.34em] text-[var(--sec-2)]">
+  <div data-stack-head class="stack-head max-w-3xl space-y-4 mb-12 md:mb-16">
+    <p class="stack-head-item font-mono text-[11px] uppercase tracking-[0.34em] text-[var(--sec-2)]" style="--hd: 0ms">
       The Technology Universe · Skills, AI Tools &amp; Knowledge
     </p>
-    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-white text-balance">
+    <h2 class="stack-head-item text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1] text-white text-balance" style="--hd: 90ms">
       Beyond writing code.
       <span class="block text-white/60 mt-1">Understanding how things work.</span>
     </h2>
-    <p class="text-sm sm:text-base leading-relaxed text-[var(--white-icon)] max-w-2xl">
+    <p class="stack-head-item text-sm sm:text-base leading-relaxed text-[var(--white-icon)] max-w-2xl" style="--hd: 180ms">
       Four connected engineering disciplines grounded in real builds, hardware prototypes, and production software — only what I can actually explain and demonstrate.
     </p>
   </div>
 
-  <!-- 4 Technical Domain Scenes (Clean Architectural Layout, Zero Generic Card Noise) -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-14 md:mb-18">
+  <!-- 4 Technical Domain Scenes (Cinematic Directional 3D Arrival + Cursor Lighting) -->
+  <div class="domain-grid grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-14 md:mb-18">
     {
-      domains.map((domain, index) => (
+      domains.map((domain, index) => {
+        const isRight = index % 2 === 1;
+        return (
         <article
-          data-reveal="card"
-          data-tilt
-          data-tilt-max="4"
-          style={`--reveal-delay: ${index * 80}ms; --dom-accent: ${domain.accent};`}
-          class="domain-scene tilt-card group relative rounded-2xl border border-white/10 bg-[#14151c]/90 p-6 sm:p-8 flex flex-col gap-5 overflow-hidden hover:border-white/25"
+          data-domain-card
+          data-dir={isRight ? "right" : "left"}
+          style={`--dom-delay: ${index * 115}ms; --dom-accent: ${domain.accent};`}
+          class="domain-scene group relative rounded-2xl border border-white/10 bg-[#14151c]/92 p-6 sm:p-8 flex flex-col gap-5 overflow-hidden"
         >
+          <!-- Animated Border Illumination Layer -->
+          <div class="domain-border pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
+
+          <!-- Cursor-Following Soft Radial Spotlight -->
+          <div class="domain-spotlight pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
+
+          <!-- One-Pass Diagonal Metallic Light Sweep -->
+          <div class="domain-sweep pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
           <!-- Subtle Domain Lighting Accent -->
           <div
-            class="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full blur-[90px] opacity-20 group-hover:opacity-35 transition-opacity duration-500"
+            class="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full blur-[90px] opacity-15 group-hover:opacity-30 transition-opacity duration-500"
             style={`background: ${domain.accent};`}
             aria-hidden="true"
           ></div>
 
           <!-- Header Row -->
-          <div class="relative z-10 flex items-start justify-between gap-4">
+          <div class="domain-depth-sm relative z-10 flex items-start justify-between gap-4">
             <div class="space-y-1.5">
               <p class="font-mono text-[10px] uppercase tracking-[0.28em]" style={`color: ${domain.accent};`}>
                 {domain.eyebrow}
@@ -121,13 +138,13 @@ const domains = [
                 {domain.title}
               </h3>
             </div>
-            <span class="font-mono text-2xl font-semibold text-white/15 group-hover:text-white/30 transition-colors">
+            <span class="font-mono text-2xl font-semibold text-white/15 group-hover:text-white/35 transition-colors duration-300">
               {domain.num}
             </span>
           </div>
 
           <!-- Custom Animated Architectural Schematic per Domain -->
-          <div class="relative z-10 rounded-xl border border-white/[0.08] bg-[#0c0d12]/90 overflow-hidden h-36 sm:h-40 flex items-center justify-center">
+          <div class="domain-depth-md relative z-10 rounded-xl border border-white/[0.08] bg-[#0c0d12]/92 overflow-hidden h-36 sm:h-40 flex items-center justify-center transition-colors duration-300 group-hover:border-white/15">
             {domain.id === "software" && (
               <svg viewBox="0 0 460 140" class="w-full h-full" aria-hidden="true">
                 <g stroke="rgba(168,85,247,0.35)" stroke-width="1.5" fill="none">
@@ -220,19 +237,20 @@ const domains = [
           <!-- Grounded Tech Pills -->
           <div class="relative z-10 mt-auto pt-3 border-t border-white/[0.08] flex flex-wrap gap-1.5">
             {domain.tech.map((item) => (
-              <span class="rounded-md border border-white/10 bg-[#121318] px-2.5 py-1 text-[11px] font-medium text-white/80">
+              <span class="rounded-md border border-white/10 bg-[#121318] px-2.5 py-1 text-[11px] font-medium text-white/80 transition-colors duration-200 group-hover:border-white/20">
                 {item}
               </span>
             ))}
           </div>
         </article>
-      ))
+        );
+      })
     }
   </div>
 
   <!-- Authentic Technical Ecosystem Matrix (straight from site.ts) -->
-  <div data-reveal="up" class="mb-12">
-    <div class="flex items-center justify-between gap-4 mb-5">
+  <div class="mb-12">
+    <div data-reveal="up" class="flex items-center justify-between gap-4 mb-5">
       <h3 class="text-lg sm:text-xl font-semibold text-white tracking-tight">
         Technical Ecosystem
       </h3>
@@ -241,8 +259,12 @@ const domains = [
       </span>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-      {site.arsenal.map((group) => (
-        <div class="rounded-xl border border-white/10 bg-[#14151c]/80 p-4 space-y-2.5 hover:border-[var(--sec)]/35 transition-colors">
+      {site.arsenal.map((group, gi) => (
+        <div
+          data-eco-card
+          style={`--eco-delay: ${gi * 75}ms;`}
+          class="eco-card rounded-xl border border-white/10 bg-[#14151c]/85 p-4 space-y-2.5 hover:border-[var(--sec)]/45"
+        >
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--sec-2)]">
             {group.title}
           </p>
@@ -273,7 +295,265 @@ const domains = [
   </div>
 </section>
 
+<script>
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const head = document.querySelector<HTMLElement>("[data-stack-head]");
+  const domainCards = Array.from(document.querySelectorAll<HTMLElement>("[data-domain-card]"));
+  const ecoCards = Array.from(document.querySelectorAll<HTMLElement>("[data-eco-card]"));
+  const parallaxBg = document.querySelector<HTMLElement>("[data-stack-parallax]");
+  const section = document.getElementById("stack");
+
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    head?.classList.add("is-visible");
+    domainCards.forEach((c) => c.classList.add("is-visible"));
+    ecoCards.forEach((c) => c.classList.add("is-visible"));
+  } else {
+    const onceObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            onceObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -48px 0px" }
+    );
+
+    if (head) onceObserver.observe(head);
+    domainCards.forEach((c) => onceObserver.observe(c));
+    ecoCards.forEach((c) => onceObserver.observe(c));
+  }
+
+  // Smooth cursor-reactive 3D tilt + spotlight (desktop fine pointers only)
+  if (!prefersReduced && canHover) {
+    domainCards.forEach((card) => {
+      let rafId = 0;
+      const maxTilt = 5;
+
+      card.addEventListener("pointermove", (e) => {
+        if (!card.classList.contains("is-visible")) return;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotY = (px - 0.5) * maxTilt * 2;
+          const rotX = (0.5 - py) * maxTilt * 2;
+
+          card.style.setProperty("--mx", `${(px * 100).toFixed(2)}%`);
+          card.style.setProperty("--my", `${(py * 100).toFixed(2)}%`);
+          card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(0, -6px, 8px)`;
+        });
+      });
+
+      card.addEventListener("pointerenter", () => {
+        card.classList.add("is-hovering");
+      });
+
+      card.addEventListener("pointerleave", () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        card.classList.remove("is-hovering");
+        card.style.transform = "";
+      });
+    });
+
+    // Subtle scroll-linked parallax on ambient depth wash
+    if (parallaxBg && section) {
+      let scrollRaf = 0;
+      const updateParallax = () => {
+        const rect = section.getBoundingClientRect();
+        const progress = Math.max(-1, Math.min(1, rect.top / window.innerHeight));
+        parallaxBg.style.transform = `translate3d(${(progress * -24).toFixed(1)}px, ${(progress * 42).toFixed(1)}px, 0)`;
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollRaf) return;
+          scrollRaf = requestAnimationFrame(() => {
+            updateParallax();
+            scrollRaf = 0;
+          });
+        },
+        { passive: true }
+      );
+      updateParallax();
+    }
+  }
+</script>
+
 <style is:global>
+  .domain-grid {
+    perspective: 1400px;
+  }
+
+  /* Staggered Section Header Arrival */
+  .stack-head-item {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(5px);
+    transition:
+      opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--hd, 0ms);
+  }
+
+  .stack-head.is-visible .stack-head-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+
+  /* Cinematic Directional 3D Knowledge Card Entrance */
+  .domain-scene {
+    opacity: 0;
+    filter: blur(7px);
+    transform-style: preserve-3d;
+    transform-origin: center bottom;
+    transform:
+      perspective(1200px)
+      translate3d(-26px, 50px, -36px)
+      rotateX(10deg)
+      rotateY(5deg)
+      scale(0.95);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+    transition:
+      opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
+      transform 0.96s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
+      filter 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
+      border-color 0.35s ease,
+      box-shadow 0.45s ease;
+    will-change: transform, opacity, filter;
+  }
+
+  .domain-scene[data-dir="right"] {
+    transform:
+      perspective(1200px)
+      translate3d(26px, 50px, -36px)
+      rotateX(10deg)
+      rotateY(-5deg)
+      scale(0.95);
+  }
+
+  .domain-scene.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+    box-shadow:
+      0 14px 36px -14px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Snappy tracking while actively tilting */
+  .domain-scene.is-visible.is-hovering {
+    transition:
+      transform 0.1s linear,
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
+    box-shadow:
+      0 28px 64px -18px rgba(0, 0, 0, 0.85),
+      0 0 34px -14px var(--dom-accent, rgba(168, 85, 247, 0.4)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Soft Cursor-Following Spotlight */
+  .domain-spotlight {
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--dom-accent, #a855f7) 18%, transparent),
+      transparent 68%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  .domain-scene.is-hovering .domain-spotlight,
+  .domain-scene:hover .domain-spotlight {
+    opacity: 1;
+  }
+
+  /* Subtle Illuminated Border Rim */
+  .domain-border {
+    border: 1px solid transparent;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--dom-accent, #a855f7) 55%, rgba(255, 255, 255, 0.25)),
+      transparent 65%
+    ) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .domain-scene.is-hovering .domain-border,
+  .domain-scene:hover .domain-border {
+    opacity: 1;
+  }
+
+  /* One-pass Diagonal Light Sweep on Arrival & Hover */
+  .domain-sweep {
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.08) 48%,
+      color-mix(in srgb, var(--dom-accent, #a855f7) 14%, transparent) 52%,
+      transparent 68%
+    );
+    transform: translate3d(-120%, 0, 0);
+  }
+
+  .domain-scene.is-visible .domain-sweep {
+    animation: domainSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--dom-delay, 0ms) + 320ms) 1 both;
+  }
+
+  @keyframes domainSweep {
+    from { transform: translate3d(-120%, 0, 0); }
+    to { transform: translate3d(120%, 0, 0); }
+  }
+
+  /* Layered Inner Depth */
+  .domain-depth-sm {
+    transform: translateZ(14px);
+  }
+
+  .domain-depth-md {
+    transform: translateZ(20px);
+  }
+
+  /* Touch-friendly mobile press feedback */
+  @media (hover: none) {
+    .domain-scene:active {
+      transform: scale(0.985);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+  }
+
+  /* Staggered Technical Ecosystem Cards */
+  .eco-card {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 24px, 0) rotateX(6deg) scale(0.97);
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--eco-delay, 0ms),
+      transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--eco-delay, 0ms),
+      border-color 0.25s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .eco-card.is-visible {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+
+  .eco-card.is-visible:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.7);
+  }
+
   .dom-flow {
     animation: domDash 14s linear infinite;
   }
@@ -294,6 +574,15 @@ const domains = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .stack-head-item,
+    .domain-scene,
+    .eco-card {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    .domain-sweep,
     .dom-flow,
     .dom-pulse {
       animation: none !important;
