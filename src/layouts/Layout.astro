@@ -51,9 +51,9 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       sameAs: [site.githubUrl, site.linkedinUrl].filter(Boolean),
     })} />
   </head>
-  <body class="relative bg-[--background] pt-14 md:pt-20 pb-28 px-5 sm:px-8 text-[var(--white)] selection:bg-[var(--sec)] selection:text-[#0d0e12] overflow-x-hidden min-h-screen">
+  <body class="relative bg-[--background] pt-14 md:pt-20 pb-28 px-5 sm:px-8 lg:px-12 text-[var(--white)] selection:bg-[var(--sec)] selection:text-[#0d0e12] overflow-x-hidden min-h-screen">
     <!-- Magic UI Signature Top Flickering Grid Backdrop -->
-    <div class="pointer-events-none fixed inset-x-0 top-0 h-[180px] z-0 overflow-hidden" aria-hidden="true">
+    <div class="pointer-events-none fixed inset-x-0 top-0 h-[220px] z-0 overflow-hidden" aria-hidden="true">
       <FlickeringGrid
         client:load
         squareSize={2.5}
@@ -66,7 +66,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       />
     </div>
 
-    <div class="relative z-10 max-w-3xl mx-auto">
+    <div class="relative z-10 w-full max-w-6xl mx-auto">
       <slot />
     </div>
 

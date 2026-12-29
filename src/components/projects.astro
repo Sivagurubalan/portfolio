@@ -27,9 +27,9 @@ const chapterGlows = [
     <div class="pointer-events-none absolute inset-0 -z-10 cine-backdrop" aria-hidden="true"></div>
     <div class="pointer-events-none absolute inset-0 -z-10 cine-stars" aria-hidden="true"></div>
 
-    <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 md:px-10">
+    <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
       <!-- Opening Reel Header -->
-      <header class="cine-header flex flex-col items-center text-center gap-5 mb-16 md:mb-24" data-cine-reveal>
+      <header class="cine-header flex flex-col items-center text-center gap-5 mb-14 md:mb-20" data-cine-reveal>
         <div class="flex items-center gap-3 w-full max-w-md">
           <span class="flex-1 h-px bg-gradient-to-r from-transparent to-white/20"></span>
           <span class="font-mono text-[11px] uppercase tracking-[0.38em] text-[var(--sec-2)]">
@@ -70,7 +70,7 @@ const chapterGlows = [
       </header>
 
       <!-- Alternating Cinematic Project Chapters -->
-      <div class="space-y-24 md:space-y-36" id="cine-chapters">
+      <div class="space-y-20 md:space-y-28" id="cine-chapters">
         {
           allProjects.map((project, index) => {
             const isEven = index % 2 === 1;
@@ -375,12 +375,12 @@ const chapterGlows = [
 </script>
 
 <style is:global>
-  /* Full-width cinema break-out inside narrow editorial layout */
+  /* Spacious cinema section backdrop */
   .cine-bleed {
     position: relative;
     width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .cine-backdrop {
