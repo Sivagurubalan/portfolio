@@ -117,12 +117,16 @@ export default function MagicDock({
   let idx = 0;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 bottom-3 sm:bottom-4 z-[100] flex justify-center px-2 sm:px-3">
       <nav
         aria-label="Floating Dock Navigation"
-        onMouseMove={(e) => setMouseX(e.clientX)}
+        onMouseMove={(e) => {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            setMouseX(e.clientX);
+          }
+        }}
         onMouseLeave={() => setMouseX(null)}
-        className="pointer-events-auto flex items-end gap-1.5 sm:gap-2 rounded-full border border-white/12 bg-[#16171f]/85 backdrop-blur-2xl px-2.5 sm:px-3 py-2 shadow-[0_14px_45px_rgba(0,0,0,0.75),0_0_24px_rgba(168,85,247,0.14)]"
+        className="pointer-events-auto flex items-end gap-1 sm:gap-2 max-w-[calc(100vw-1rem)] rounded-full border border-white/12 bg-[#16171f]/88 backdrop-blur-2xl px-2 sm:px-3 py-1.5 sm:py-2 shadow-[0_14px_45px_rgba(0,0,0,0.75),0_0_24px_rgba(168,85,247,0.14)]"
       >
         {navItems.map((item) => {
           const i = idx++;
@@ -140,10 +144,10 @@ export default function MagicDock({
                 transformOrigin: "bottom center",
                 transition: "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)",
               }}
-              className="group relative flex items-center justify-center size-10 rounded-full border border-white/10 bg-[#1e1f29]/90 text-white/75 hover:text-[var(--sec-2)] hover:border-[var(--sec)]/60 hover:bg-[#252736] transition-colors"
+              className="group relative flex items-center justify-center size-9 sm:size-10 rounded-full border border-white/10 bg-[#1e1f29]/90 text-white/75 hover:text-[var(--sec-2)] hover:border-[var(--sec)]/60 hover:bg-[#252736] transition-colors shrink-0"
             >
               <DockSvg icon={item.icon} />
-              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-white/10 bg-[#121316] px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
+              <span className="hidden sm:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-white/10 bg-[#121316] px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
                 {item.label}
               </span>
             </a>
@@ -170,10 +174,10 @@ export default function MagicDock({
                 transformOrigin: "bottom center",
                 transition: "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)",
               }}
-              className="group relative flex items-center justify-center size-10 rounded-full border border-white/10 bg-[#1e1f29]/90 text-white/75 hover:text-[var(--sec-2)] hover:border-[var(--sec)]/60 hover:bg-[#252736] transition-colors"
+              className="group relative flex items-center justify-center size-9 sm:size-10 rounded-full border border-white/10 bg-[#1e1f29]/90 text-white/75 hover:text-[var(--sec-2)] hover:border-[var(--sec)]/60 hover:bg-[#252736] transition-colors shrink-0"
             >
               <DockSvg icon={item.icon} />
-              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-white/10 bg-[#121316] px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
+              <span className="hidden sm:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-white/10 bg-[#121316] px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
                 {item.label}
               </span>
             </a>

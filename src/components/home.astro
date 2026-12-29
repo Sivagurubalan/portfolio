@@ -4,10 +4,10 @@ import { site } from "@/data/site";
 const { hero } = site;
 ---
 
-<section class="pb-12 pt-4" id="home">
-  <div class="flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-10">
+<section class="pb-12 pt-2 sm:pt-6" id="home">
+  <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-7 sm:gap-10 lg:gap-14">
     <!-- Left Column: Crisp Editorial Intro -->
-    <div class="flex-1 min-w-0 space-y-4">
+    <div class="flex-1 min-w-0 space-y-4 text-center sm:text-left">
       <div
         class="hero-enter inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#181920]/90 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--sec-2)]"
         style="--hero-delay: 20ms"
@@ -20,33 +20,33 @@ const { hero } = site;
       </div>
 
       <h1
-        class="hero-enter text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-[1.12] text-white text-balance"
+        class="hero-enter text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12] text-white text-balance"
         style="--hero-delay: 90ms"
       >
         Hi, I&apos;m <span class="shiny-sec">{site.firstName}</span>
       </h1>
 
       <p
-        class="hero-enter text-sm sm:text-base md:text-lg leading-relaxed text-[var(--white-icon)] max-w-2xl"
+        class="hero-enter text-sm sm:text-base md:text-lg leading-relaxed text-[var(--white-icon)] max-w-2xl mx-auto sm:mx-0"
         style="--hero-delay: 160ms"
       >
         {hero.subheadline}
       </p>
 
       <div
-        class="hero-enter flex flex-wrap items-center gap-2.5 pt-1"
+        class="hero-enter flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center sm:justify-start gap-2.5 pt-2"
         style="--hero-delay: 230ms"
       >
         <a
           href="#work"
-          class="inline-flex items-center gap-1.5 rounded-full bg-[var(--sec)] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0d0e12] transition duration-200 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_20px_rgba(168,85,247,0.35)]"
+          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--sec)] px-5 py-2.5 text-sm font-semibold text-[#0d0e12] transition duration-200 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_20px_rgba(168,85,247,0.35)]"
         >
           View Projects
           <span aria-hidden="true">↗</span>
         </a>
         <a
           href="#stack"
-          class="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#181920] px-5 py-2.5 text-xs sm:text-sm font-medium text-[var(--white)] transition duration-200 hover:border-[var(--sec)]/60 hover:-translate-y-0.5"
+          class="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/12 bg-[#181920] px-5 py-2.5 text-sm font-medium text-[var(--white)] transition duration-200 hover:border-[var(--sec)]/60 hover:-translate-y-0.5"
         >
           Play with Tech Stack
         </a>
