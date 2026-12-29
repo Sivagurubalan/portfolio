@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="100%" height="380" role="img" aria-label="Animated 3D Tech Stack, AI Tools, AI Knowledge and Robotics Showcase">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b1c26"/>
+      <stop offset="100%" stop-color="#121318"/>
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.45"/>
+    </linearGradient>
+    <style>
+      .t-head { font-family: 'Segoe UI', -apple-system, sans-serif; font-weight: 700; font-size: 16px; fill: #ffffff; }
+      .t-eyebrow { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 10px; letter-spacing: 0.2em; fill: #c084fc; }
+      .t-pill { font-family: 'Segoe UI', -apple-system, sans-serif; font-size: 12px; font-weight: 500; fill: #f3f4f6; }
+      .c1 { animation: lev1 5.0s ease-in-out infinite; }
+      .c2 { animation: lev2 5.8s ease-in-out infinite; }
+      .c3 { animation: lev3 5.3s ease-in-out infinite; }
+      .c4 { animation: lev4 6.1s ease-in-out infinite; }
+      .pdot { animation: glowDot 2.8s ease-in-out infinite; }
+      @keyframes lev1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+      @keyframes lev2 { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(6px); } }
+      @keyframes lev3 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+      @keyframes lev4 { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(5px); } }
+      @keyframes glowDot { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect width="1120" height="380" rx="22" fill="#0f1015"/>
+  <rect x="0.75" y="0.75" width="1118.5" height="378.5" rx="21.25" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Subtle Dot Matrix -->
+  <g fill="rgba(168,85,247,0.14)">
+    <circle cx="80" cy="40" r="1.5"/><circle cx="240" cy="40" r="1.5"/><circle cx="400" cy="40" r="1.5"/><circle cx="560" cy="40" r="1.5"/><circle cx="720" cy="40" r="1.5"/><circle cx="880" cy="40" r="1.5"/><circle cx="1040" cy="40" r="1.5"/>
+    <circle cx="80" cy="340" r="1.5"/><circle cx="240" cy="340" r="1.5"/><circle cx="400" cy="340" r="1.5"/><circle cx="560" cy="340" r="1.5"/><circle cx="720" cy="340" r="1.5"/><circle cx="880" cy="340" r="1.5"/><circle cx="1040" cy="340" r="1.5"/>
+  </g>
+
+  <!-- Header -->
+  <text x="560" y="42" text-anchor="middle" class="t-eyebrow">INTERACTIVE 3D ENGINEERING ARSENAL</text>
+
+  <!-- CARD 1: TECH STACK -->
+  <g class="c1" transform="translate(28, 72)">
+    <!-- 3D Depth Shadow Plate -->
+    <rect x="8" y="10" width="248" height="266" rx="18" fill="#a855f7" fill-opacity="0.09"/>
+    <rect x="0" y="0" width="248" height="266" rx="18" fill="url(#cardGrad)" stroke="url(#borderGlow)" stroke-width="1.3"/>
+    <text x="20" y="30" class="t-eyebrow">01 · CORE</text>
+    <text x="20" y="54" class="t-head">Tech Stack</text>
+
+    <g transform="translate(18, 74)">
+      <rect x="0" y="0" width="100" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="16" r="4" fill="#c084fc" class="pdot"/><text x="25" y="20" class="t-pill">Python</text>
+
+      <rect x="110" y="0" width="102" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="124" cy="16" r="4" fill="#60a5fa" class="pdot"/><text x="135" y="20" class="t-pill">TypeScript</text>
+
+      <rect x="0" y="42" width="100" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="58" r="4" fill="#38bdf8" class="pdot"/><text x="25" y="62" class="t-pill">React 19</text>
+
+      <rect x="110" y="42" width="102" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="124" cy="58" r="4" fill="#a855f7" class="pdot"/><text x="135" y="62" class="t-pill">Astro</text>
+
+      <rect x="0" y="84" width="108" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="100" r="4" fill="#2dd4bf" class="pdot"/><text x="25" y="104" class="t-pill">TailwindCSS</text>
+
+      <rect x="118" y="84" width="94" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="132" cy="100" r="4" fill="#34d399" class="pdot"/><text x="143" y="104" class="t-pill">FastAPI</text>
+
+      <rect x="0" y="126" width="96" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="142" r="4" fill="#818cf8" class="pdot"/><text x="25" y="146" class="t-pill">C / C++</text>
+
+      <rect x="106" y="126" width="106" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="120" cy="142" r="4" fill="#60a5fa" class="pdot"/><text x="131" y="146" class="t-pill">Docker / Git</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: AI TOOLS -->
+  <g class="c2" transform="translate(300, 72)">
+    <rect x="8" y="10" width="248" height="266" rx="18" fill="#c084fc" fill-opacity="0.09"/>
+    <rect x="0" y="0" width="248" height="266" rx="18" fill="url(#cardGrad)" stroke="url(#borderGlow)" stroke-width="1.3"/>
+    <text x="20" y="30" class="t-eyebrow">02 · FRAMEWORKS</text>
+    <text x="20" y="54" class="t-head">AI Tools</text>
+
+    <g transform="translate(18, 74)">
+      <rect x="0" y="0" width="100" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="16" r="4" fill="#fb923c" class="pdot"/><text x="25" y="20" class="t-pill">PyTorch</text>
+
+      <rect x="110" y="0" width="102" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="124" cy="16" r="4" fill="#38bdf8" class="pdot"/><text x="135" y="20" class="t-pill">OpenCV</text>
+
+      <rect x="0" y="42" width="112" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="58" r="4" fill="#f59e0b" class="pdot"/><text x="25" y="62" class="t-pill">Scikit-learn</text>
+
+      <rect x="122" y="42" width="90" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="136" cy="58" r="4" fill="#a855f7" class="pdot"/><text x="147" y="62" class="t-pill">YOLO</text>
+
+      <rect x="0" y="84" width="108" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="100" r="4" fill="#c084fc" class="pdot"/><text x="25" y="104" class="t-pill">Gemini API</text>
+
+      <rect x="118" y="84" width="94" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="132" cy="100" r="4" fill="#34d399" class="pdot"/><text x="143" y="104" class="t-pill">OpenAI</text>
+
+      <rect x="0" y="126" width="104" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="142" r="4" fill="#22d3ee" class="pdot"/><text x="25" y="146" class="t-pill">LangChain</text>
+
+      <rect x="114" y="126" width="98" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="128" cy="142" r="4" fill="#e879f9" class="pdot"/><text x="139" y="146" class="t-pill">AI Agents</text>
+    </g>
+  </g>
+
+  <!-- CARD 3: AI KNOWLEDGE -->
+  <g class="c3" transform="translate(572, 72)">
+    <rect x="8" y="10" width="248" height="266" rx="18" fill="#e879f9" fill-opacity="0.08"/>
+    <rect x="0" y="0" width="248" height="266" rx="18" fill="url(#cardGrad)" stroke="url(#borderGlow)" stroke-width="1.3"/>
+    <text x="20" y="30" class="t-eyebrow">03 · INTELLIGENCE</text>
+    <text x="20" y="54" class="t-head">AI Knowledge</text>
+
+    <g transform="translate(18, 74)">
+      <rect x="0" y="0" width="114" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="16" r="4" fill="#e879f9" class="pdot"/><text x="25" y="20" class="t-pill">LLMs &amp; RAG</text>
+
+      <rect x="124" y="0" width="88" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="138" cy="16" r="4" fill="#34d399" class="pdot"/><text x="149" y="20" class="t-pill">Edge AI</text>
+
+      <rect x="0" y="42" width="212" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="58" r="4" fill="#c084fc" class="pdot"/><text x="25" y="62" class="t-pill">Prompt Engineering</text>
+
+      <rect x="0" y="84" width="212" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="100" r="4" fill="#a78bfa" class="pdot"/><text x="25" y="104" class="t-pill">Computer Vision &amp; Detection</text>
+
+      <rect x="0" y="126" width="212" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="142" r="4" fill="#f472b6" class="pdot"/><text x="25" y="146" class="t-pill">Anomaly &amp; Scam Screening</text>
+    </g>
+  </g>
+
+  <!-- CARD 4: ROBOTICS & IOT -->
+  <g class="c4" transform="translate(844, 72)">
+    <rect x="8" y="10" width="248" height="266" rx="18" fill="#38bdf8" fill-opacity="0.08"/>
+    <rect x="0" y="0" width="248" height="266" rx="18" fill="url(#cardGrad)" stroke="url(#borderGlow)" stroke-width="1.3"/>
+    <text x="20" y="30" class="t-eyebrow">04 · HARDWARE</text>
+    <text x="20" y="54" class="t-head">Robotics &amp; IoT</text>
+
+    <g transform="translate(18, 74)">
+      <rect x="0" y="0" width="96" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="16" r="4" fill="#a855f7" class="pdot"/><text x="25" y="20" class="t-pill">ROS 2</text>
+
+      <rect x="106" y="0" width="106" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="120" cy="16" r="4" fill="#fb7185" class="pdot"/><text x="131" y="20" class="t-pill">ESP32</text>
+
+      <rect x="0" y="42" width="102" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="58" r="4" fill="#2dd4bf" class="pdot"/><text x="25" y="62" class="t-pill">Arduino</text>
+
+      <rect x="112" y="42" width="100" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="126" cy="58" r="4" fill="#c084fc" class="pdot"/><text x="137" y="62" class="t-pill">MQTT</text>
+
+      <rect x="0" y="84" width="212" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="100" r="4" fill="#38bdf8" class="pdot"/><text x="25" y="104" class="t-pill">Omnidirectional Kinematics</text>
+
+      <rect x="0" y="126" width="212" height="32" rx="9" fill="#12131a" stroke="rgba(255,255,255,0.1)"/>
+      <circle cx="14" cy="142" r="4" fill="#facc15" class="pdot"/><text x="25" y="146" class="t-pill">Sensor Fusion &amp; PID Control</text>
+    </g>
+  </g>
+</svg>

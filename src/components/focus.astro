@@ -25,7 +25,11 @@ import { site } from "@/data/site";
           <a
             href="#work"
             data-focus={area.cats.join(",")}
-            class="group flex flex-col rounded-2xl border border-[var(--white-icon-tr)] bg-[#181920] p-5 transition duration-300 hover:border-[var(--sec)]/60 hover:bg-[#1e2029] shadow-[0_8px_25px_rgba(0,0,0,0.3)]"
+            data-reveal="card"
+            data-tilt
+            data-tilt-max="7"
+            style={`--reveal-delay: ${index * 85}ms`}
+            class="tilt-card group flex flex-col rounded-2xl border border-[var(--white-icon-tr)] bg-[#181920] p-5 hover:border-[var(--sec)]/60 hover:bg-[#1e2029] shadow-[0_8px_25px_rgba(0,0,0,0.3)]"
           >
             <span class="font-mono text-xs text-[var(--sec)]">
               {String(index + 1).padStart(2, "0")}

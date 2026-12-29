@@ -16,6 +16,8 @@ const { about } = site;
         {about.body.map((paragraph) => <p>{paragraph}</p>)}
       </div>
       <div
+        data-reveal="card"
+        style="--reveal-delay: 80ms"
         class="mt-6 rounded-2xl border border-[var(--sec)]/25 bg-[#181920] p-5 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
       >
         <p class="text-[10px] uppercase tracking-[0.2em] text-[var(--sec)]">
@@ -27,7 +29,13 @@ const { about } = site;
       </div>
     </div>
 
-    <dl class="self-start rounded-2xl border border-[var(--white-icon-tr)] bg-[#181920] divide-y divide-[#ffffff0d] shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+    <dl
+      data-reveal="card"
+      data-tilt
+      data-tilt-max="4"
+      style="--reveal-delay: 140ms"
+      class="tilt-card self-start rounded-2xl border border-[var(--white-icon-tr)] bg-[#181920] divide-y divide-[#ffffff0d] shadow-[0_8px_30px_rgba(0,0,0,0.4)] hover:border-[var(--sec)]/35"
+    >
       {
         about.facts.map((fact) => (
           <div class="p-5">
