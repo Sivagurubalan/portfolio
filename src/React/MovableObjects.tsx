@@ -334,7 +334,7 @@ export default function MovableObjects() {
       {/* Interactive Physics Sandbox Arena */}
       <div
         ref={arenaRef}
-        className="relative w-full h-[420px] sm:h-[380px] lg:h-[430px] xl:h-[470px] rounded-2xl border border-white/10 bg-[#14151c]/90 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_18px_45px_rgba(0,0,0,0.5)] select-none"
+        className="movable-arena relative w-full h-[420px] sm:h-[380px] lg:h-[430px] xl:h-[470px] rounded-2xl border border-white/10 bg-[#14151c]/90 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_18px_45px_rgba(0,0,0,0.5)] select-none"
         style={{
           backgroundImage:
             "radial-gradient(circle at 20% 20%, rgba(168,85,247,0.09), transparent 50%), radial-gradient(circle at 80% 80%, rgba(192,132,252,0.07), transparent 45%), radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px)",

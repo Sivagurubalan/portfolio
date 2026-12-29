@@ -24,6 +24,20 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
     <meta name="theme-color" content="#121316" />
     <link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
 
+    <!-- Anti-FOUC Theme Initializer -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+          const theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
     <link
       rel="preload"
       href={`${baseUrl}/fonts/montserrat-latin-wght-normal.woff2`}
@@ -75,25 +89,68 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-        // 1. Staggered Scroll-Arriving Reveal Observer
+        // 1. Staggered Scroll-Arriving Reveal Observer (explicit + universal auto-reveal)
         const revealEls = document.querySelectorAll("[data-reveal]");
+
+        // Universal arrival tagging for every visible heading, paragraph, card, and row
+        // not already controlled by a dedicated reveal choreography.
+        const autoSelectors = [
+          "main h1, main h2, main h3, main p, main li, main dl > div, main form",
+          "section:not(#home):not(#work) h2, section:not(#home):not(#work) h3, section:not(#home):not(#work) > div > p",
+          "footer h3, footer p, footer a",
+        ];
+        const autoEls = [];
+        autoSelectors.forEach((sel) => {
+          document.querySelectorAll(sel).forEach((el) => {
+            if (
+              el.closest("#home") ||
+              el.closest("#work") ||
+              el.closest("[data-domain-card]") ||
+              el.closest("[data-eco-card]") ||
+              el.closest("[data-stack-head]") ||
+              el.closest("[data-cine-chapter]") ||
+              el.closest("[data-cine-reveal]") ||
+              el.closest(".movable-arena") ||
+              el.hasAttribute("data-reveal") ||
+              el.classList.contains("hero-enter") ||
+              el.hasAttribute("data-auto-reveal")
+            ) {
+              return;
+            }
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) return;
+            el.setAttribute("data-auto-reveal", "");
+            autoEls.push(el);
+          });
+        });
+
+        // Apply subtle stagger across siblings sharing the same parent
+        const parentCounts = new WeakMap();
+        autoEls.forEach((el) => {
+          const p = el.parentElement;
+          const idx = p ? parentCounts.get(p) || 0 : 0;
+          if (p) parentCounts.set(p, idx + 1);
+          el.style.setProperty("--auto-delay", `${Math.min(idx, 6) * 55}ms`);
+        });
+
+        const allRevealTargets = [...revealEls, ...autoEls];
+
         if (prefersReduced || !("IntersectionObserver" in window)) {
-          revealEls.forEach((el) => el.classList.add("is-visible"));
+          allRevealTargets.forEach((el) => el.classList.add("is-visible"));
         } else {
           const observer = new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                  const el = entry.target;
-                  el.classList.add("is-visible");
-                  observer.unobserve(el);
+                  entry.target.classList.add("is-visible");
+                  observer.unobserve(entry.target);
                 }
               });
             },
-            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+            { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
           );
 
-          revealEls.forEach((el) => observer.observe(el));
+          allRevealTargets.forEach((el) => observer.observe(el));
         }
 
         // 2. Interactive 3D Perspective Tilt + Moving Spotlight Glare (Desktop pointer only)
@@ -212,6 +269,163 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
   }
 
   /* =========================================================
+     Light Mode Theme (Architectural Platinum + Royal Violet)
+     ========================================================= */
+  :root[data-theme="light"] {
+    --background: #f6f7fb;
+    --sec: #7c3aed;
+    --sec-2: #6d28d9;
+    --sec-dark: #5b21b6;
+    --white: #11131a;
+    --white-icon: #4b5563;
+    --white-icon-tr: rgba(17, 19, 26, 0.1);
+    --component-bg: #ffffff;
+    --component-bg-hover: #f1f2f8;
+    --line: rgba(17, 19, 26, 0.1);
+  }
+
+  :root[data-theme="light"] body {
+    background-color: #f6f7fb !important;
+    color: #11131a !important;
+  }
+
+  :root[data-theme="light"] ::-webkit-scrollbar-track {
+    background: #f0f1f6;
+  }
+  :root[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-color: #f0f1f6;
+  }
+
+  /* Smooth global theme crossfade */
+  body,
+  section,
+  article,
+  header,
+  footer,
+  input,
+  textarea,
+  button,
+  a {
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.25s;
+  }
+
+  /* Light Mode text mappings (keep text over project photos crisp white) */
+  :root[data-theme="light"] .text-white,
+  :root[data-theme="light"] .text-\[\#f3f4f6\] {
+    color: #11131a !important;
+  }
+  :root[data-theme="light"] .text-white\/90,
+  :root[data-theme="light"] .text-white\/85,
+  :root[data-theme="light"] .text-white\/80 {
+    color: rgba(17, 19, 26, 0.88) !important;
+  }
+  :root[data-theme="light"] .text-white\/75,
+  :root[data-theme="light"] .text-white\/70,
+  :root[data-theme="light"] .text-white\/65,
+  :root[data-theme="light"] .text-white\/60 {
+    color: rgba(17, 19, 26, 0.68) !important;
+  }
+  :root[data-theme="light"] .text-white\/55,
+  :root[data-theme="light"] .text-white\/50,
+  :root[data-theme="light"] .text-white\/45,
+  :root[data-theme="light"] .text-white\/40,
+  :root[data-theme="light"] .text-white\/35 {
+    color: rgba(17, 19, 26, 0.5) !important;
+  }
+  :root[data-theme="light"] .text-white\/15 {
+    color: rgba(17, 19, 26, 0.14) !important;
+  }
+
+  /* Keep text pinned inside dark photography overlays bright white */
+  :root[data-theme="light"] .cine-frame .text-white,
+  :root[data-theme="light"] .cine-frame .text-white\/90,
+  :root[data-theme="light"] .cine-frame .text-white\/55 {
+    color: #f8fafc !important;
+  }
+
+  /* Light Mode dark surfaces → crisp elevated white */
+  :root[data-theme="light"] .bg-\[\#181920\],
+  :root[data-theme="light"] .bg-\[\#181920\]\/95,
+  :root[data-theme="light"] .bg-\[\#181920\]\/90,
+  :root[data-theme="light"] .bg-\[\#14151c\]\/92,
+  :root[data-theme="light"] .bg-\[\#14151c\]\/90,
+  :root[data-theme="light"] .bg-\[\#14151c\]\/85,
+  :root[data-theme="light"] .bg-\[\#14151c\]\/80,
+  :root[data-theme="light"] .bg-\[\#16171f\],
+  :root[data-theme="light"] .bg-\[\#16171f\]\/88,
+  :root[data-theme="light"] .bg-\[\#1e1f29\]\/90,
+  :root[data-theme="light"] .bg-\[\#1c1d26\]\/95,
+  :root[data-theme="light"] .bg-\[\#08090e\]\/90 {
+    background-color: #ffffff !important;
+    box-shadow: 0 10px 30px -14px rgba(17, 19, 26, 0.12) !important;
+  }
+  :root[data-theme="light"] .bg-\[\#121316\],
+  :root[data-theme="light"] .bg-\[\#121316\]\/90,
+  :root[data-theme="light"] .bg-\[\#121316\]\/80,
+  :root[data-theme="light"] .bg-\[\#121318\],
+  :root[data-theme="light"] .bg-\[\#0c0d12\]\/92,
+  :root[data-theme="light"] .bg-\[\#1a1b22\] {
+    background-color: #eef0f6 !important;
+  }
+  :root[data-theme="light"] .bg-white\/\[0\.03\],
+  :root[data-theme="light"] .bg-white\/\[0\.04\] {
+    background-color: rgba(17, 19, 26, 0.04) !important;
+  }
+  :root[data-theme="light"] .cine-backdrop {
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(124, 58, 237, 0.07), transparent 70%),
+      linear-gradient(180deg, #f6f7fb 0%, #edeff7 50%, #f6f7fb 100%) !important;
+  }
+  :root[data-theme="light"] .cine-stars {
+    opacity: 0.16 !important;
+  }
+  :root[data-theme="light"] .shiny-sec {
+    background: linear-gradient(135deg, #6d28d9 10%, #11131a 52%, #9333ea 90%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+  }
+  :root[data-theme="light"] .cine-filter.is-active {
+    background: #11131a !important;
+    border-color: #11131a !important;
+    color: #ffffff !important;
+  }
+
+  /* Light Mode borders */
+  :root[data-theme="light"] .border-white\/10,
+  :root[data-theme="light"] .border-white\/12,
+  :root[data-theme="light"] .border-white\/15,
+  :root[data-theme="light"] .border-white\/\[0\.08\],
+  :root[data-theme="light"] .border-\[\#ffffff10\],
+  :root[data-theme="light"] .border-\[\#ffffff12\],
+  :root[data-theme="light"] .border-\[\#ffffff14\] {
+    border-color: rgba(17, 19, 26, 0.1) !important;
+  }
+  :root[data-theme="light"] .divide-\[\#ffffff0d\] > :not([hidden]) ~ :not([hidden]) {
+    border-color: rgba(17, 19, 26, 0.08) !important;
+  }
+
+  /* Universal Auto-Reveal Animation for All Letters, Text & Cards */
+  [data-auto-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+    transition:
+      opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--auto-delay, 0ms),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--auto-delay, 0ms),
+      filter 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--auto-delay, 0ms);
+    will-change: transform, opacity, filter;
+  }
+
+  [data-auto-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+
+  /* =========================================================
      Magic UI BlurFade + 3D Perspective & Arriving Animations
      ========================================================= */
 
@@ -313,9 +527,11 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       scroll-behavior: auto;
     }
 
-    [data-reveal] {
+    [data-reveal],
+    [data-auto-reveal] {
       opacity: 1 !important;
       transform: none !important;
+      filter: none !important;
     }
 
     .tilt-card {

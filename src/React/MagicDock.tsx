@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface DockItem {
   label: string;
@@ -86,7 +86,27 @@ export default function MagicDock({
   prefix = "",
 }: MagicDockProps) {
   const [mouseX, setMouseX] = useState<number | null>(null);
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const itemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
+
+  useEffect(() => {
+    const current =
+      document.documentElement.getAttribute("data-theme") === "light"
+        ? "light"
+        : "dark";
+    setTheme(current);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const navItems: DockItem[] = [
     { label: "Home", href: `${prefix}#home`, icon: "home" },
@@ -183,6 +203,43 @@ export default function MagicDock({
             </a>
           );
         })}
+
+        <span className="mx-0.5 h-6 w-px bg-white/12 self-center" aria-hidden="true" />
+
+        {(() => {
+          const i = idx++;
+          const scale = getScale(i);
+          return (
+            <button
+              type="button"
+              onClick={toggleTheme}
+              ref={(el) => {
+                itemRefs.current[i] = el;
+              }}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              style={{
+                transform: `scale(${scale.toFixed(3)}) translateY(${((1 - scale) * 14).toFixed(1)}px)`,
+                transformOrigin: "bottom center",
+                transition: "transform 160ms cubic-bezier(0.22, 1, 0.36, 1)",
+              }}
+              className="dock-theme-btn group relative flex items-center justify-center size-9 sm:size-10 rounded-full border border-white/10 bg-[#1e1f29]/90 text-white/80 hover:text-[var(--sec-2)] hover:border-[var(--sec)]/60 hover:bg-[#252736] transition-colors shrink-0 cursor-pointer"
+            >
+              {theme === "dark" ? (
+                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
+              <span className="hidden sm:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-lg border border-white/10 bg-[#121316] px-2.5 py-1 text-[11px] font-medium text-white whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-xl">
+                {theme === "dark" ? "Light mode" : "Dark mode"}
+              </span>
+            </button>
+          );
+        })()}
       </nav>
     </div>
   );
