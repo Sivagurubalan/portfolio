@@ -45,85 +45,97 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
     </div>
   </div>
 
-  <!-- Magic UI Crisp 2-Column Project Card Grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-fr">
+  <!-- 60fps Plasma-Platinum Card Stack Reveal Grid (Projects Showcase Only) -->
+  <div id="project-deck" class="project-deck grid grid-cols-1 sm:grid-cols-2 gap-5 auto-rows-fr">
     {
       allProjects.map((project, index) => (
         <article
           data-cats={project.cats.join(",")}
-          data-reveal="card"
+          data-deck-card
+          data-deck-index={index}
           data-tilt
           data-tilt-max="6"
-          style={`--reveal-delay: ${(index % 4) * 80}ms`}
-          class="tilt-card group flex flex-col h-full rounded-2xl border border-white/10 bg-[#181920]/95 overflow-hidden hover:border-[var(--sec)]/55 shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
+          style={`--stack-delay: ${Math.min(index, 6) * 85}ms; --stack-rot: ${index % 2 === 0 ? "-5deg" : "5deg"}; --stack-x: ${index % 2 === 0 ? "22px" : "-22px"};`}
+          class="plasma-card tilt-card group relative flex flex-col h-full rounded-2xl p-[1px] overflow-hidden"
         >
-          <!-- Image Header with Floating Link Badges -->
-          <div class="relative shrink-0 overflow-hidden bg-[#121316]">
-            <a href={`${baseUrl}/work/${project.slug}`} class="block">
-              <img
-                src={`${baseUrl}${project.image}`}
-                alt={`${project.title} cover`}
-                class="w-full h-44 object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
-                loading={index < 2 ? "eager" : "lazy"}
-                decoding="async"
-              />
-            </a>
-            <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-white/20 bg-[#121316d9] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white backdrop-blur-md">
-              {project.status}
-            </span>
-            <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rounded-full bg-[var(--sec)] px-2.5 py-0.5 text-[10px] font-semibold text-[#0d0e12] hover:brightness-110 transition shadow-[0_4px_12px_rgba(168,85,247,0.4)]"
-                >
-                  Live ↗
-                </a>
-              )}
-              {project.codeUrl && (
-                <a
-                  href={project.codeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rounded-full bg-black/80 border border-white/20 px-2.5 py-0.5 text-[10px] font-medium text-white hover:border-[var(--sec)] transition backdrop-blur-md"
-                >
-                  GitHub
-                </a>
-              )}
-            </div>
-          </div>
+          <!-- Animated Plasma-Platinum Rim Layer -->
+          <div class="plasma-rim pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
 
-          <!-- Card Content Body -->
-          <div class="relative z-10 p-5 flex flex-col gap-2.5 flex-1">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <a href={`${baseUrl}/work/${project.slug}`} class="hover:text-[var(--sec-2)] transition-colors">
-                  <h3 class="font-semibold text-base text-white leading-snug">{project.title}</h3>
-                </a>
-                <p class="text-[11px] font-mono text-[var(--sec)] mt-0.5">{project.year} · {project.kicker}</p>
-              </div>
-              <a
-                href={`${baseUrl}/work/${project.slug}`}
-                aria-label={`Open ${project.title} case study`}
-                class="text-white/40 group-hover:text-[var(--sec-2)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 text-sm"
-              >
-                ↗
+          <!-- Inner Graphite Card Surface -->
+          <div class="relative z-10 flex flex-col h-full rounded-[15px] bg-[#16171f] overflow-hidden">
+            <!-- Platinum Specular Sweep Overlay on Hover -->
+            <div class="plasma-sheen pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+
+            <!-- Image Header with Floating Link Badges -->
+            <div class="relative shrink-0 overflow-hidden bg-[#101116]">
+              <a href={`${baseUrl}/work/${project.slug}`} class="block">
+                <img
+                  src={`${baseUrl}${project.image}`}
+                  alt={`${project.title} cover`}
+                  class="w-full h-44 object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                />
               </a>
+              <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-white/25 bg-[#121316d9] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white backdrop-blur-md shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
+                {project.status}
+              </span>
+              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-full bg-[var(--sec)] px-2.5 py-0.5 text-[10px] font-semibold text-[#0d0e12] hover:brightness-110 transition shadow-[0_4px_14px_rgba(168,85,247,0.5)]"
+                  >
+                    Live ↗
+                  </a>
+                )}
+                {project.codeUrl && (
+                  <a
+                    href={project.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-full bg-black/80 border border-white/20 px-2.5 py-0.5 text-[10px] font-medium text-white hover:border-[var(--sec)] transition backdrop-blur-md"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </div>
             </div>
 
-            <p class="text-xs leading-relaxed text-[var(--white-icon)] line-clamp-3">
-              {project.summary}
-            </p>
+            <!-- Card Content Body -->
+            <div class="relative z-10 p-5 flex flex-col gap-2.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <a href={`${baseUrl}/work/${project.slug}`} class="hover:text-[var(--sec-2)] transition-colors">
+                    <h3 class="font-semibold text-base text-white leading-snug">{project.title}</h3>
+                  </a>
+                  <p class="text-[11px] font-mono text-[var(--sec-2)] mt-0.5">
+                    {String(index + 1).padStart(2, "0")} · {project.year} · {project.kicker}
+                  </p>
+                </div>
+                <a
+                  href={`${baseUrl}/work/${project.slug}`}
+                  aria-label={`Open ${project.title} case study`}
+                  class="text-white/40 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 text-sm"
+                >
+                  ↗
+                </a>
+              </div>
 
-            <!-- Compact Tech Pills -->
-            <div class="flex flex-wrap gap-1 mt-auto pt-2">
-              {project.tech.slice(0, 5).map((tech) => (
-                <span class="rounded-md border border-white/10 bg-[#121316]/80 px-2 py-0.5 text-[10px] font-medium text-white/75">
-                  {tech}
-                </span>
-              ))}
+              <p class="text-xs leading-relaxed text-[var(--white-icon)] line-clamp-3">
+                {project.summary}
+              </p>
+
+              <!-- Compact Tech Pills -->
+              <div class="flex flex-wrap gap-1 mt-auto pt-2">
+                {project.tech.slice(0, 5).map((tech) => (
+                  <span class="rounded-md border border-white/10 bg-[#121318]/90 px-2 py-0.5 text-[10px] font-medium text-white/80">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </article>
@@ -133,12 +145,12 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
 
   {
     site.githubUrl && (
-      <div class="mt-7 flex justify-center">
+      <div class="mt-8 flex justify-center">
         <a
           target="_blank"
           rel="noopener noreferrer"
           href={site.githubUrl}
-          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#181920] px-5 py-2 text-xs font-medium text-[var(--white-icon)] hover:text-white hover:border-[var(--sec)]/50 transition"
+          class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#181920] px-5 py-2 text-xs font-medium text-[var(--white-icon)] hover:text-white hover:border-[var(--sec)]/55 transition"
         >
           <span>More builds &amp; experiments on GitHub</span>
           <span aria-hidden="true">↗</span>
@@ -149,27 +161,62 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
 </section>
 
 <script>
+  const deck = document.getElementById("project-deck");
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-cats]"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-deck-card]"));
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const dealCards = (targets: HTMLElement[]) => {
+    if (prefersReduced) {
+      targets.forEach((c) => c.classList.add("is-dealt"));
+      return;
+    }
+
+    targets.forEach((card, i) => {
+      card.classList.remove("is-dealt");
+      card.style.setProperty("--stack-delay", `${Math.min(i, 7) * 90}ms`);
+    });
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        targets.forEach((card) => card.classList.add("is-dealt"));
+      });
+    });
+  };
+
+  // Initial scroll-triggered Plasma-Platinum deck deal
+  if (deck && !prefersReduced && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          dealCards(cards.filter((c) => !c.hidden));
+          io.disconnect();
+        }
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+    );
+    io.observe(deck);
+  } else {
+    cards.forEach((c) => c.classList.add("is-dealt"));
+  }
+
+  // Category filter with crisp re-deal stack reveal
   const applyFilter = (filter: string, animate = false) => {
     buttons.forEach((button) => {
       button.classList.toggle("is-active", button.dataset.filter === filter);
     });
 
-    let idx = 0;
+    const visible: HTMLElement[] = [];
     cards.forEach((card) => {
       const cats = (card.dataset.cats ?? "").split(",");
       const shouldHide = filter !== "All" && !cats.includes(filter);
       card.hidden = shouldHide;
-      if (!shouldHide && animate) {
-        card.classList.remove("card-arrive");
-        void card.offsetWidth;
-        card.style.animationDelay = `${idx * 65}ms`;
-        card.classList.add("is-visible", "card-arrive");
-        idx++;
-      }
+      if (!shouldHide) visible.push(card);
     });
+
+    if (animate) {
+      dealCards(visible);
+    }
   };
 
   buttons.forEach((button) => {
@@ -182,11 +229,98 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
       if (first) applyFilter(first, true);
     });
   });
-
-  applyFilter("All", false);
 </script>
 
 <style is:global>
+  @property --plasma-angle {
+    syntax: "<angle>";
+    initial-value: 120deg;
+    inherits: false;
+  }
+
+  .project-deck {
+    perspective: 1400px;
+  }
+
+  /* Starting state: stacked tightly like a platinum deck waiting to be dealt */
+  .plasma-card {
+    opacity: 0;
+    transform-origin: center bottom;
+    transform:
+      perspective(1300px)
+      translate3d(var(--stack-x, 0px), 64px, -90px)
+      rotateX(16deg)
+      rotateZ(var(--stack-rot, 0deg))
+      scale(0.88);
+    filter: blur(8px) brightness(0.82);
+    box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.85);
+    transition:
+      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.92s cubic-bezier(0.18, 1.15, 0.32, 1),
+      filter 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+    transition-delay: var(--stack-delay, 0ms);
+    will-change: transform, opacity, filter;
+  }
+
+  /* Dealt state: spring-settle crisp into grid slot */
+  .plasma-card.is-dealt {
+    opacity: 1;
+    transform: perspective(1300px) translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg) scale(1);
+    filter: blur(0px) brightness(1);
+    box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Animated plasma-platinum metallic border rim */
+  .plasma-rim {
+    background: conic-gradient(
+      from var(--plasma-angle),
+      rgba(255, 255, 255, 0.14) 0deg,
+      rgba(168, 85, 247, 0.16) 70deg,
+      rgba(243, 244, 246, 0.85) 140deg,
+      rgba(192, 132, 252, 0.95) 185deg,
+      rgba(168, 85, 247, 0.18) 250deg,
+      rgba(255, 255, 255, 0.12) 360deg
+    );
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+  }
+
+  .plasma-card:hover .plasma-rim {
+    opacity: 1;
+    animation: plasmaSpin 3.4s linear infinite;
+  }
+
+  @keyframes plasmaSpin {
+    to {
+      --plasma-angle: 480deg;
+    }
+  }
+
+  /* Platinum diagonal specular sweep across card surface on hover */
+  .plasma-sheen {
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.11) 46%,
+      rgba(192, 132, 252, 0.18) 52%,
+      transparent 66%
+    );
+    transform: translate3d(-120%, 0, 0);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .plasma-card:hover .plasma-sheen {
+    transform: translate3d(120%, 0, 0);
+  }
+
+  .plasma-card.is-dealt:hover {
+    box-shadow:
+      0 26px 56px -18px rgba(0, 0, 0, 0.85),
+      0 0 32px -6px rgba(168, 85, 247, 0.45),
+      0 0 12px -4px rgba(243, 244, 246, 0.25);
+  }
+
   .filter-btn.is-active {
     border-color: var(--sec);
     background-color: var(--sec);
@@ -196,5 +330,17 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
 
   [hidden] {
     display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plasma-card {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    .plasma-card:hover .plasma-rim {
+      animation: none !important;
+    }
   }
 </style>
