@@ -27,7 +27,7 @@ const chapterGlows = [
     <div class="pointer-events-none absolute inset-0 -z-10 cine-backdrop" aria-hidden="true"></div>
     <div class="pointer-events-none absolute inset-0 -z-10 cine-stars" aria-hidden="true"></div>
 
-    <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="relative z-10 mx-auto w-full max-w-[1440px] 2xl:max-w-[1600px] px-5 sm:px-8 lg:px-14 xl:px-20">
       <!-- Opening Reel Header -->
       <header class="cine-header flex flex-col items-center text-center gap-5 mb-14 md:mb-20" data-cine-reveal>
         <div class="flex items-center gap-3 w-full max-w-md">
@@ -90,9 +90,9 @@ const chapterGlows = [
                   isFinal && "cine-finale rounded-3xl border border-white/10 bg-[#08090e]/90 p-6 sm:p-10 md:p-12",
                 ]}
               >
-                <!-- Subtle Chapter Spotlight Glow -->
+                <!-- Subtle Chapter Spotlight Glow (Clipped to prevent horizontal leak) -->
                 <div
-                  class="cine-spotlight pointer-events-none absolute -inset-x-10 -inset-y-12 -z-10 opacity-0 transition-opacity duration-1000"
+                  class="cine-spotlight pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-1000"
                   aria-hidden="true"
                 ></div>
 
@@ -375,12 +375,14 @@ const chapterGlows = [
 </script>
 
 <style is:global>
-  /* Spacious cinema section backdrop */
+  /* Leak-free full-width cinema backdrop on Windows/macOS PCs */
   .cine-bleed {
     position: relative;
     width: 100vw;
+    max-width: 100vw;
     left: 50%;
     transform: translateX(-50%);
+    overflow-x: clip;
   }
 
   .cine-backdrop {
