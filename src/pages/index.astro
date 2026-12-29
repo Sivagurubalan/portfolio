@@ -5,10 +5,19 @@ import Home from "@/components/home.astro";
 import About from "@/components/about.astro";
 import Arsenal from "@/components/arsenal.astro";
 import Projects from "@/components/projects.astro";
+import InteractiveLab from "@/components/interactiveLab.astro";
 import Achievements from "@/components/achievements.astro";
 import Journey from "@/components/journey.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
+import CommandMenu from "@/React/CommandMenu";
+import { site } from "@/data/site";
+
+const cmdProjects = site.projects.map((p) => ({
+  title: p.title,
+  slug: p.slug,
+  kicker: p.kicker,
+}));
 ---
 
 <Layout>
@@ -16,9 +25,17 @@ import Footer from "@/components/footer.astro";
   <About />
   <Arsenal />
   <Projects />
+  <InteractiveLab />
   <Achievements />
   <Journey />
   <Contact />
   <Footer />
   <Nav />
+  <CommandMenu
+    client:load
+    projects={cmdProjects}
+    githubUrl={site.githubUrl}
+    linkedinUrl={site.linkedinUrl}
+    email={site.email}
+  />
 </Layout>

@@ -50,8 +50,38 @@ const { hero } = site;
         >
           Play with Tech Stack
         </a>
+        <button
+          type="button"
+          id="recruiter-toggle-btn"
+          class="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs sm:text-sm font-medium text-white/75 transition duration-200 hover:border-[var(--sec)]/60 hover:text-white cursor-pointer"
+        >
+          <span class="size-1.5 rounded-full bg-[var(--sec)]"></span>
+          <span id="recruiter-toggle-label">Recruiter Mode</span>
+        </button>
       </div>
     </div>
+
+<script>
+  const btn = document.getElementById("recruiter-toggle-btn");
+  const label = document.getElementById("recruiter-toggle-label");
+
+  const syncLabel = (active: boolean) => {
+    if (label) label.textContent = active ? "Exit Recruiter Mode" : "Recruiter Mode";
+    btn?.classList.toggle("border-[var(--sec)]", active);
+    btn?.classList.toggle("text-white", active);
+  };
+
+  btn?.addEventListener("click", () => {
+    const active = document.documentElement.toggleAttribute("data-recruiter");
+    syncLabel(active);
+    window.dispatchEvent(new CustomEvent("recruiter-mode-change", { detail: active }));
+  });
+
+  window.addEventListener("recruiter-mode-change", (e: Event) => {
+    const active = Boolean((e as CustomEvent).detail);
+    syncLabel(active);
+  });
+</script>
 
     <!-- Right Column: Large, Crisp High-Res Studio Portrait Circle -->
     <div
