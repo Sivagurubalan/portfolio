@@ -42,27 +42,42 @@ const sections = [
 >
   <Nav prefix="/" />
 
-  <main class="text-[var(--white)] pt-10 md:pt-16">
+  <main class="text-[var(--white)] pt-4 md:pt-8">
     <div class="max-w-3xl mx-auto">
       <a
         href={`${baseUrl}/#work`}
-        class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--white-icon)] transition hover:text-[var(--sec)]"
+        data-reveal="up"
+        class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[var(--white-icon)] transition hover:text-[var(--sec-2)]"
       >
         <span aria-hidden="true">←</span> Back to work
       </a>
 
-      <p class="mt-8 text-[11px] uppercase tracking-[0.3em] text-[var(--sec)]">
+      <p
+        data-reveal="up"
+        style="--reveal-delay: 50ms"
+        class="mt-8 text-[11px] uppercase tracking-[0.3em] text-[var(--sec-2)]"
+      >
         Case study · {project.kicker}
       </p>
-      <h1 class="mt-3 text-3xl md:text-5xl font-medium leading-tight text-pretty">
+      <h1
+        data-reveal="up"
+        style="--reveal-delay: 100ms"
+        class="mt-3 text-3xl md:text-5xl font-semibold leading-tight text-pretty text-white"
+      >
         {project.title}
       </h1>
-      <p class="mt-4 text-sm md:text-base leading-relaxed text-[var(--white-icon)]">
+      <p
+        data-reveal="up"
+        style="--reveal-delay: 150ms"
+        class="mt-4 text-sm md:text-base leading-relaxed text-[var(--white-icon)]"
+      >
         {meta.overview}
       </p>
 
       <dl
-        class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-[#ffffff10] py-5 text-sm"
+        data-reveal="up"
+        style="--reveal-delay: 200ms"
+        class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-4 border-y border-white/10 py-5 text-sm"
       >
         <div>
           <dt class="text-[10px] uppercase tracking-[0.2em] text-[#7d858d]">
@@ -120,15 +135,27 @@ const sections = [
         </div>
       </dl>
 
-      <img
-        src={`${baseUrl}${project.image}`}
-        alt={`${project.title} cover`}
-        class="mt-8 w-full rounded-2xl border border-[#ffffff12]"
-        loading="eager"
-        decoding="async"
-      />
+      <div
+        data-reveal="card"
+        style="--reveal-delay: 240ms"
+        data-tilt
+        data-tilt-max="3"
+        class="tilt-card mt-8 overflow-hidden rounded-2xl border border-white/12 bg-[#16171f] shadow-[0_22px_50px_-16px_rgba(0,0,0,0.75)]"
+      >
+        <img
+          src={`${baseUrl}${project.image}`}
+          alt={`${project.title} cover`}
+          class="w-full aspect-[16/9] object-cover"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
 
-      <nav class="mt-8 rounded-2xl border border-[#ffffff10] bg-[#101418] p-5">
+      <nav
+        data-reveal="card"
+        style="--reveal-delay: 80ms"
+        class="mt-8 rounded-2xl border border-white/10 bg-[#181920] p-5"
+      >
         <p class="text-[10px] uppercase tracking-[0.2em] text-[#7d858d]">
           In this case study
         </p>
@@ -147,7 +174,7 @@ const sections = [
       </nav>
 
       <div class="mt-12 space-y-12">
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">01</span>
             Overview
@@ -161,7 +188,7 @@ const sections = [
           </p>
         </section>
 
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">02</span>
             Problem
@@ -171,7 +198,7 @@ const sections = [
           </p>
         </section>
 
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">03</span>
             System architecture
@@ -179,7 +206,11 @@ const sections = [
           <ol class="mt-4 space-y-3">
             {
               meta.architecture.map((step, i) => (
-                <li class="flex gap-4 rounded-xl border border-[#ffffff10] bg-[#101418] p-4">
+                <li
+                  data-reveal="card"
+                  style={`--reveal-delay: ${i * 75}ms`}
+                  class="flex gap-4 rounded-xl border border-white/10 bg-[#181920] p-4 hover:border-[var(--sec)]/40 transition-colors"
+                >
                   <span class="font-mono text-[11px] text-[var(--sec)] pt-0.5">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -195,12 +226,12 @@ const sections = [
           </ol>
         </section>
 
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">04</span>
             Technologies
           </h2>
-          <dl class="mt-4 divide-y divide-[#ffffff0d] border-y border-[#ffffff10]">
+          <dl class="mt-4 divide-y divide-white/[0.06] border-y border-white/10">
             {
               meta.tech.map((item) => (
                 <div class="grid gap-1 py-3 sm:grid-cols-[180px_1fr] sm:gap-4">
@@ -212,7 +243,7 @@ const sections = [
           </dl>
         </section>
 
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">05</span>
             What I built
@@ -229,7 +260,7 @@ const sections = [
           </ul>
         </section>
 
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">06</span>
             Testing &amp; results
@@ -254,7 +285,7 @@ const sections = [
           }
         </section>
 
-        <section>
+        <section data-reveal="up">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">07</span>
             Future improvements
@@ -272,12 +303,13 @@ const sections = [
         </section>
       </div>
 
-      <div class="mt-14 grid gap-4 border-t border-[#ffffff10] pt-8 sm:grid-cols-2">
+      <div class="mt-14 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2">
         {
           previous && (
             <a
               href={`${baseUrl}/work/${previous.slug}`}
-              class="rounded-2xl border border-[#ffffff10] bg-[#101418] p-5 transition hover:border-[#ffffff26]"
+              data-reveal="card"
+              class="tilt-card rounded-2xl border border-white/10 bg-[#181920] p-5 transition hover:border-[var(--sec)]/45"
             >
               <span class="text-[10px] uppercase tracking-[0.2em] text-[#7d858d]">
                 Previous
@@ -290,7 +322,9 @@ const sections = [
           next && (
             <a
               href={`${baseUrl}/work/${next.slug}`}
-              class="rounded-2xl border border-[#ffffff10] bg-[#101418] p-5 text-right transition hover:border-[#ffffff26]"
+              data-reveal="card"
+              style="--reveal-delay: 80ms"
+              class="tilt-card rounded-2xl border border-white/10 bg-[#181920] p-5 text-right transition hover:border-[var(--sec)]/45"
             >
               <span class="text-[10px] uppercase tracking-[0.2em] text-[#7d858d]">
                 Next
@@ -303,7 +337,8 @@ const sections = [
 
       <a
         href={`${baseUrl}/#contact`}
-        class="mt-8 flex items-center justify-center rounded-full border border-[var(--white-icon-tr)] bg-[#1414149c] p-3 text-sm text-[var(--white-icon)] transition hover:border-[var(--sec)] hover:text-white"
+        data-reveal="up"
+        class="mt-8 flex items-center justify-center rounded-full border border-white/12 bg-[#181920] p-3 text-sm text-[var(--white-icon)] transition hover:border-[var(--sec)] hover:text-white"
       >
         Working on something similar? Get in touch
       </a>

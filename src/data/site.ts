@@ -329,7 +329,7 @@ export const site = {
         "Plant data usually lives in disconnected systems, so a failing machine is discovered when production stops rather than when the vibration changed.",
       contribution:
         "System model, dashboard architecture, alert rules and the decision to label simulated data as simulated.",
-      image: "/projects/industry-os.svg",
+      image: "/projects/industry-os.jpg",
       tech: ["React", "TypeScript", "Three.js", "Gemini API", "Data visualisation"],
       cats: ["IoT", "Industry 4.0", "Web", "AI"],
       codeUrl: "https://github.com/Sivagurubalan/industry-operating-system",
@@ -405,7 +405,7 @@ export const site = {
         "Choosing parts means ten tabs, mismatched specs and a spreadsheet that goes stale before the build starts.",
       contribution:
         "Product model, comparison flow, BOM generation and the responsive interface.",
-      image: "/projects/electropro.svg",
+      image: "/projects/electropro.jpg",
       tech: ["React", "TypeScript", "Express", "Gemini API"],
       cats: ["Web", "Hardware"],
       codeUrl: "https://github.com/Sivagurubalan/electropro",
@@ -474,7 +474,7 @@ export const site = {
         "Learning tools test recall in one flat mode, so practice stops being interesting long before it stops being useful.",
       contribution:
         "Question bank, round and scoring logic, streak and analytics views, audio and canvas interactions.",
-      image: "/projects/bloomyourbrain.svg",
+      image: "/projects/bloomyourbrain.jpg",
       tech: ["HTML5", "CSS3", "JavaScript", "Canvas", "Web Audio"],
       cats: ["Web", "AI"],
       codeUrl: "https://github.com/Sivagurubalan/AI-based-web-platforms",

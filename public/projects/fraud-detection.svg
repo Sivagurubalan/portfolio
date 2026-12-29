@@ -1,50 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Fraud detection system project cover">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Fraud Detection System">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0e1118"/>
-      <stop offset="0.6" stop-color="#0b0e11"/>
-      <stop offset="1" stop-color="#080a0c"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#9a7bff" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#9a7bff" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d0e13"/><stop offset="100%" stop-color="#1a122a"/></linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3f4f6" stop-opacity="0.3"/><stop offset="50%" stop-color="#a855f7" stop-opacity="0.45"/><stop offset="100%" stop-color="#c084fc" stop-opacity="0.18"/></linearGradient>
+    <style>
+      .pulse { animation: pu 3.1s ease-in-out infinite; }
+      @keyframes pu { 0%,100%{opacity:.55} 50%{opacity:1} }
+    </style>
   </defs>
-
   <rect width="1200" height="700" fill="url(#bg)"/>
-  <ellipse cx="920" cy="300" rx="380" ry="320" fill="url(#glow)"/>
-
-  <g opacity="0.45" stroke="#ffffff" stroke-opacity="0.05">
-    <path d="M0 140h1200M0 280h1200M0 420h1200M0 560h1200"/>
-    <path d="M200 0v700M400 0v700M600 0v700M800 0v700M1000 0v700"/>
+  <!-- Incoming Transaction Flow -->
+  <g stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="8 8">
+    <line x1="80" y1="280" x2="480" y2="350"/>
+    <line x1="80" y1="350" x2="480" y2="350"/>
+    <line x1="80" y1="420" x2="480" y2="350"/>
   </g>
-
-  <!-- transaction rows -->
-  <g stroke="#35d9ff" fill="none" stroke-width="1.4">
-    <rect x="742" y="196" width="330" height="58" rx="8" stroke-opacity="0.5"/>
-    <rect x="742" y="268" width="330" height="58" rx="8" stroke-opacity="0.35"/>
-    <rect x="742" y="340" width="330" height="58" rx="8" stroke-opacity="0.6"/>
-    <rect x="742" y="412" width="330" height="58" rx="8" stroke-opacity="0.25"/>
-    <circle cx="772" cy="225" r="7" stroke-opacity="0.6"/>
-    <circle cx="772" cy="297" r="7" stroke-opacity="0.4"/>
-    <circle cx="772" cy="369" r="7" stroke-opacity="0.9"/>
-    <circle cx="772" cy="441" r="7" stroke-opacity="0.3"/>
-    <path d="M800 225h150M800 297h110M800 369h190M800 441h130" stroke-opacity="0.28"/>
+  <!-- Clean Platinum Output Streams -->
+  <g stroke="rgba(243,244,246,0.45)" stroke-width="2.5">
+    <line x1="720" y1="350" x2="1120" y2="275"/>
+    <line x1="720" y1="350" x2="1120" y2="350"/>
   </g>
-  <g fill="#9a7bff">
-    <circle cx="772" cy="369" r="7" opacity="0.9"/>
+  <!-- Flagged Anomaly Output Stream -->
+  <line x1="720" y1="350" x2="1120" y2="480" stroke="#c084fc" stroke-width="3.5" class="pulse"/>
+  <!-- Transaction Cubes Left -->
+  <g fill="#181920" stroke="rgba(255,255,255,0.25)" stroke-width="2">
+    <rect x="170" y="255" width="46" height="46" rx="10"/>
+    <rect x="245" y="327" width="46" height="46" rx="10"/>
+    <rect x="180" y="400" width="46" height="46" rx="10"/>
   </g>
-
-  <!-- split / threshold line -->
-  <g stroke="#9a7bff" fill="none" stroke-width="1.5">
-    <path d="M1088 196v274" stroke-dasharray="6 8" stroke-opacity="0.5"/>
-    <path d="M1074 333l14-14 14 14" stroke-opacity="0.9"/>
+  <!-- Anomaly Cube Right (Highlighted Neon Purple) -->
+  <rect x="920" y="428" width="66" height="66" rx="14" fill="#a855f7" fill-opacity="0.32" stroke="#e9d5ff" stroke-width="3" class="pulse"/>
+  <circle cx="953" cy="461" r="10" fill="#ffffff"/>
+  <!-- Clean Verified Cubes Right -->
+  <g fill="#1d1e28" stroke="#f3f4f6" stroke-opacity="0.55" stroke-width="2">
+    <rect x="925" y="248" width="48" height="48" rx="11"/>
+    <rect x="965" y="326" width="48" height="48" rx="11"/>
   </g>
-
-  <g font-family="Helvetica, Arial, sans-serif" fill="#f2f5f7">
-    <text x="96" y="300" font-size="17" letter-spacing="8" fill="#9a7bff">MACHINE LEARNING · FOUNDATION</text>
-    <text x="92" y="388" font-size="68" font-weight="700" letter-spacing="-1">Fraud Detection</text>
-    <text x="92" y="462" font-size="68" font-weight="700" letter-spacing="-1" fill="#9a7bff">System</text>
-    <text x="96" y="522" font-size="20" fill="#9aa2aa" letter-spacing="1">precision · recall · confusion matrix</text>
-  </g>
+  <!-- Central Crystalline Prism Lens -->
+  <polygon points="600,155 755,350 600,545 445,350" fill="url(#prism)" stroke="#e9d5ff" stroke-width="3"/>
+  <polygon points="600,210 700,350 600,490 500,350" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <circle cx="600" cy="350" r="24" fill="#c084fc" fill-opacity="0.85"/>
+  <circle cx="600" cy="350" r="10" fill="#ffffff"/>
 </svg>
