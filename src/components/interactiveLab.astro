@@ -1,6 +1,5 @@
 ---
 import BeforeAfterSlider from "@/React/BeforeAfterSlider";
-import LiveFocusTimer from "@/React/LiveFocusTimer";
 
 const hotspots = [
   {
@@ -48,8 +47,8 @@ const versions = [
   {
     ver: "v3.5",
     date: "Current",
-    title: "Recruiter Mode, Live Demo & ⌘K",
-    note: "Added interactive before/after comparison, embedded focus timer, design-decision hotspots, and instant command search.",
+    title: "Recruiter Mode, Lab & ⌘K",
+    note: "Added interactive before/after comparison, design-decision hotspots, and instant command search.",
   },
 ];
 ---
@@ -61,7 +60,7 @@ const versions = [
         Interactive Lab · Show, Don&apos;t Just Tell
       </p>
       <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
-        Try it live &amp; inspect the craft.
+        Inspect the craft &amp; evolution.
       </h2>
     </div>
     <button
@@ -74,18 +73,13 @@ const versions = [
     </button>
   </div>
 
-  <!-- Row 1: Before/After Slider + Try-It-Live Focus Timer -->
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-stretch">
-    <div class="lg:col-span-8" data-reveal="card">
-      <BeforeAfterSlider
-        client:visible
-        afterImage="/projects/scamshield.jpg"
-        title="ScamShield AI — Sketch to Final 3D Build"
-      />
-    </div>
-    <div class="lg:col-span-4" data-reveal="card" style="--reveal-delay: 100ms">
-      <LiveFocusTimer client:visible />
-    </div>
+  <!-- Row 1: Full-Width Before/After Slider -->
+  <div class="mb-8" data-reveal="card">
+    <BeforeAfterSlider
+      client:visible
+      afterImage="/projects/scamshield.jpg"
+      title="ScamShield AI — Sketch to Final 3D Build"
+    />
   </div>
 
   <!-- Row 2: Design-Decision Hotspots + Version Iteration Timeline -->
