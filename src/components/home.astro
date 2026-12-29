@@ -53,24 +53,35 @@ const { hero } = site;
       </div>
     </div>
 
-    <!-- Right Column: Iconic Circular Glowing Avatar -->
+    <!-- Right Column: Large, Crisp High-Res Studio Portrait Circle -->
     <div
-      class="hero-enter shrink-0"
+      class="hero-enter shrink-0 self-center sm:self-auto"
       style="--hero-delay: 110ms"
     >
-      <div
-        data-tilt
-        data-tilt-max="8"
-        class="tilt-card relative size-28 sm:size-32 md:size-36 rounded-full border-2 border-white/15 bg-[#181920] p-1 shadow-[0_12px_40px_rgba(0,0,0,0.6),0_0_32px_rgba(168,85,247,0.22)] ring-4 ring-[var(--sec)]/15 overflow-hidden"
-      >
-        <img
-          src="/images/sivagurubalan.webp?v=3"
-          alt="R. Sivagurubalan — Robotics & Automation Engineer"
-          class="w-full h-full rounded-full object-cover object-top"
-          loading="eager"
-          width="288"
-          height="288"
-        />
+      <div class="relative flex items-center justify-center">
+        <!-- Soft outer neon-purple ambient halo -->
+        <div
+          class="pointer-events-none absolute -inset-3 rounded-full bg-gradient-to-tr from-[var(--sec)]/30 via-[var(--sec-2)]/15 to-transparent blur-2xl"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          data-tilt
+          data-tilt-max="6"
+          class="tilt-card relative size-44 sm:size-52 md:size-56 rounded-full border-2 border-[var(--sec)]/45 bg-[#181920] p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.65),0_0_38px_rgba(168,85,247,0.28)] ring-4 ring-white/[0.06]"
+        >
+          <div class="w-full h-full rounded-full overflow-hidden bg-[#1a1b22]">
+            <img
+              src="/images/sivagurubalan.jpg"
+              alt="R. Sivagurubalan — Robotics & Automation Engineer"
+              class="w-full h-full object-cover object-[50%_18%] scale-[1.08]"
+              loading="eager"
+              decoding="sync"
+              width="768"
+              height="1024"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </div>
