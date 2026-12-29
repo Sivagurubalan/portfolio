@@ -4,223 +4,366 @@ import { site, featuredProjects, supportingProjects } from "@/data/site";
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 const allProjects = [...featuredProjects, ...supportingProjects];
 const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
+
+// Subtle per-chapter atmospheric lighting tones (restrained, cinema-grade)
+const chapterGlows = [
+  "rgba(168, 85, 247, 0.16)",
+  "rgba(139, 92, 246, 0.15)",
+  "rgba(99, 102, 241, 0.15)",
+  "rgba(192, 132, 252, 0.14)",
+  "rgba(147, 51, 234, 0.15)",
+  "rgba(16, 185, 129, 0.12)",
+  "rgba(168, 85, 247, 0.20)",
+];
 ---
 
-<section id="work" class="py-14 border-t border-white/[0.08] text-[var(--white)]">
-  <!-- Magic UI Signature Centered Pill Divider Header -->
-  <div data-reveal="up" class="flex flex-col items-center justify-center gap-4 text-center mb-8">
-    <div class="flex items-center w-full">
-      <div class="flex-1 h-px bg-gradient-to-r from-transparent via-white/15 to-white/15"></div>
-      <div class="mx-3 rounded-full border border-[var(--sec)]/40 bg-[var(--sec)]/12 px-4 py-1 text-xs font-semibold tracking-wide text-[var(--sec-2)]">
-        My Projects
-      </div>
-      <div class="flex-1 h-px bg-gradient-to-l from-transparent via-white/15 to-white/15"></div>
-    </div>
+<section
+  id="work"
+  class="cine-section relative py-20 md:py-28 text-[var(--white)] overflow-x-clip"
+>
+  <!-- Break out cleanly for widescreen cinema presentation on desktop -->
+  <div class="cine-bleed">
+    <!-- Subtle atmospheric top/bottom gradient backdrop -->
+    <div class="pointer-events-none absolute inset-0 -z-10 cine-backdrop" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 -z-10 cine-stars" aria-hidden="true"></div>
 
-    <div class="space-y-2 max-w-xl">
-      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white">
-        Check out my latest work
-      </h2>
-      <p class="text-sm sm:text-base text-[var(--white-icon)] text-balance leading-relaxed">
-        From AI screeners and omnidirectional robots to IoT factory monitors. Click any card for the full engineering case study.
-      </p>
-    </div>
+    <div class="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 md:px-10">
+      <!-- Opening Reel Header -->
+      <header class="cine-header flex flex-col items-center text-center gap-5 mb-16 md:mb-24" data-cine-reveal>
+        <div class="flex items-center gap-3 w-full max-w-md">
+          <span class="flex-1 h-px bg-gradient-to-r from-transparent to-white/20"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.38em] text-[var(--sec-2)]">
+            Selected Works · 01 — {String(allProjects.length).padStart(2, "0")}
+          </span>
+          <span class="flex-1 h-px bg-gradient-to-l from-transparent to-white/20"></span>
+        </div>
 
-    <!-- Filter Pills -->
-    <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1" role="group" aria-label="Filter projects">
-      {
-        filters.map((filter) => (
-          <button
-            type="button"
-            data-filter={filter}
-            class:list={[
-              "filter-btn rounded-full border border-white/10 bg-[#181920] px-3.5 py-1 text-xs font-medium text-[var(--white-icon)] transition hover:text-white hover:border-[var(--sec)]/40",
-              filter === "All" && "is-active",
-            ]}
-          >
-            {filter}
-          </button>
-        ))
-      }
-    </div>
-  </div>
+        <h2 class="cine-heading text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.08] text-white text-balance">
+          Featured Engineering Chapters
+        </h2>
 
-  <!-- 60fps Plasma-Platinum Card Stack Reveal Grid (Projects Showcase Only) -->
-  <div id="project-deck" class="project-deck grid grid-cols-1 sm:grid-cols-2 gap-5 auto-rows-fr">
-    {
-      allProjects.map((project, index) => (
-        <article
-          data-cats={project.cats.join(",")}
-          data-deck-card
-          data-deck-index={index}
-          data-tilt
-          data-tilt-max="6"
-          style={`--stack-delay: ${Math.min(index, 6) * 85}ms; --stack-rot: ${index % 2 === 0 ? "-5deg" : "5deg"}; --stack-x: ${index % 2 === 0 ? "22px" : "-22px"};`}
-          class="plasma-card tilt-card group relative flex flex-col h-full rounded-2xl p-[1px] overflow-hidden"
+        <p class="max-w-xl text-sm sm:text-base text-white/60 leading-relaxed text-balance">
+          A curated sequence of intelligent systems, autonomous machines, and production software — each built from first principles and documented as a full case study.
+        </p>
+
+        <!-- Minimal Cinema Filter Strip -->
+        <div
+          class="flex flex-wrap items-center justify-center gap-2 pt-3"
+          role="group"
+          aria-label="Filter projects"
         >
-          <!-- Animated Plasma-Platinum Rim Layer -->
-          <div class="plasma-rim pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
+          {
+            filters.map((filter) => (
+              <button
+                type="button"
+                data-filter={filter}
+                class:list={[
+                  "cine-filter rounded-full border border-white/12 bg-white/[0.03] px-4 py-1.5 text-xs font-medium tracking-wide text-white/65 backdrop-blur-md transition duration-300 hover:text-white hover:border-white/30",
+                  filter === "All" && "is-active",
+                ]}
+              >
+                {filter}
+              </button>
+            ))
+          }
+        </div>
+      </header>
 
-          <!-- Inner Graphite Card Surface -->
-          <div class="relative z-10 flex flex-col h-full rounded-[15px] bg-[#16171f] overflow-hidden">
-            <!-- Platinum Specular Sweep Overlay on Hover -->
-            <div class="plasma-sheen pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+      <!-- Alternating Cinematic Project Chapters -->
+      <div class="space-y-24 md:space-y-36" id="cine-chapters">
+        {
+          allProjects.map((project, index) => {
+            const isEven = index % 2 === 1;
+            const isFinal = index === allProjects.length - 1;
+            const glow = chapterGlows[index % chapterGlows.length];
+            const words = project.title.split(" ");
+            const chapterNum = String(index + 1).padStart(2, "0");
 
-            <!-- Image Header with Floating Link Badges -->
-            <div class="relative shrink-0 overflow-hidden bg-[#101116]">
-              <a href={`${baseUrl}/work/${project.slug}`} class="block">
-                <img
-                  src={`${baseUrl}${project.image}`}
-                  alt={`${project.title} cover`}
-                  class="w-full h-44 object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
-                  loading={index < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </a>
-              <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full border border-white/25 bg-[#121316d9] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white backdrop-blur-md shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
-                {project.status}
-              </span>
-              <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-full bg-[var(--sec)] px-2.5 py-0.5 text-[10px] font-semibold text-[#0d0e12] hover:brightness-110 transition shadow-[0_4px_14px_rgba(168,85,247,0.5)]"
-                  >
-                    Live ↗
-                  </a>
-                )}
-                {project.codeUrl && (
-                  <a
-                    href={project.codeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-full bg-black/80 border border-white/20 px-2.5 py-0.5 text-[10px] font-medium text-white hover:border-[var(--sec)] transition backdrop-blur-md"
-                  >
-                    GitHub
-                  </a>
-                )}
-              </div>
-            </div>
+            return (
+              <article
+                data-cats={project.cats.join(",")}
+                data-cine-chapter
+                data-mask-dir={isFinal ? "bottom" : isEven ? "right" : "left"}
+                style={`--chapter-glow: ${glow};`}
+                class:list={[
+                  "cine-chapter relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center",
+                  isFinal && "cine-finale rounded-3xl border border-white/10 bg-[#08090e]/90 p-6 sm:p-10 md:p-12",
+                ]}
+              >
+                <!-- Subtle Chapter Spotlight Glow -->
+                <div
+                  class="cine-spotlight pointer-events-none absolute -inset-x-10 -inset-y-12 -z-10 opacity-0 transition-opacity duration-1000"
+                  aria-hidden="true"
+                ></div>
 
-            <!-- Card Content Body -->
-            <div class="relative z-10 p-5 flex flex-col gap-2.5 flex-1">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <a href={`${baseUrl}/work/${project.slug}`} class="hover:text-[var(--sec-2)] transition-colors">
-                    <h3 class="font-semibold text-base text-white leading-snug">{project.title}</h3>
-                  </a>
-                  <p class="text-[11px] font-mono text-[var(--sec-2)] mt-0.5">
-                    {String(index + 1).padStart(2, "0")} · {project.year} · {project.kicker}
-                  </p>
-                </div>
-                <a
-                  href={`${baseUrl}/work/${project.slug}`}
-                  aria-label={`Open ${project.title} case study`}
-                  class="text-white/40 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 text-sm"
+                <!-- Cinematic 16:9 Media Frame -->
+                <div
+                  class:list={[
+                    "lg:col-span-7 relative",
+                    isEven && "lg:order-2",
+                  ]}
                 >
-                  ↗
-                </a>
-              </div>
+                  <a
+                    href={`${baseUrl}/work/${project.slug}`}
+                    class="cine-frame group block relative overflow-hidden rounded-2xl border border-white/12 bg-[#090a0f] shadow-[0_30px_80px_-25px_rgba(0,0,0,0.95)] aspect-[16/9]"
+                    data-parallax-frame
+                  >
+                    <div class="cine-mask absolute inset-0 overflow-hidden rounded-2xl">
+                      <img
+                        src={`${baseUrl}${project.image}`}
+                        alt={`${project.title} — ${project.kicker}`}
+                        class="cine-img w-full h-full object-cover"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                    </div>
 
-              <p class="text-xs leading-relaxed text-[var(--white-icon)] line-clamp-3">
-                {project.summary}
-              </p>
+                    <!-- Subtle Cinema Vignette & Light Sweep -->
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#07080d]/55 via-transparent to-white/[0.04]" aria-hidden="true"></div>
+                    <div class="cine-sweep pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-              <!-- Compact Tech Pills -->
-              <div class="flex flex-wrap gap-1 mt-auto pt-2">
-                {project.tech.slice(0, 5).map((tech) => (
-                  <span class="rounded-md border border-white/10 bg-[#121318]/90 px-2 py-0.5 text-[10px] font-medium text-white/80">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </article>
-      ))
-    }
-  </div>
+                    <!-- Floating Chapter Watermark & Status -->
+                    <div class="pointer-events-none absolute top-4 left-4 flex items-center gap-2">
+                      <span class="rounded-full border border-white/20 bg-black/65 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-white/90 backdrop-blur-md">
+                        {project.status}
+                      </span>
+                    </div>
+                    <span
+                      class="pointer-events-none absolute bottom-3 right-4 font-mono text-xs tracking-[0.25em] text-white/55 drop-shadow"
+                      aria-hidden="true"
+                    >
+                      CH. {chapterNum} / {project.year}
+                    </span>
+                  </a>
+                </div>
 
-  {
-    site.githubUrl && (
-      <div class="mt-8 flex justify-center">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={site.githubUrl}
-          class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#181920] px-5 py-2 text-xs font-medium text-[var(--white-icon)] hover:text-white hover:border-[var(--sec)]/55 transition"
-        >
-          <span>More builds &amp; experiments on GitHub</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+                <!-- Editorial Project Narrative -->
+                <div
+                  class:list={[
+                    "lg:col-span-5 flex flex-col gap-5",
+                    isEven && "lg:order-1",
+                  ]}
+                >
+                  <!-- Chapter Index & Category -->
+                  <div class="cine-meta flex items-center gap-3">
+                    <span class="font-mono text-sm font-semibold text-[var(--sec-2)] tracking-widest">
+                      {chapterNum}
+                    </span>
+                    <span class="h-px w-8 bg-white/20"></span>
+                    <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/55">
+                      {project.kicker}
+                    </span>
+                  </div>
+
+                  <!-- Word-by-Word Masked Title Reveal -->
+                  <h3 class="cine-title text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight leading-[1.12] text-white">
+                    {words.map((word, wi) => (
+                      <span class="cine-word-mask inline-block overflow-hidden align-top mr-[0.26em]">
+                        <span
+                          class="cine-word inline-block"
+                          style={`--word-i: ${wi};`}
+                        >
+                          {word}
+                        </span>
+                      </span>
+                    ))}
+                  </h3>
+
+                  <!-- Description & Key Problem Insight -->
+                  <div class="cine-copy space-y-3">
+                    <p class="text-sm sm:text-[15px] leading-relaxed text-white/70">
+                      {project.summary}
+                    </p>
+                    <p class="text-xs leading-relaxed text-white/45 border-l border-[var(--sec)]/45 pl-3">
+                      {project.contribution}
+                    </p>
+                  </div>
+
+                  <!-- Staggered Tech Stack Badges -->
+                  <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
+                    {project.tech.slice(0, 6).map((tech, ti) => (
+                      <li
+                        class="cine-badge rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-sm"
+                        style={`--badge-i: ${ti};`}
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <!-- Action Controls -->
+                  <div class="cine-actions flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href={`${baseUrl}/work/${project.slug}`}
+                      class="group/cta inline-flex items-center gap-2 rounded-full bg-white text-[#0b0c12] px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition duration-300 hover:bg-[var(--sec-2)] hover:shadow-[0_0_28px_rgba(168,85,247,0.45)]"
+                    >
+                      <span>View Project</span>
+                      <span class="transition-transform duration-300 group-hover/cta:translate-x-0.5" aria-hidden="true">→</span>
+                    </a>
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2.5 text-xs sm:text-sm font-medium text-white/85 transition duration-300 hover:border-[var(--sec)]/60 hover:text-white"
+                      >
+                        <span>Live Demo</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+
+                    {project.codeUrl && (
+                      <a
+                        href={project.codeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2.5 text-xs sm:text-sm font-medium text-white/65 transition duration-300 hover:border-white/35 hover:text-white"
+                      >
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
       </div>
-    )
-  }
+
+      <!-- Cinematic Closing Sequence -->
+      <div
+        class="cine-epilogue relative mt-28 md:mt-36 pt-20 pb-12 border-t border-white/10 flex flex-col items-center text-center gap-6"
+        data-cine-reveal
+      >
+        <div
+          class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[220px] rounded-full bg-[var(--sec)]/12 blur-[100px] -z-10"
+          aria-hidden="true"
+        ></div>
+
+        <p class="font-mono text-[11px] uppercase tracking-[0.42em] text-white/45">
+          End of Sequence
+        </p>
+
+        <h3 class="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[0.04em] text-white text-balance leading-[1.15]">
+          THE NEXT CHAPTER
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-[#f3f4f6] via-[#c084fc] to-[#a855f7] mt-1">
+            STARTS HERE.
+          </span>
+        </h3>
+
+        <p class="max-w-md text-sm sm:text-base text-white/55 leading-relaxed text-balance">
+          Have a bold robotics, AI, or software product in mind? Let&apos;s build something unforgettable.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--sec)] px-6 py-3 text-sm font-semibold text-[#0b0c12] transition duration-300 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_30px_rgba(168,85,247,0.45)]"
+          >
+            <span>Start a Conversation</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          {site.githubUrl && (
+            <a
+              href={site.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white/80 transition duration-300 hover:border-white/35 hover:text-white"
+            >
+              <span>All Repositories</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
-  const deck = document.getElementById("project-deck");
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-deck-card]"));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  const dealCards = (targets: HTMLElement[]) => {
-    if (prefersReduced) {
-      targets.forEach((c) => c.classList.add("is-dealt"));
-      return;
-    }
+  const chapters = Array.from(document.querySelectorAll<HTMLElement>("[data-cine-chapter]"));
+  const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-cine-reveal]"));
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
 
-    targets.forEach((card, i) => {
-      card.classList.remove("is-dealt");
-      card.style.setProperty("--stack-delay", `${Math.min(i, 7) * 90}ms`);
-    });
+  const revealEl = (el: HTMLElement) => el.classList.add("is-visible");
 
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        targets.forEach((card) => card.classList.add("is-dealt"));
-      });
-    });
-  };
-
-  // Initial scroll-triggered Plasma-Platinum deck deal
-  if (deck && !prefersReduced && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          dealCards(cards.filter((c) => !c.hidden));
-          io.disconnect();
-        }
-      },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
-    );
-    io.observe(deck);
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    chapters.forEach(revealEl);
+    reveals.forEach(revealEl);
   } else {
-    cards.forEach((c) => c.classList.add("is-dealt"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealEl(entry.target as HTMLElement);
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -60px 0px" }
+    );
+
+    chapters.forEach((c) => io.observe(c));
+    reveals.forEach((r) => io.observe(r));
   }
 
-  // Category filter with crisp re-deal stack reveal
+  // Smooth mouse-responsive parallax inside each cinematic 16:9 frame
+  if (!prefersReduced && canHover) {
+    document.querySelectorAll<HTMLElement>("[data-parallax-frame]").forEach((frame) => {
+      const img = frame.querySelector<HTMLElement>(".cine-img");
+      if (!img) return;
+      let raf = 0;
+
+      frame.addEventListener("pointermove", (e) => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const rect = frame.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          img.style.transform = `scale(1.055) translate3d(${(-px * 14).toFixed(1)}px, ${(-py * 10).toFixed(1)}px, 0)`;
+        });
+      });
+
+      frame.addEventListener("pointerleave", () => {
+        if (raf) cancelAnimationFrame(raf);
+        img.style.transform = "";
+      });
+    });
+  }
+
+  // Category filter with crisp cinematic re-reveal
   const applyFilter = (filter: string, animate = false) => {
-    buttons.forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.filter === filter);
+    filterBtns.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.filter === filter);
     });
 
     const visible: HTMLElement[] = [];
-    cards.forEach((card) => {
-      const cats = (card.dataset.cats ?? "").split(",");
-      const shouldHide = filter !== "All" && !cats.includes(filter);
-      card.hidden = shouldHide;
-      if (!shouldHide) visible.push(card);
+    chapters.forEach((ch) => {
+      const cats = (ch.dataset.cats ?? "").split(",");
+      const hide = filter !== "All" && !cats.includes(filter);
+      ch.hidden = hide;
+      if (!hide) visible.push(ch);
     });
 
-    if (animate) {
-      dealCards(visible);
+    if (animate && !prefersReduced) {
+      visible.forEach((ch) => ch.classList.remove("is-visible"));
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          visible.forEach((ch, idx) => {
+            window.setTimeout(() => ch.classList.add("is-visible"), idx * 90);
+          });
+        });
+      });
+    } else if (animate) {
+      visible.forEach((ch) => ch.classList.add("is-visible"));
     }
   };
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "All", true));
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.filter ?? "All", true));
   });
 
   document.querySelectorAll<HTMLElement>("[data-focus]").forEach((link) => {
@@ -232,100 +375,208 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
 </script>
 
 <style is:global>
-  @property --plasma-angle {
-    syntax: "<angle>";
-    initial-value: 120deg;
-    inherits: false;
+  /* Full-width cinema break-out inside narrow editorial layout */
+  .cine-bleed {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
   }
 
-  .project-deck {
-    perspective: 1400px;
+  .cine-backdrop {
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(168, 85, 247, 0.08), transparent 70%),
+      linear-gradient(180deg, #121316 0%, #07080d 8%, #090b12 50%, #06070c 92%, #121316 100%);
   }
 
-  /* Starting state: stacked tightly like a platinum deck waiting to be dealt */
-  .plasma-card {
+  /* Ultra-subtle cinema star/grain texture */
+  .cine-stars {
+    opacity: 0.35;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+      radial-gradient(rgba(192, 132, 252, 0.22) 1px, transparent 1px);
+    background-size: 92px 92px, 148px 148px;
+    background-position: 0 0, 44px 62px;
+  }
+
+  .cine-filter.is-active {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #0b0c12;
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.22);
+  }
+
+  /* Header & Epilogue fade reveal */
+  [data-cine-reveal] {
     opacity: 0;
-    transform-origin: center bottom;
-    transform:
-      perspective(1300px)
-      translate3d(var(--stack-x, 0px), 64px, -90px)
-      rotateX(16deg)
-      rotateZ(var(--stack-rot, 0deg))
-      scale(0.88);
-    filter: blur(8px) brightness(0.82);
-    box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.85);
+    transform: translate3d(0, 26px, 0);
+    filter: blur(6px);
     transition:
-      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.92s cubic-bezier(0.18, 1.15, 0.32, 1),
-      filter 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.4s ease;
-    transition-delay: var(--stack-delay, 0ms);
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-cine-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+
+  /* Chapter Spotlight */
+  .cine-spotlight {
+    background: radial-gradient(
+      ellipse 58% 65% at 50% 50%,
+      var(--chapter-glow, rgba(168, 85, 247, 0.14)),
+      transparent 72%
+    );
+  }
+
+  .cine-chapter.is-visible .cine-spotlight {
+    opacity: 1;
+  }
+
+  /* Final Project Deeper Spotlight Frame */
+  .cine-finale {
+    box-shadow:
+      0 35px 90px -28px rgba(0, 0, 0, 0.95),
+      0 0 70px -24px rgba(168, 85, 247, 0.25);
+  }
+
+  /* Cinematic Mask Reveal on Image */
+  .cine-frame {
+    perspective: 1200px;
+  }
+
+  .cine-mask {
+    clip-path: inset(0 100% 0 0 round 16px);
+    transition: clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-mask-dir="right"] .cine-mask {
+    clip-path: inset(0 0 0 100% round 16px);
+  }
+
+  [data-mask-dir="bottom"] .cine-mask {
+    clip-path: inset(100% 0 0 0 round 16px);
+  }
+
+  .cine-chapter.is-visible .cine-mask {
+    clip-path: inset(0 0 0 0 round 16px);
+  }
+
+  /* Image emerges from darkness with subtle zoom & focus settle */
+  .cine-img {
+    opacity: 0.15;
+    filter: blur(10px) brightness(0.65);
+    transform: scale(1.12);
+    transition:
+      opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity, filter;
   }
 
-  /* Dealt state: spring-settle crisp into grid slot */
-  .plasma-card.is-dealt {
+  .cine-chapter.is-visible .cine-img {
     opacity: 1;
-    transform: perspective(1300px) translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg) scale(1);
     filter: blur(0px) brightness(1);
-    box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.65);
+    transform: scale(1);
   }
 
-  /* Animated plasma-platinum metallic border rim */
-  .plasma-rim {
-    background: conic-gradient(
-      from var(--plasma-angle),
-      rgba(255, 255, 255, 0.14) 0deg,
-      rgba(168, 85, 247, 0.16) 70deg,
-      rgba(243, 244, 246, 0.85) 140deg,
-      rgba(192, 132, 252, 0.95) 185deg,
-      rgba(168, 85, 247, 0.18) 250deg,
-      rgba(255, 255, 255, 0.12) 360deg
+  .cine-frame:hover .cine-img {
+    transform: scale(1.035);
+    transition-duration: 0.65s;
+  }
+
+  /* Cinematic Light Sweep across revealed image */
+  .cine-sweep {
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.14) 48%,
+      rgba(192, 132, 252, 0.18) 53%,
+      transparent 68%
     );
-    opacity: 0.45;
-    transition: opacity 0.35s ease;
+    transform: translate3d(-120%, 0, 0);
   }
 
-  .plasma-card:hover .plasma-rim {
-    opacity: 1;
-    animation: plasmaSpin 3.4s linear infinite;
+  .cine-chapter.is-visible .cine-sweep {
+    animation: cineSweepOnce 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
   }
 
-  @keyframes plasmaSpin {
+  @keyframes cineSweepOnce {
+    from {
+      transform: translate3d(-120%, 0, 0);
+    }
     to {
-      --plasma-angle: 480deg;
+      transform: translate3d(120%, 0, 0);
     }
   }
 
-  /* Platinum diagonal specular sweep across card surface on hover */
-  .plasma-sheen {
-    background: linear-gradient(
-      115deg,
-      transparent 28%,
-      rgba(255, 255, 255, 0.11) 46%,
-      rgba(192, 132, 252, 0.18) 52%,
-      transparent 66%
-    );
-    transform: translate3d(-120%, 0, 0);
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Meta, Word-by-Word Title, Copy, Staggered Badges, Actions */
+  .cine-meta {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.7s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
   }
 
-  .plasma-card:hover .plasma-sheen {
-    transform: translate3d(120%, 0, 0);
+  .cine-chapter.is-visible .cine-meta {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
-  .plasma-card.is-dealt:hover {
-    box-shadow:
-      0 26px 56px -18px rgba(0, 0, 0, 0.85),
-      0 0 32px -6px rgba(168, 85, 247, 0.45),
-      0 0 12px -4px rgba(243, 244, 246, 0.25);
+  .cine-word {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(240ms + var(--word-i, 0) * 75ms);
   }
 
-  .filter-btn.is-active {
-    border-color: var(--sec);
-    background-color: var(--sec);
-    color: #0d0e12;
-    box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+  .cine-chapter.is-visible .cine-word {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .cine-copy {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.48s,
+      transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
+  }
+
+  .cine-chapter.is-visible .cine-copy {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .cine-badge {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.95);
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(560ms + var(--badge-i, 0) * 55ms);
+  }
+
+  .cine-chapter.is-visible .cine-badge {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .cine-actions {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.72s,
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
+  }
+
+  .cine-chapter.is-visible .cine-actions {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
   [hidden] {
@@ -333,14 +584,23 @@ const filters = ["All", "AI", "Robotics", "IoT", "Web", "ML", "Hardware"];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .plasma-card {
+    .cine-mask {
+      clip-path: none !important;
+    }
+    .cine-img,
+    .cine-meta,
+    .cine-word,
+    .cine-copy,
+    .cine-badge,
+    .cine-actions,
+    [data-cine-reveal] {
       opacity: 1 !important;
       transform: none !important;
       filter: none !important;
       transition: none !important;
     }
-    .plasma-card:hover .plasma-rim {
-      animation: none !important;
+    .cine-sweep {
+      display: none !important;
     }
   }
 </style>

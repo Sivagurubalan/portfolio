@@ -155,7 +155,7 @@ export const site = {
         "Scam messages arrive as polished, plausible copy. Judging them by gut fails exactly when the stakes are highest — a fake internship offer, a lookalike bank link, a courier payment SMS.",
       contribution:
         "Interface, analysis flow and the API boundary that keeps the model key off the client.",
-      image: "/projects/scamshield.svg",
+      image: "/projects/scamshield.jpg",
       tech: [
         "React",
         "TypeScript",
@@ -244,7 +244,7 @@ export const site = {
         "Keyboard and joystick control keep a robot tied to a controller. A robot that reads a visual command closes the full loop from perception to motion.",
       contribution:
         "Chassis and driver wiring, the Wi-Fi command protocol, and the recognition-to-motion pipeline.",
-      image: "/projects/omnidirectional-robot.svg",
+      image: "/projects/omnidirectional-robot.jpg",
       tech: [
         "ESP8266",
         "Motor driver",
@@ -618,7 +618,7 @@ export const site = {
         "Fraud is rare. A model that answers “legitimate” every time already scores over 99% accuracy and catches nothing.",
       contribution:
         "Data audit, preprocessing pipeline, baseline model and the evaluation that replaced accuracy with precision and recall.",
-      image: "/projects/fraud-detection.svg",
+      image: "/projects/fraud-detection.jpg",
       tech: ["Python", "pandas", "scikit-learn", "Logistic regression"],
       cats: ["ML", "AI"],
       caseStudy: {
