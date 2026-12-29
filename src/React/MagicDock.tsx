@@ -146,7 +146,7 @@ export default function MagicDock({
           }
         }}
         onMouseLeave={() => setMouseX(null)}
-        className="pointer-events-auto flex items-end gap-1 sm:gap-2 max-w-[calc(100vw-1rem)] rounded-full border border-white/12 bg-[#16171f]/88 backdrop-blur-2xl px-2 sm:px-3 py-1.5 sm:py-2 shadow-[0_14px_45px_rgba(0,0,0,0.75),0_0_24px_rgba(168,85,247,0.14)]"
+        className="liquid-glass pointer-events-auto flex items-end gap-1 sm:gap-2 max-w-[calc(100vw-1rem)] rounded-full px-2 sm:px-3 py-1.5 sm:py-2"
       >
         {navItems.map((item) => {
           const i = idx++;

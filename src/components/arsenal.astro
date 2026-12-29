@@ -110,7 +110,7 @@ const domains = [
           data-domain-card
           data-dir={isRight ? "right" : "left"}
           style={`--dom-delay: ${index * 115}ms; --dom-accent: ${domain.accent};`}
-          class="domain-scene group relative rounded-2xl border border-white/10 bg-[#14151c]/92 p-6 sm:p-8 flex flex-col gap-5 overflow-hidden"
+          class="domain-scene liquid-glass group relative rounded-[24px] p-6 sm:p-8 flex flex-col gap-5 overflow-hidden"
         >
           <!-- Animated Border Illumination Layer -->
           <div class="domain-border pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
@@ -263,7 +263,7 @@ const domains = [
         <div
           data-eco-card
           style={`--eco-delay: ${gi * 75}ms;`}
-          class="eco-card rounded-xl border border-white/10 bg-[#14151c]/85 p-4 space-y-2.5 hover:border-[var(--sec)]/45"
+          class="eco-card liquid-glass rounded-[20px] p-4 sm:p-5 space-y-2.5 hover:border-white/25"
         >
           <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--sec-2)]">
             {group.title}
