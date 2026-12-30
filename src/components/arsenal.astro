@@ -20,6 +20,7 @@ const domains = [
     ],
     tech: ["TypeScript", "JavaScript", "React", "Next.js", "Astro", "Node.js", "Express", "MySQL"],
     accent: "#a855f7",
+    bg: "/projects/bloomyourbrain.jpg",
   },
   {
     num: "02",
@@ -38,6 +39,7 @@ const domains = [
     ],
     tech: ["Python", "Gemini API", "scikit-learn", "Prompt Design", "Data Viz"],
     accent: "#c084fc",
+    bg: "/projects/scamshield.jpg",
   },
   {
     num: "03",
@@ -56,6 +58,7 @@ const domains = [
     ],
     tech: ["C / C++", "Arduino", "ESP8266", "ESP32", "Embedded C", "Sensors"],
     accent: "#38bdf8",
+    bg: "/projects/omnidirectional-robot.jpg",
   },
   {
     num: "04",
@@ -74,6 +77,7 @@ const domains = [
     ],
     tech: ["Tailwind CSS", "HTML5 / CSS3", "Figma", "Astro", "VS Code"],
     accent: "#e879f9",
+    bg: "/projects/electropro.jpg",
   },
 ];
 ---
@@ -83,11 +87,11 @@ const domains = [
   <div
     data-stack-parallax
     aria-hidden="true"
-    class="pointer-events-none absolute -top-12 right-1/4 w-[520px] h-[340px] rounded-full bg-[var(--sec)]/[0.055] blur-[120px] -z-10 will-change-transform"
+    class="pointer-events-none absolute -top-12 right-1/4 w-[600px] h-[400px] rounded-full bg-[var(--sec)]/[0.06] blur-[140px] -z-10 will-change-transform"
   ></div>
 
   <!-- Editorial Opening Header -->
-  <div data-stack-head class="stack-head max-w-3xl space-y-4 mb-12 md:mb-16">
+  <div data-stack-head class="stack-head max-w-3xl space-y-4 mb-12 md:mb-18">
     <p class="stack-head-item font-mono text-[11px] uppercase tracking-[0.34em] text-[var(--sec-2)]" style="--hd: 0ms">
       The Technology Universe · Skills, AI Tools &amp; Knowledge
     </p>
@@ -100,7 +104,7 @@ const domains = [
     </p>
   </div>
 
-  <!-- 4 Technical Domain Scenes (Cinematic Directional 3D Arrival + Cursor Lighting) -->
+  <!-- 4 Professional Tilt Domain Cards (Background Image + Glass Depth) -->
   <div class="domain-grid grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-14 md:mb-18">
     {
       domains.map((domain, index) => {
@@ -109,27 +113,37 @@ const domains = [
         <article
           data-domain-card
           data-dir={isRight ? "right" : "left"}
-          style={`--dom-delay: ${index * 115}ms; --dom-accent: ${domain.accent};`}
-          class="domain-scene liquid-glass group relative rounded-[24px] p-6 sm:p-8 flex flex-col gap-5 overflow-hidden"
+          style={`--dom-delay: ${index * 115}ms; --dom-accent: ${domain.accent}; --dom-bg: url(${domain.bg});`}
+          class="domain-scene group relative rounded-[30px] overflow-hidden border border-white/[0.10] bg-[#0c0d12]/40 backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
         >
+          <!-- Background Image Layer (domain-specific, pro photo) -->
+          <div
+            class="domain-bg absolute inset-0 -z-10"
+            style={`background-image: var(--dom-bg);`}
+            aria-hidden="true"
+          ></div>
+
+          <!-- Interior dark scrim so text stays readable over the photo -->
+          <div class="absolute inset-0 -z-9 bg-gradient-to-b from-[#0a0b10]/60 via-transparent to-[#0a0b10]/80" aria-hidden="true"></div>
+
           <!-- Animated Border Illumination Layer -->
-          <div class="domain-border pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
+          <div class="domain-border pointer-events-none absolute inset-0 rounded-[29px]" aria-hidden="true"></div>
 
           <!-- Cursor-Following Soft Radial Spotlight -->
-          <div class="domain-spotlight pointer-events-none absolute inset-0 rounded-2xl" aria-hidden="true"></div>
+          <div class="domain-spotlight pointer-events-none absolute inset-0 rounded-[29px]" aria-hidden="true"></div>
 
           <!-- One-Pass Diagonal Metallic Light Sweep -->
           <div class="domain-sweep pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
           <!-- Subtle Domain Lighting Accent -->
           <div
-            class="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full blur-[90px] opacity-15 group-hover:opacity-30 transition-opacity duration-500"
+            class="pointer-events-none absolute -top-28 -right-28 size-72 rounded-full blur-[100px] opacity-12 group-hover:opacity-24 transition-opacity duration-700"
             style={`background: ${domain.accent};`}
             aria-hidden="true"
           ></div>
 
           <!-- Header Row -->
-          <div class="domain-depth-sm relative z-10 flex items-start justify-between gap-4">
+          <div class="domain-depth-sm relative z-10 flex items-start justify-between gap-4 px-6 pt-6 sm:pt-8">
             <div class="space-y-1.5">
               <p class="font-mono text-[10px] uppercase tracking-[0.28em]" style={`color: ${domain.accent};`}>
                 {domain.eyebrow}
@@ -144,7 +158,7 @@ const domains = [
           </div>
 
           <!-- Custom Animated Architectural Schematic per Domain -->
-          <div class="domain-depth-md relative z-10 rounded-xl border border-white/[0.08] bg-[#0c0d12]/92 overflow-hidden h-36 sm:h-40 flex items-center justify-center transition-colors duration-300 group-hover:border-white/15">
+          <div class="domain-depth-md relative z-10 rounded-xl border border-white/[0.10] bg-[#0c0d12]/85 backdrop-blur-md overflow-hidden h-36 sm:h-44 flex items-center justify-center transition-colors duration-300 group-hover:border-white/20 mx-6 sm:mx-8 mt-4 sm:mt-6">
             {domain.id === "software" && (
               <svg viewBox="0 0 460 140" class="w-full h-full" aria-hidden="true">
                 <g stroke="rgba(168,85,247,0.35)" stroke-width="1.5" fill="none">
@@ -194,7 +208,6 @@ const domains = [
 
             {domain.id === "robotics" && (
               <svg viewBox="0 0 460 140" class="w-full h-full" aria-hidden="true">
-                <!-- Feedback Control Loop -->
                 <path d="M90 70 H155 M245 70 H315 M375 70 H405 V112 H65 V70 H90" fill="none" stroke="rgba(56,189,248,0.4)" stroke-width="1.5" stroke-dasharray="6 5" class="dom-flow"/>
                 <rect x="155" y="46" width="90" height="48" rx="10" fill="#181922" stroke="#38bdf8" stroke-width="1.6"/>
                 <text x="200" y="74" text-anchor="middle" font-family="monospace" font-size="10" fill="#e0f2fe">CONTROLLER</text>
@@ -208,7 +221,6 @@ const domains = [
 
             {domain.id === "creative" && (
               <svg viewBox="0 0 460 140" class="w-full h-full" aria-hidden="true">
-                <!-- Isometric Spatial Wireframe -->
                 <g transform="translate(230, 70)">
                   <polygon points="0,-42 66,-12 0,18 -66,-12" fill="rgba(232,121,249,0.12)" stroke="#e879f9" stroke-width="1.5"/>
                   <polygon points="-66,-12 0,18 0,48 -66,18" fill="rgba(24,25,34,0.88)" stroke="rgba(255,255,255,0.2)" stroke-width="1.3"/>
@@ -220,12 +232,12 @@ const domains = [
             )}
           </div>
 
-          <p class="relative z-10 text-sm leading-relaxed text-white/70">
+          <p class="relative z-10 px-6 sm:px-8 text-sm leading-relaxed text-white/75 mt-2 sm:mt-4">
             {domain.summary}
           </p>
 
           <!-- Real Capabilities Grid -->
-          <ul class="relative z-10 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white/70">
+          <ul class="relative z-10 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-white/70 px-6 sm:px-8 mt-4 sm:mt-6">
             {domain.capabilities.map((cap) => (
               <li class="flex items-center gap-2">
                 <span class="size-1.5 rounded-full shrink-0" style={`background: ${domain.accent};`}></span>
@@ -235,9 +247,9 @@ const domains = [
           </ul>
 
           <!-- Grounded Tech Pills -->
-          <div class="relative z-10 mt-auto pt-3 border-t border-white/[0.08] flex flex-wrap gap-1.5">
+          <div class="relative z-10 mt-auto pt-4 border-t border-white/[0.10] flex flex-wrap gap-1.5 px-6 sm:px-8 pb-6 sm:pb-8">
             {domain.tech.map((item) => (
-              <span class="rounded-md border border-white/10 bg-[#121318] px-2.5 py-1 text-[11px] font-medium text-white/80 transition-colors duration-200 group-hover:border-white/20">
+              <span class="rounded-md border border-white/10 bg-[#121318]/80 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-white/80 transition-colors duration-200 group-hover:border-white/25 group-hover:bg-white/10">
                 {item}
               </span>
             ))}
@@ -248,36 +260,58 @@ const domains = [
     }
   </div>
 
-  <!-- Authentic Technical Ecosystem Matrix (straight from site.ts) -->
-  <div class="mb-12">
-    <div data-reveal="up" class="flex items-center justify-between gap-4 mb-5">
-      <h3 class="text-lg sm:text-xl font-semibold text-white tracking-tight">
-        Technical Ecosystem
-      </h3>
-      <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">
-        Verified from builds
+  <!-- Technical Ecosystem — Horizontal Motion Stack -->
+  <div class="eco-section mb-16 md:mb-20">
+    <div class="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+      <div class="space-y-0.5">
+        <h3 class="text-lg sm:text-xl font-semibold text-white tracking-tight">
+          Technical Ecosystem
+        </h3>
+        <p class="text-xs text-[var(--white-icon)]">Verified from real builds</p>
+      </div>
+      <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--sec-2)]">
+        Horizontal stack · drag or scroll
       </span>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-      {site.arsenal.map((group, gi) => (
-        <div
-          data-eco-card
-          style={`--eco-delay: ${gi * 75}ms;`}
-          class="eco-card liquid-glass rounded-[20px] p-4 sm:p-5 space-y-2.5 hover:border-white/25"
-        >
-          <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--sec-2)]">
-            {group.title}
-          </p>
-          <ul class="space-y-1.5 text-xs text-white/75">
-            {group.items.map((item) => (
-              <li class="flex items-center gap-2">
-                <span class="size-1 rounded-full bg-white/35 shrink-0"></span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+
+    <div
+      data-eco-stack
+      class="eco-stack relative overflow-hidden max-w-full"
+    >
+      <div class="eco-track inline-flex gap-4 sm:gap-6 lg:gap-8 min-w-0">
+        {site.arsenal.map((group, gi) => (
+          <div
+            data-eco-card
+            style={`--eco-delay: ${gi * 60}ms;`}
+            class="eco-card liquid-glass shrink-0 rounded-[24px] border border-white/[0.10] bg-[#101218]/70 backdrop-blur-xl p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] min-w-[220px] sm:min-w-[260px]"
+          >
+            <div class="flex items-center gap-2 mb-3 sm:mb-4">
+              <div class="size-2.5 sm:size-3 rounded-full shrink-0" style={`background: ${group.title === "Programming" ? "#a855f7" : group.title === "Web & applications" ? "#38bdf8" : group.title === "AI & data" ? "#c084fc" : group.title === "Robotics & embedded" ? "#22d3ee" : "#e879f9"}; box-shadow: 0 0 14px color-mix(in srgb, currentColor 40%, transparent);`} aria-hidden="true"></div>
+              <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[var(--sec-2)] leading-none">
+                {group.title}
+              </p>
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-white/80 leading-snug">
+              {group.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="size-1 sm:size-1.5 mt-1 sm:mt-1.5 rounded-full bg-white/30 shrink-0"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <!-- Stack depth glow ends -->
+      <div class="eco-end absolute right-0 top-0 bottom-0 w-20 sm:w-24 pointer-events-none bg-gradient-to-r from-transparent via-[#0a0b10]/40 to-[#0a0b10] -z-10" aria-hidden="true"></div>
+
+      <!-- Scroll hint -->
+      <div class="eco-hint mt-4 sm:mt-6 flex items-center gap-2 text-xs text-[var(--white-icon)]/60 font-mono uppercase tracking-wider">
+        <span aria-hidden="true">⟵</span>
+        <span>Swipe or scroll to explore the stack</span>
+        <span aria-hidden="true">⟶</span>
+      </div>
     </div>
   </div>
 
@@ -302,13 +336,16 @@ const domains = [
   const head = document.querySelector<HTMLElement>("[data-stack-head]");
   const domainCards = Array.from(document.querySelectorAll<HTMLElement>("[data-domain-card]"));
   const ecoCards = Array.from(document.querySelectorAll<HTMLElement>("[data-eco-card]"));
+  const ecoSection = document.querySelector<HTMLElement>("[data-eco-stack]")?.parentElement;
   const parallaxBg = document.querySelector<HTMLElement>("[data-stack-parallax]");
   const section = document.getElementById("stack");
+  const ecoTrack = document.querySelector<HTMLElement>("[data-eco-track]");
 
   if (prefersReduced || !("IntersectionObserver" in window)) {
     head?.classList.add("is-visible");
     domainCards.forEach((c) => c.classList.add("is-visible"));
     ecoCards.forEach((c) => c.classList.add("is-visible"));
+    ecoSection?.classList.add("is-visible");
   } else {
     const onceObserver = new IntersectionObserver(
       (entries) => {
@@ -325,13 +362,14 @@ const domains = [
     if (head) onceObserver.observe(head);
     domainCards.forEach((c) => onceObserver.observe(c));
     ecoCards.forEach((c) => onceObserver.observe(c));
+    if (ecoSection) onceObserver.observe(ecoSection);
   }
 
   // Smooth cursor-reactive 3D tilt + spotlight (desktop fine pointers only)
   if (!prefersReduced && canHover) {
     domainCards.forEach((card) => {
       let rafId = 0;
-      const maxTilt = 5;
+      const maxTilt = 6;
 
       card.addEventListener("pointermove", (e) => {
         if (!card.classList.contains("is-visible")) return;
@@ -340,12 +378,19 @@ const domains = [
           const rect = card.getBoundingClientRect();
           const px = (e.clientX - rect.left) / rect.width;
           const py = (e.clientY - rect.top) / rect.height;
-          const rotY = (px - 0.5) * maxTilt * 2;
-          const rotX = (0.5 - py) * maxTilt * 2;
+          const rotY = (px - 0.5) * maxTilt;
+          const rotX = (0.5 - py) * maxTilt;
 
           card.style.setProperty("--mx", `${(px * 100).toFixed(2)}%`);
           card.style.setProperty("--my", `${(py * 100).toFixed(2)}%`);
-          card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(0, -6px, 8px)`;
+          card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(0, -8px, 16px)`;
+
+          // Parallax the background image opposite to the card tilt for depth
+          const bg = card.querySelector(".domain-bg");
+          if (bg) {
+            bg.style.transform = `translate3d(${(px - 0.5) * 24}px, ${(py - 0.5) * 24}px, 0)`;
+            bg.style.filter = `scale(${1 + Math.abs(px - 0.5) * 0.15})`;
+          }
         });
       });
 
@@ -357,6 +402,11 @@ const domains = [
         if (rafId) cancelAnimationFrame(rafId);
         card.classList.remove("is-hovering");
         card.style.transform = "";
+        const bg = card.querySelector(".domain-bg");
+        if (bg) {
+          bg.style.transform = "";
+          bg.style.filter = "";
+        }
       });
     });
 
@@ -382,11 +432,105 @@ const domains = [
       updateParallax();
     }
   }
+
+  // Horizontal motion stack — scroll / drag interaction
+  if (ecoTrack) {
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+    let raf = 0;
+
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+
+    const lerp = (start, end, t) => start + (end - start) * t;
+
+    let targetScroll = ecoTrack.scrollLeft;
+
+    const animate = () => {
+      const diff = targetScroll - ecoTrack.scrollLeft;
+      if (Math.abs(diff) > 0.5) {
+        ecoTrack.scrollLeft = lerp(ecoTrack.scrollLeft, targetScroll, 0.12);
+        raf = requestAnimationFrame(animate);
+      } else {
+        ecoTrack.scrollLeft = targetScroll;
+      }
+    };
+
+    ecoTrack.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      targetScroll += e.deltaY * 2;
+      targetScroll = Math.max(0, Math.min(targetScroll, ecoTrack.scrollWidth - ecoTrack.clientWidth));
+      if (!raf) raf = requestAnimationFrame(animate);
+    }, { passive: false });
+
+    ecoTrack.addEventListener("mousedown", (e) => {
+      isDown = true;
+      ecoTrack.classList.add("is-dragging");
+      startX = e.pageX - ecoTrack.offsetLeft;
+      scrollLeft = ecoTrack.scrollLeft;
+      ecoTrack.style.cursor = "grabbing";
+    });
+
+    ecoTrack.addEventListener("mouseleave", () => {
+      isDown = false;
+      ecoTrack.classList.remove("is-dragging");
+      ecoTrack.style.cursor = "";
+    });
+
+    ecoTrack.addEventListener("mouseup", () => {
+      isDown = false;
+      ecoTrack.classList.remove("is-dragging");
+      ecoTrack.style.cursor = "";
+    });
+
+    ecoTrack.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - ecoTrack.offsetLeft;
+      const walk = (x - startX) * 1.6;
+      targetScroll = scrollLeft - walk;
+      targetScroll = Math.max(0, Math.min(targetScroll, ecoTrack.scrollWidth - ecoTrack.clientWidth));
+    });
+
+    // Touch support
+    ecoTrack.addEventListener("touchstart", (e) => {
+      isDown = true;
+      startX = e.touches[0].pageX - ecoTrack.offsetLeft;
+      scrollLeft = ecoTrack.scrollLeft;
+    }, { passive: false });
+
+    ecoTrack.addEventListener("touchmove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.touches[0].pageX - ecoTrack.offsetLeft;
+      const walk = (x - startX) * 1.6;
+      targetScroll = scrollLeft - walk;
+      targetScroll = Math.max(0, Math.min(targetScroll, ecoTrack.scrollWidth - ecoTrack.clientWidth));
+      if (!raf) raf = requestAnimationFrame(animate);
+    }, { passive: false });
+
+    ecoTrack.addEventListener("touchend", () => {
+      isDown = false;
+    });
+  }
 </script>
 
 <style is:global>
-  .domain-grid {
-    perspective: 1400px;
+  .domain-section {
+    perspective: 1600px;
+  }
+
+  /* Domain background image — covers card, subtle scale on hover */
+  .domain-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1), filter 1s cubic-bezier(0.25, 1, 0.5, 1);
+    filter: saturate(1.05) contrast(1.02);
+  }
+
+  .domain-scene.is-hovering .domain-bg {
+    filter: saturate(1.15) contrast(1.08) brightness(1.04);
   }
 
   /* Staggered Section Header Arrival */
@@ -407,35 +551,35 @@ const domains = [
     filter: blur(0px);
   }
 
-  /* Cinematic Directional 3D Knowledge Card Entrance */
+  /* Professional Tilt Domain Card Entrance */
   .domain-scene {
     opacity: 0;
-    filter: blur(7px);
+    filter: blur(10px);
     transform-style: preserve-3d;
     transform-origin: center bottom;
     transform:
       perspective(1200px)
-      translate3d(-26px, 50px, -36px)
-      rotateX(10deg)
-      rotateY(5deg)
-      scale(0.95);
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+      translate3d(-28px, 60px, -40px)
+      rotateX(12deg)
+      rotateY(6deg)
+      scale(0.93);
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85);
     transition:
-      opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
-      transform 0.96s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
-      filter 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
-      border-color 0.35s ease,
-      box-shadow 0.45s ease;
+      opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
+      transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
+      filter 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--dom-delay, 0ms),
+      border-color 0.4s ease,
+      box-shadow 0.5s ease;
     will-change: transform, opacity, filter;
   }
 
   .domain-scene[data-dir="right"] {
     transform:
       perspective(1200px)
-      translate3d(26px, 50px, -36px)
-      rotateX(10deg)
-      rotateY(-5deg)
-      scale(0.95);
+      translate3d(28px, 60px, -40px)
+      rotateX(12deg)
+      rotateY(-6deg)
+      scale(0.93);
   }
 
   .domain-scene.is-visible {
@@ -443,31 +587,30 @@ const domains = [
     filter: blur(0px);
     transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
     box-shadow:
-      0 14px 36px -14px rgba(0, 0, 0, 0.65),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      0 20px 48px -16px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
-  /* Snappy tracking while actively tilting */
   .domain-scene.is-visible.is-hovering {
     transition:
-      transform 0.1s linear,
-      border-color 0.3s ease,
-      box-shadow 0.35s ease;
+      transform 0.12s linear,
+      border-color 0.35s ease,
+      box-shadow 0.4s ease;
     box-shadow:
-      0 28px 64px -18px rgba(0, 0, 0, 0.85),
-      0 0 34px -14px var(--dom-accent, rgba(168, 85, 247, 0.4)),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      0 34px 76px -22px rgba(0, 0, 0, 0.9),
+      0 0 40px -16px var(--dom-accent, rgba(168, 85, 247, 0.35)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   /* Soft Cursor-Following Spotlight */
   .domain-spotlight {
     opacity: 0;
     background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--dom-accent, #a855f7) 18%, transparent),
-      transparent 68%
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--dom-accent, #a855f7) 16%, transparent),
+      transparent 70%
     );
-    transition: opacity 0.35s ease;
+    transition: opacity 0.4s ease;
   }
 
   .domain-scene.is-hovering .domain-spotlight,
@@ -475,19 +618,19 @@ const domains = [
     opacity: 1;
   }
 
-  /* Subtle Illuminated Border Rim */
+  /* Illuminated Border Rim */
   .domain-border {
     border: 1px solid transparent;
     background: radial-gradient(
-      280px circle at var(--mx, 50%) var(--my, 0%),
-      color-mix(in srgb, var(--dom-accent, #a855f7) 55%, rgba(255, 255, 255, 0.25)),
-      transparent 65%
+      320px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--dom-accent, #a855f7) 50%, rgba(255, 255, 255, 0.22)),
+      transparent 68%
     ) border-box;
     -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.4s ease;
   }
 
   .domain-scene.is-hovering .domain-border,
@@ -495,20 +638,20 @@ const domains = [
     opacity: 1;
   }
 
-  /* One-pass Diagonal Light Sweep on Arrival & Hover */
+  /* Diagonal Light Sweep */
   .domain-sweep {
     background: linear-gradient(
       115deg,
       transparent 30%,
-      rgba(255, 255, 255, 0.08) 48%,
-      color-mix(in srgb, var(--dom-accent, #a855f7) 14%, transparent) 52%,
+      rgba(255, 255, 255, 0.07) 48%,
+      color-mix(in srgb, var(--dom-accent, #a855f7) 12%, transparent) 52%,
       transparent 68%
     );
     transform: translate3d(-120%, 0, 0);
   }
 
   .domain-scene.is-visible .domain-sweep {
-    animation: domainSweep 1.3s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--dom-delay, 0ms) + 320ms) 1 both;
+    animation: domainSweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--dom-delay, 0ms) + 350ms) 1 both;
   }
 
   @keyframes domainSweep {
@@ -518,30 +661,57 @@ const domains = [
 
   /* Layered Inner Depth */
   .domain-depth-sm {
-    transform: translateZ(14px);
+    transform: translateZ(16px);
   }
 
   .domain-depth-md {
-    transform: translateZ(20px);
+    transform: translateZ(24px);
   }
 
   /* Touch-friendly mobile press feedback */
   @media (hover: none) {
     .domain-scene:active {
-      transform: scale(0.985);
-      border-color: rgba(255, 255, 255, 0.22);
+      transform: scale(0.97);
+      border-color: rgba(255, 255, 255, 0.2);
     }
   }
 
-  /* Staggered Technical Ecosystem Cards */
+  /* ========================
+     Technical Ecosystem — Horizontal Motion Stack
+     ======================== */
+  .eco-section {
+    perspective: 1200px;
+  }
+
+  .eco-stack {
+    mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+  }
+
+  .eco-track {
+    transition: transform 0.15s linear;
+    scrollbar-width: none;
+  }
+
+  .eco-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eco-track.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+  }
+
   .eco-card {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, 24px, 0) rotateX(6deg) scale(0.97);
+    transform: perspective(1000px) translate3d(0, 22px, 0) rotateX(5deg) scale(0.96);
     transition:
       opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--eco-delay, 0ms),
-      transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--eco-delay, 0ms),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--eco-delay, 0ms),
       border-color 0.25s ease,
-      box-shadow 0.3s ease;
+      box-shadow 0.3s ease,
+      transform 0.2s ease;
+    will-change: transform, opacity;
   }
 
   .eco-card.is-visible {
@@ -550,8 +720,26 @@ const domains = [
   }
 
   .eco-card.is-visible:hover {
-    transform: translate3d(0, -4px, 0);
-    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.7);
+    transform: translate3d(0, -6px, 16px) scale(1.03);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 24px 52px -16px rgba(0, 0, 0, 0.75);
+    z-index: 5;
+  }
+
+  .eco-end {
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+  }
+
+  .eco-hint {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .eco-section.is-visible .eco-hint {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
   .dom-flow {
@@ -576,7 +764,8 @@ const domains = [
   @media (prefers-reduced-motion: reduce) {
     .stack-head-item,
     .domain-scene,
-    .eco-card {
+    .eco-card,
+    .eco-hint {
       opacity: 1 !important;
       transform: none !important;
       filter: none !important;
@@ -587,5 +776,19 @@ const domains = [
     .dom-pulse {
       animation: none !important;
     }
+    .eco-track {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Reveal the stack once visible */
+  .eco-section {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 0.7s ease, transform 0.8s ease;
+  }
+  .eco-section.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 </style>
