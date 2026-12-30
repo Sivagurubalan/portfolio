@@ -386,7 +386,7 @@ const domains = [
           card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(0, -8px, 16px)`;
 
           // Parallax the background image opposite to the card tilt for depth
-          const bg = card.querySelector(".domain-bg");
+          const bg = card.querySelector<HTMLElement>(".domain-bg");
           if (bg) {
             bg.style.transform = `translate3d(${(px - 0.5) * 24}px, ${(py - 0.5) * 24}px, 0)`;
             bg.style.filter = `scale(${1 + Math.abs(px - 0.5) * 0.15})`;
@@ -402,7 +402,7 @@ const domains = [
         if (rafId) cancelAnimationFrame(rafId);
         card.classList.remove("is-hovering");
         card.style.transform = "";
-        const bg = card.querySelector(".domain-bg");
+        const bg = card.querySelector<HTMLElement>(".domain-bg");
         if (bg) {
           bg.style.transform = "";
           bg.style.filter = "";
@@ -440,9 +440,7 @@ const domains = [
     let scrollLeft = 0;
     let raf = 0;
 
-    const ease = (x) => 1 - Math.pow(1 - x, 3);
-
-    const lerp = (start, end, t) => start + (end - start) * t;
+    const lerp = (start: number, end: number, t: number) => start + (end - start) * t;
 
     let targetScroll = ecoTrack.scrollLeft;
 
