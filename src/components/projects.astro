@@ -69,25 +69,26 @@ const chapterGlows = [
         </div>
       </header>
 
-      <!-- Alternating Cinematic Project Chapters -->
-      <div class="space-y-20 md:space-y-28" id="cine-chapters">
+      <!-- Project Tilt Cards (Left) + Step-by-Step Build & Features Timeline (Right) -->
+      <div class="space-y-16 md:space-y-24" id="cine-chapters">
         {
           allProjects.map((project, index) => {
-            const isEven = index % 2 === 1;
             const isFinal = index === allProjects.length - 1;
             const glow = chapterGlows[index % chapterGlows.length];
             const words = project.title.split(" ");
             const chapterNum = String(index + 1).padStart(2, "0");
+            const steps = project.caseStudy?.architecture?.slice(0, 5) ?? [];
+            const builtItems = project.caseStudy?.contribution?.slice(0, 3) ?? [];
 
             return (
               <article
                 data-cats={project.cats.join(",")}
                 data-cine-chapter
-                data-mask-dir={isFinal ? "bottom" : isEven ? "right" : "left"}
+                data-mask-dir={isFinal ? "bottom" : "left"}
                 style={`--chapter-glow: ${glow};`}
                 class:list={[
-                  "cine-chapter relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center",
-                  isFinal && "cine-finale rounded-3xl border border-white/10 bg-[#08090e]/90 p-6 sm:p-10 md:p-12",
+                  "cine-chapter relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch",
+                  isFinal && "cine-finale rounded-[28px] border border-white/10 bg-[#08090e]/85 p-5 sm:p-8 lg:p-10",
                 ]}
               >
                 <!-- Subtle Chapter Spotlight Glow (Clipped to prevent horizontal leak) -->
@@ -96,16 +97,15 @@ const chapterGlows = [
                   aria-hidden="true"
                 ></div>
 
-                <!-- Cinematic 16:9 Media Frame -->
+                <!-- LEFT SIDE: Liquid Glass 3D Tilt Project Card -->
                 <div
-                  class:list={[
-                    "lg:col-span-7 relative",
-                    isEven && "lg:order-2",
-                  ]}
+                  data-tilt
+                  data-tilt-max="4"
+                  class="tilt-card liquid-glass lg:col-span-6 relative rounded-[24px] p-4 sm:p-5 flex flex-col gap-5 overflow-hidden"
                 >
                   <a
                     href={`${baseUrl}/work/${project.slug}`}
-                    class="cine-frame group block relative overflow-hidden rounded-2xl border border-white/12 bg-[#090a0f] shadow-[0_30px_80px_-25px_rgba(0,0,0,0.95)] aspect-[16/9]"
+                    class="cine-frame group block relative overflow-hidden rounded-2xl border border-white/12 bg-[#090a0f] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)] aspect-[16/9]"
                     data-parallax-frame
                   >
                     <div class="cine-mask absolute inset-0 overflow-hidden rounded-2xl">
@@ -123,76 +123,66 @@ const chapterGlows = [
                     <div class="cine-sweep pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
                     <!-- Floating Chapter Watermark & Status -->
-                    <div class="pointer-events-none absolute top-4 left-4 flex items-center gap-2">
-                      <span class="rounded-full border border-white/20 bg-black/65 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-white/90 backdrop-blur-md">
+                    <div class="pointer-events-none absolute top-3.5 left-3.5 flex items-center gap-2">
+                      <span class="rounded-full border border-white/20 bg-black/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-white/90 backdrop-blur-md">
                         {project.status}
                       </span>
                     </div>
                     <span
-                      class="pointer-events-none absolute bottom-3 right-4 font-mono text-xs tracking-[0.25em] text-white/55 drop-shadow"
+                      class="pointer-events-none absolute bottom-3 right-4 font-mono text-xs tracking-[0.25em] text-white/60 drop-shadow"
                       aria-hidden="true"
                     >
                       CH. {chapterNum} / {project.year}
                     </span>
                   </a>
-                </div>
 
-                <!-- Editorial Project Narrative -->
-                <div
-                  class:list={[
-                    "lg:col-span-5 flex flex-col gap-5",
-                    isEven && "lg:order-1",
-                  ]}
-                >
-                  <!-- Chapter Index & Category -->
-                  <div class="cine-meta flex items-center gap-3">
-                    <span class="font-mono text-sm font-semibold text-[var(--sec-2)] tracking-widest">
-                      {chapterNum}
-                    </span>
-                    <span class="h-px w-8 bg-white/20"></span>
-                    <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/55">
-                      {project.kicker}
-                    </span>
-                  </div>
-
-                  <!-- Word-by-Word Masked Title Reveal -->
-                  <h3 class="cine-title text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight leading-[1.12] text-white">
-                    {words.map((word, wi) => (
-                      <span class="cine-word-mask inline-block overflow-hidden align-top mr-[0.26em]">
-                        <span
-                          class="cine-word inline-block"
-                          style={`--word-i: ${wi};`}
-                        >
-                          {word}
-                        </span>
+                  <div class="flex flex-col gap-4 flex-1 px-1">
+                    <!-- Chapter Index & Category -->
+                    <div class="cine-meta flex items-center gap-3">
+                      <span class="font-mono text-sm font-semibold text-[var(--sec-2)] tracking-widest">
+                        {chapterNum}
                       </span>
-                    ))}
-                  </h3>
+                      <span class="h-px w-8 bg-white/20"></span>
+                      <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/55">
+                        {project.kicker}
+                      </span>
+                    </div>
 
-                  <!-- Description & Key Problem Insight -->
-                  <div class="cine-copy space-y-3">
-                    <p class="text-sm sm:text-[15px] leading-relaxed text-white/70">
-                      {project.summary}
-                    </p>
-                    <p class="text-xs leading-relaxed text-white/45 border-l border-[var(--sec)]/45 pl-3">
-                      {project.contribution}
-                    </p>
-                  </div>
+                    <!-- Word-by-Word Masked Title Reveal -->
+                    <h3 class="cine-title text-2xl sm:text-3xl font-semibold tracking-tight leading-[1.12] text-white">
+                      {words.map((word, wi) => (
+                        <span class="cine-word-mask inline-block overflow-hidden align-top mr-[0.26em]">
+                          <span
+                            class="cine-word inline-block"
+                            style={`--word-i: ${wi};`}
+                          >
+                            {word}
+                          </span>
+                        </span>
+                      ))}
+                    </h3>
 
-                  <!-- Staggered Tech Stack Badges -->
-                  <ul class="flex flex-wrap gap-1.5 pt-1" aria-label="Technologies used">
-                    {project.tech.slice(0, 6).map((tech, ti) => (
-                      <li
-                        class="cine-badge rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-sm"
-                        style={`--badge-i: ${ti};`}
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                    <!-- Short Description -->
+                    <div class="cine-copy space-y-2.5">
+                      <p class="text-sm leading-relaxed text-white/70">
+                        {project.summary}
+                      </p>
+                    </div>
 
-                  <!-- Action Controls -->
-                  <div class="cine-actions flex flex-wrap items-center gap-3 pt-2">
+                    <!-- Staggered Tech Stack Badges -->
+                    <ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+                      {project.tech.slice(0, 6).map((tech, ti) => (
+                        <li
+                          class="cine-badge rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/80 backdrop-blur-sm"
+                          style={`--badge-i: ${ti};`}
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <!-- Action Controls -->
+                    <div class="cine-actions flex flex-wrap items-center gap-2.5 mt-auto pt-2">
                     <a
                       href={`${baseUrl}/work/${project.slug}`}
                       class="group/cta inline-flex items-center gap-2 rounded-full bg-white text-[#0b0c12] px-5 py-2.5 text-xs sm:text-sm font-semibold tracking-wide transition duration-300 hover:bg-[var(--sec-2)] hover:shadow-[0_0_28px_rgba(168,85,247,0.45)]"
@@ -213,17 +203,75 @@ const chapterGlows = [
                       </a>
                     )}
 
-                    {project.codeUrl && (
-                      <a
-                        href={project.codeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2.5 text-xs sm:text-sm font-medium text-white/65 transition duration-300 hover:border-white/35 hover:text-white"
-                      >
-                        <span>GitHub</span>
-                      </a>
-                    )}
+                      {project.codeUrl && (
+                        <a
+                          href={project.codeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-4 py-2.5 text-xs sm:text-sm font-medium text-white/65 transition duration-300 hover:border-white/35 hover:text-white"
+                        >
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
+                </div>
+
+                <!-- RIGHT SIDE: Step-by-Step Build & Features Timeline -->
+                <div class="liquid-glass lg:col-span-6 rounded-[24px] p-5 sm:p-7 flex flex-col gap-5">
+                  <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+                    <div>
+                      <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--sec-2)]">
+                        Step-by-Step Build Timeline
+                      </p>
+                      <h4 class="text-base sm:text-lg font-semibold text-white mt-0.5">
+                        How It Was Engineered &amp; Features
+                      </h4>
+                    </div>
+                    <span class="font-mono text-[11px] text-white/40">
+                      {steps.length} steps
+                    </span>
+                  </div>
+
+                  <!-- Vertical Build Steps Timeline -->
+                  <ol class="proj-timeline relative border-l border-white/15 pl-6 space-y-4">
+                    {steps.map((step, si) => (
+                      <li
+                        class="proj-step relative"
+                        style={`--step-i: ${si};`}
+                      >
+                        <span
+                          class="proj-step-dot absolute -left-[1.82rem] top-1 flex items-center justify-center size-5 rounded-full border border-[var(--sec)]/60 bg-[#0d0e14] font-mono text-[9px] font-bold text-[var(--sec-2)] shadow-[0_0_12px_rgba(168,85,247,0.45)]"
+                          aria-hidden="true"
+                        >
+                          {si + 1}
+                        </span>
+                        <p class="text-sm font-semibold text-white leading-snug">
+                          {step.label}
+                        </p>
+                        <p class="text-xs leading-relaxed text-white/60 mt-1">
+                          {step.detail}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+
+                  <!-- Built Features Summary -->
+                  {builtItems.length > 0 && (
+                    <div class="mt-auto pt-4 border-t border-white/[0.08] space-y-2">
+                      <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+                        Key Things Built
+                      </p>
+                      <ul class="space-y-1.5">
+                        {builtItems.map((item) => (
+                          <li class="flex items-start gap-2 text-xs leading-relaxed text-white/75">
+                            <span class="mt-1.5 size-1.5 rounded-full bg-[var(--sec)] shrink-0"></span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </article>
             );
@@ -579,6 +627,31 @@ const chapterGlows = [
   .cine-chapter.is-visible .cine-actions {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+
+  /* Staggered Step-by-Step Build Timeline on Right Side */
+  .proj-step {
+    opacity: 0;
+    transform: translate3d(16px, 10px, 0);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(280ms + var(--step-i, 0) * 105ms);
+  }
+
+  .cine-chapter.is-visible .proj-step {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  :root[data-theme="light"] .proj-step-dot {
+    background: #ffffff !important;
+    color: #6d28d9 !important;
+    border-color: rgba(124, 58, 237, 0.5) !important;
+  }
+
+  :root[data-theme="light"] .proj-timeline {
+    border-color: rgba(17, 19, 26, 0.14) !important;
   }
 
   [hidden] {
