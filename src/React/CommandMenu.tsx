@@ -84,7 +84,6 @@ export default function CommandMenu({
       { id: "home", label: "Go to Home", hint: "#home", group: "Navigate", action: () => jump("#home") },
       { id: "stack", label: "Technology Universe & Stack", hint: "#stack", group: "Navigate", action: () => jump("#stack") },
       { id: "work", label: "Cinematic Projects", hint: "#work", group: "Navigate", action: () => jump("#work") },
-      { id: "lab", label: "Interactive Lab & Demo", hint: "#lab", group: "Navigate", action: () => jump("#lab") },
       { id: "journey", label: "Engineering Journey", hint: "#journey", group: "Navigate", action: () => jump("#journey") },
       { id: "contact", label: "Contact Me", hint: "#contact", group: "Navigate", action: () => jump("#contact") },
       { id: "recruiter", label: "Toggle Recruiter Mode", hint: "Condensed view", group: "Actions", action: toggleRecruiter },
