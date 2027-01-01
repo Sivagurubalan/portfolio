@@ -2,6 +2,7 @@
 import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "@/styles/fonts.css";
 import { site } from "@/data/site";
+import EmberField from "@/React/EmberField";
 
 interface Props {
   title?: string;
@@ -27,7 +28,7 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050203" />
     <meta name="author" content={site.name} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
@@ -70,11 +71,11 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
       })();
     </script>
 
-    <!-- Portfolite Typography: Plus Jakarta Sans (Display) + Inter (UI/Body) -->
+    <!-- Cinematic Typography: Inter Tight (Heavy Uppercase Display) + Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -108,9 +109,9 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
   <body class="relative bg-[--background] pt-20 md:pt-24 pb-16 px-4 sm:px-6 lg:px-10 xl:px-14 text-[var(--white)] selection:bg-[var(--sec)] selection:text-[#020100] overflow-x-clip min-h-screen">
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- Refined NeuriaAI Ambient Canvas (Pure Black + Subtle Warm Bronze/Obsidian Depth) -->
+    <!-- Dark Crimson Obsidian Ambient Glows + Fixed 3D Ember Particle Field -->
     <div class="cinematic-atmos pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
-    <div class="cinematic-grain pointer-events-none fixed inset-0 -z-10" aria-hidden="true"></div>
+    <EmberField client:load />
 
     <div class="relative z-10 w-full max-w-[1400px] 2xl:max-w-[1560px] mx-auto">
       <slot />
@@ -254,19 +255,19 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
 
 <style is:global>
   :root {
-    --background: #000000;
-    --bg-charcoal: #0d0d0d;
-    --bg-navy: #0d0d0d;
-    --sec: #ffffff;
-    --sec-2: rgba(255, 255, 255, 0.85);
-    --sec-dark: #d4d4d4;
-    --accent-blue: #ffffff;
-    --accent-cyan: rgba(255, 255, 255, 0.65);
-    --white: #ffffff;
-    --white-icon: rgba(255, 255, 255, 0.65);
-    --white-icon-tr: rgba(255, 255, 255, 0.1);
-    --component-bg: #0d0d0d;
-    --component-bg-hover: #141414;
+    --background: #050203;
+    --bg-charcoal: #120608;
+    --bg-navy: #5a0a08;
+    --sec: #e8321e;
+    --sec-2: #ff6b52;
+    --sec-dark: #5a0a08;
+    --accent-blue: #e8321e;
+    --accent-cyan: #ff6b52;
+    --white: #f2eeea;
+    --white-icon: #a39b97;
+    --white-icon-tr: rgba(232, 50, 30, 0.2);
+    --component-bg: rgba(18, 7, 9, 0.72);
+    --component-bg-hover: rgba(32, 10, 12, 0.85);
     --line: rgba(255, 255, 255, 0.1);
   }
 
@@ -282,14 +283,19 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
     margin: 0;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1, h2, h3, .font-display {
     font-family:
-      "Plus Jakarta Sans",
+      "Inter Tight",
       "Inter",
       -apple-system,
       system-ui,
       sans-serif;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
+  }
+
+  h1, h2 {
+    font-weight: 800;
+    text-transform: uppercase;
   }
 
   /* Keyboard focus ring — visible on every interactive control */
@@ -327,59 +333,72 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
     outline: none;
   }
 
-  /* Portfolite Subtle Monochromatic Heading Shimmer */
+  /* Cinematic Off-White to Ember Heading Highlight */
   .custom-heading-bg {
-    background-image: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.62) 100%);
+    background-image: linear-gradient(180deg, #f2eeea 10%, #ff8a65 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
 
-  /* Pure Black Museum-Gallery Canvas */
+  /* Deep Crimson Obsidian Atmosphere */
   .cinematic-atmos {
-    background: #000000;
+    background:
+      radial-gradient(ellipse 68% 48% at 18% 12%, rgba(232, 50, 30, 0.17), transparent 62%),
+      radial-gradient(ellipse 58% 44% at 84% 38%, rgba(90, 10, 8, 0.34), transparent 64%),
+      radial-gradient(ellipse 62% 46% at 50% 92%, rgba(232, 50, 30, 0.12), transparent 65%),
+      #050203;
   }
 
-  /* Ultra-clean gallery crispness */
   .cinematic-grain {
     display: none;
   }
 
-  /* Reusable Portfolite #0d0d0d Gallery Surface */
+  /* Reusable Dark Crimson Glass Panel */
   .liquid-glass {
-    background: #0d0d0d !important;
+    background: rgba(16, 7, 8, 0.72) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 24px 60px -24px rgba(0, 0, 0, 0.95);
-    transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 24px 60px -24px rgba(0, 0, 0, 0.95),
+      0 0 36px -18px rgba(232, 50, 30, 0.22);
+    transition:
+      border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .liquid-glass:hover {
-    border-color: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(232, 50, 30, 0.42) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 138, 101, 0.16),
+      0 28px 66px -22px rgba(0, 0, 0, 0.98),
+      0 0 42px -14px rgba(232, 50, 30, 0.35);
   }
 
   :root[data-theme="light"] .cinematic-atmos {
-    background: #ffffff !important;
+    background:
+      radial-gradient(ellipse 65% 45% at 15% 10%, rgba(232, 50, 30, 0.08), transparent 62%),
+      #faf7f5 !important;
   }
 
   :root[data-theme="light"] .custom-heading-bg {
-    background-image: linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.58) 100%) !important;
+    background-image: linear-gradient(180deg, #170b0b 0%, #c82313 100%) !important;
   }
 
   :root[data-theme="light"] .liquid-glass {
-    background: #f5f5f5 !important;
-    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(23, 11, 11, 0.1) !important;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      0 18px 40px -22px rgba(0, 0, 0, 0.08) !important;
+      0 18px 40px -22px rgba(23, 11, 11, 0.12) !important;
   }
 
   :root[data-theme="light"] .liquid-glass:hover {
-    border-color: rgba(0, 0, 0, 0.24) !important;
+    border-color: rgba(232, 50, 30, 0.42) !important;
   }
 
   html {
@@ -438,21 +457,21 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
      Light Mode Theme (Architectural Platinum + Royal Violet)
      ========================================================= */
   :root[data-theme="light"] {
-    --background: #ffffff;
-    --sec: #000000;
-    --sec-2: rgba(0, 0, 0, 0.75);
-    --sec-dark: #262626;
-    --white: #000000;
-    --white-icon: rgba(0, 0, 0, 0.65);
-    --white-icon-tr: rgba(0, 0, 0, 0.1);
-    --component-bg: #f5f5f5;
-    --component-bg-hover: #ebebeb;
-    --line: rgba(0, 0, 0, 0.1);
+    --background: #faf7f5;
+    --sec: #c82313;
+    --sec-2: #a01b0e;
+    --sec-dark: #5a0a08;
+    --white: #170b0b;
+    --white-icon: #5c514e;
+    --white-icon-tr: rgba(23, 11, 11, 0.12);
+    --component-bg: #ffffff;
+    --component-bg-hover: #f3ece8;
+    --line: rgba(23, 11, 11, 0.1);
   }
 
   :root[data-theme="light"] body {
-    background-color: #ffffff !important;
-    color: #000000 !important;
+    background-color: #faf7f5 !important;
+    color: #170b0b !important;
   }
 
   :root[data-theme="light"] ::-webkit-scrollbar-track {

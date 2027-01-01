@@ -7,9 +7,13 @@ const { hero } = site;
 <section id="home" class="pb-12 sm:pb-16 pt-2">
   <!-- Signature NeuriaAI Framed Obsidian Hero Container -->
   <div class="liquid-glass relative rounded-[24px] sm:rounded-[30px] overflow-hidden p-7 sm:p-12 lg:p-16">
-    <!-- Subtle Monochromatic Gallery Top Light -->
+    <!-- Cinematic Crimson Rim Radial Glow -->
     <div
-      class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[780px] h-[300px] rounded-full bg-white/[0.045] blur-[120px]"
+      class="pointer-events-none absolute -top-24 -right-24 w-[640px] h-[520px] rounded-full bg-[#e8321e]/[0.16] blur-[120px]"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-24 left-12 w-[500px] h-[280px] rounded-full bg-[#5a0a08]/[0.28] blur-[110px]"
       aria-hidden="true"
     ></div>
 
@@ -28,11 +32,10 @@ const { hero } = site;
         </div>
 
         <h1
-          class="hero-enter text-4xl sm:text-5xl lg:text-6xl xl:text-[68px] font-medium tracking-[-0.045em] leading-[1.06] text-white text-balance"
+          class="hero-enter text-4xl sm:text-5xl lg:text-6xl xl:text-[72px] font-extrabold uppercase tracking-[-0.04em] leading-[1.02] text-[#f2eeea] text-balance"
           style="--hero-delay: 90ms"
         >
-          <span class="custom-heading-bg">Engineering</span> intelligent systems &amp;{" "}
-          <span class="text-white">automation</span>
+          Engineering <span class="custom-heading-bg">intelligent</span> systems<span class="text-[#e8321e]">.</span>
         </h1>
 
         <p
@@ -48,7 +51,7 @@ const { hero } = site;
         >
           <a
             href="#work"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition duration-200 hover:opacity-85 hover:-translate-y-0.5"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#e8321e] px-6 py-3 text-sm font-semibold text-[#f2eeea] transition duration-200 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(232,50,30,0.45)]"
           >
             <span>Explore Projects</span>
             <span aria-hidden="true">↗</span>
@@ -91,12 +94,17 @@ const { hero } = site;
         </dl>
       </div>
 
-      <!-- Right Column: Studio Portrait Framed in Rounded Obsidian Card -->
-      <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end" style="--hero-delay: 140ms">
+      <!-- Right Column: Studio Portrait with Concentric Rings & Orange-Red Rim Light -->
+      <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end relative" style="--hero-delay: 140ms">
+        <!-- Faint Concentric Radar Rings -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <div class="size-[340px] sm:size-[420px] rounded-full border border-[#e8321e]/20"></div>
+          <div class="absolute size-[410px] sm:size-[490px] rounded-full border border-white/[0.06]"></div>
+        </div>
         <div
           data-tilt
           data-tilt-max="4"
-          class="tilt-card relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] rounded-[24px] border border-white/15 bg-[#0a0b0b] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)] overflow-hidden"
+          class="tilt-card relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] rounded-[24px] border border-[#e8321e]/35 bg-[#0f0506] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.95),0_0_48px_-14px_rgba(232,50,30,0.4)] overflow-hidden"
         >
           <div class="w-full h-full rounded-[18px] overflow-hidden relative">
             <img
