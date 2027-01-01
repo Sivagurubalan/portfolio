@@ -155,7 +155,7 @@ export const site = {
         "Scam messages arrive as polished, plausible copy. Judging them by gut fails exactly when the stakes are highest — a fake internship offer, a lookalike bank link, a courier payment SMS.",
       contribution:
         "Interface, analysis flow and the API boundary that keeps the model key off the client.",
-      image: "/projects/scamshield.webp",
+      image: "/projects/scamshield-brand.png",
       tech: [
         "React",
         "TypeScript",
@@ -244,7 +244,7 @@ export const site = {
         "Keyboard and joystick control keep a robot tied to a controller. A robot that reads a visual command closes the full loop from perception to motion.",
       contribution:
         "Chassis and driver wiring, the Wi-Fi command protocol, and the recognition-to-motion pipeline.",
-      image: "/projects/omnidirectional-robot.webp",
+      image: "/projects/omnidirectional-robot-real.webp",
       tech: [
         "ESP8266",
         "Motor driver",
@@ -329,7 +329,7 @@ export const site = {
         "Plant data usually lives in disconnected systems, so a failing machine is discovered when production stops rather than when the vibration changed.",
       contribution:
         "System model, dashboard architecture, alert rules and the decision to label simulated data as simulated.",
-      image: "/projects/industry-os.webp",
+      image: "/projects/smart-factory-iot-real.jpg",
       tech: ["React", "TypeScript", "Three.js", "Gemini API", "Data visualisation"],
       cats: ["IoT", "Industry 4.0", "Web", "AI"],
       codeUrl: "https://github.com/Sivagurubalan/industry-operating-system",
@@ -405,7 +405,7 @@ export const site = {
         "Choosing parts means ten tabs, mismatched specs and a spreadsheet that goes stale before the build starts.",
       contribution:
         "Product model, comparison flow, BOM generation and the responsive interface.",
-      image: "/projects/electropro.webp",
+      image: "/projects/electropro-real.webp",
       tech: ["React", "TypeScript", "Express", "Gemini API"],
       cats: ["Web", "Hardware"],
       codeUrl: "https://github.com/Sivagurubalan/electropro",
@@ -474,7 +474,7 @@ export const site = {
         "Learning tools test recall in one flat mode, so practice stops being interesting long before it stops being useful.",
       contribution:
         "Question bank, round and scoring logic, streak and analytics views, audio and canvas interactions.",
-      image: "/projects/bloomyourbrain.webp",
+      image: "/projects/bloomyourbrain-real.jpg",
       tech: ["HTML5", "CSS3", "JavaScript", "Canvas", "Web Audio"],
       cats: ["Web", "AI"],
       codeUrl: "https://github.com/Sivagurubalan/AI-based-web-platforms",
@@ -549,7 +549,7 @@ export const site = {
         "Manual spraying exposes the operator to chemicals and wastes solution on rows that do not need it.",
       contribution:
         "Chassis and drive wiring, spray-mount integration, movement and spray testing.",
-      image: "/projects/agriculture-rover.svg",
+      image: "/projects/agriculture-rover-real.webp",
       tech: ["Arduino", "DC motors", "Servo", "Pump", "RF/Wi-Fi remote", "Embedded C"],
       cats: ["Robotics", "IoT", "Hardware"],
       caseStudy: {
@@ -618,7 +618,7 @@ export const site = {
         "Fraud is rare. A model that answers “legitimate” every time already scores over 99% accuracy and catches nothing.",
       contribution:
         "Data audit, preprocessing pipeline, baseline model and the evaluation that replaced accuracy with precision and recall.",
-      image: "/projects/fraud-detection.webp",
+      image: "/projects/fraud-detection-real.jpg",
       tech: ["Python", "pandas", "scikit-learn", "Logistic regression"],
       cats: ["ML", "AI"],
       caseStudy: {
