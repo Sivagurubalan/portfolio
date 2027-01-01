@@ -19,6 +19,218 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
 }));
 ---
 
-<section id="work" class="py-12 md:py-20 border-t border-white/[0.08]">
+<section id="work" class="bg-black py-12 md:py-20 border-t border-white/[0.08] text-white">
+  <!-- 3D Round Gallery (Pure Dark) -->
   <RoundGallery client:visible projects={allProjects} baseUrl={baseUrl} />
+
+  <!-- Stack-by-Stack Scrolling Project & Workflow Showcase -->
+  <div class="mt-20 md:mt-28 pt-14 md:pt-20 border-t border-white/[0.08]">
+    <header class="flex flex-col items-center text-center gap-3 mb-14 md:mb-20">
+      <p class="font-mono text-[10px] uppercase tracking-[0.36em] text-white/45">
+        Project Breakdown · 01 — {String(allProjects.length).padStart(2, "0")}
+      </p>
+      <h3 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-white">
+        Architecture &amp; Build Workflow
+      </h3>
+      <p class="max-w-xl text-xs sm:text-sm text-white/55 leading-relaxed">
+        Scroll through each project stack by stack — with its visual frame, engineering workflow, key things built, and source links.
+      </p>
+    </header>
+
+    <div class="space-y-10 md:space-y-14">
+      {allProjects.map((project, index) => {
+        const isEven = index % 2 === 1;
+        const isLogo = project.image.includes("scamshield-brand");
+        const chapterNum = String(index + 1).padStart(2, "0");
+
+        return (
+          <article
+            data-stack-card
+            class="stack-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch rounded-[24px] border border-white/[0.08] bg-[#060608] p-5 sm:p-7 lg:p-8"
+          >
+            <!-- Project Visual & Summary Column -->
+            <div
+              class:list={[
+                "lg:col-span-6 flex flex-col justify-between gap-5",
+                isEven && "lg:order-2",
+              ]}
+            >
+              <div class="space-y-4">
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-black">
+                  <img
+                    src={`${baseUrl}${project.image}`}
+                    alt={project.title}
+                    loading="lazy"
+                    class:list={[
+                      "w-full h-full transition-transform duration-700 hover:scale-[1.03]",
+                      isLogo ? "object-contain p-6 bg-white" : "object-cover",
+                    ]}
+                  />
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
+                    <span class="text-white/80 font-semibold">{chapterNum}</span>
+                    <span class="h-px w-5 bg-white/20"></span>
+                    <span>{project.kicker}</span>
+                    <span>·</span>
+                    <span>{project.year}</span>
+                  </div>
+
+                  <h4 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
+                    {project.title}
+                  </h4>
+
+                  <p class="text-xs sm:text-sm text-white/60 leading-relaxed">
+                    {project.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <span class="rounded-full border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/70">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={`${baseUrl}/work/${project.slug}`}
+                    class="rounded-full bg-white text-black px-4 py-2 text-xs font-medium hover:bg-white/85 transition-colors"
+                  >
+                    Case Study →
+                  </a>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2 text-xs font-medium hover:border-white/45 transition-colors"
+                    >
+                      Live Demo ↗
+                    </a>
+                  )}
+                  {project.codeUrl && (
+                    <a
+                      href={project.codeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2 text-xs font-medium hover:border-white/45 transition-colors"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <!-- Step-by-Step Workflow Column -->
+            <div
+              class:list={[
+                "lg:col-span-6 flex flex-col justify-between gap-6 rounded-2xl border border-white/[0.06] bg-black/60 p-5 sm:p-6",
+                isEven && "lg:order-1",
+              ]}
+            >
+              <div class="space-y-5">
+                <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">
+                      Step-by-Step Build Workflow
+                    </p>
+                    <p class="text-sm sm:text-base font-semibold text-white mt-0.5">
+                      How It Was Engineered
+                    </p>
+                  </div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                    {project.steps.length} steps
+                  </span>
+                </div>
+
+                {project.steps.length > 0 && (
+                  <ol class="relative border-l border-white/[0.12] pl-5 space-y-4">
+                    {project.steps.map((step, stepIdx) => (
+                      <li class="relative">
+                        <span
+                          aria-hidden="true"
+                          class="absolute -left-[29px] top-0.5 size-4 rounded-full border border-white/25 bg-black flex items-center justify-center font-mono text-[9px] text-white/75"
+                        >
+                          {stepIdx + 1}
+                        </span>
+                        <p class="text-sm font-medium text-white leading-snug">
+                          {step.label}
+                        </p>
+                        <p class="text-xs text-white/55 mt-1 leading-relaxed">
+                          {step.detail}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+
+              {project.built.length > 0 && (
+                <div class="pt-4 border-t border-white/[0.08] space-y-2">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
+                    Key Things Built
+                  </p>
+                  <ul class="space-y-1.5">
+                    {project.built.map((item) => (
+                      <li class="flex items-start gap-2 text-xs text-white/65 leading-relaxed">
+                        <span class="text-white/40 mt-0.5">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
 </section>
+
+<style>
+  .stack-card {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .stack-card.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>("[data-stack-card]");
+  if (cards.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    cards.forEach((card) => observer.observe(card));
+  }
+</script>

@@ -106,44 +106,44 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[28px] border border-black/10"
+      className="relative w-full overflow-hidden rounded-[28px] border border-white/[0.08]"
       style={{
         background:
-          "linear-gradient(180deg, #fafaf7 0%, #f7f7f4 56%, #ecebe4 74%, #e3e1d8 100%)",
-        color: "#181816",
+          "linear-gradient(180deg, #050506 0%, #000000 58%, #070709 76%, #020203 100%)",
+        color: "#f2f2f0",
       }}
     >
-      {/* Overhead Museum Track Spotlight Glow */}
+      {/* Overhead Pure-Dark Gallery Spotlight Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] max-w-[110vw] h-[440px]"
         style={{
           background:
-            "radial-gradient(ellipse 52% 65% at 50% 0%, rgba(255,255,255,0.95) 0%, rgba(247,247,244,0.45) 45%, transparent 75%)",
+            "radial-gradient(ellipse 52% 65% at 50% 0%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 45%, transparent 75%)",
         }}
       />
 
-      {/* Subtle Curved Ceiling Horizon Line */}
+      {/* Subtle Ceiling Horizon Line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-black/[0.06]"
+        className="pointer-events-none absolute top-0 inset-x-0 h-px bg-white/[0.08]"
       />
 
       {/* Minimal Gallery Header Placard */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 px-6 sm:px-10 pt-8 sm:pt-10 pb-2">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-[#6d6a62]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-white/45">
             Round Gallery · Project Archive
           </p>
-          <h2 className="mt-1.5 text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#141413] normal-case">
+          <h2 className="mt-1.5 text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-white normal-case">
             Selected Works
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#5e5c55]">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-white/50">
           <span>Drag to walk</span>
-          <span className="h-px w-6 bg-black/20" />
-          <span className="tabular-nums font-semibold text-[#141413]">
+          <span className="h-px w-6 bg-white/20" />
+          <span className="tabular-nums font-semibold text-white">
             {String(activeIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>
         </div>
@@ -190,20 +190,20 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
                   backfaceVisibility: "hidden",
                 }}
               >
-                {/* Museum Framed Artwork */}
+                {/* Framed Dark Artwork */}
                 <div
-                  className="relative w-full h-full bg-white p-2 sm:p-2.5 transition-all duration-500"
+                  className="relative w-full h-full bg-[#0a0a0c] p-2 sm:p-2.5 transition-all duration-500"
                   style={{
                     border: isFront
-                      ? "1px solid rgba(20,20,19,0.22)"
-                      : "1px solid rgba(20,20,19,0.1)",
+                      ? "1px solid rgba(255,255,255,0.28)"
+                      : "1px solid rgba(255,255,255,0.09)",
                     boxShadow: isFront
-                      ? "0 30px 60px -18px rgba(20,20,19,0.34), 0 8px 20px -8px rgba(20,20,19,0.18)"
-                      : "0 18px 34px -18px rgba(20,20,19,0.22)",
-                    opacity: isFront ? 1 : 0.72,
+                      ? "0 30px 70px -18px rgba(0,0,0,0.95), 0 0 0 1px rgba(255,255,255,0.06)"
+                      : "0 18px 34px -18px rgba(0,0,0,0.85)",
+                    opacity: isFront ? 1 : 0.58,
                   }}
                 >
-                  <div className="w-full h-full overflow-hidden bg-[#f7f7f4] relative">
+                  <div className="w-full h-full overflow-hidden bg-black relative">
                     <img
                       src={`${baseUrl}${project.image}`}
                       alt={project.title}
@@ -221,11 +221,11 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
                   className="pointer-events-none absolute left-2 right-2 top-[calc(100%+10px)] h-20 overflow-hidden"
                   style={{
                     transform: "scaleY(-1)",
-                    opacity: isFront ? 0.16 : 0.08,
+                    opacity: isFront ? 0.14 : 0.05,
                     maskImage:
-                      "linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 90%)",
+                      "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 90%)",
                     WebkitMaskImage:
-                      "linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 90%)",
+                      "linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 90%)",
                   }}
                 >
                   <img
@@ -240,13 +240,13 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
           })}
         </div>
 
-        {/* Polished Gallery Floor Seam */}
+        {/* Polished Dark Gallery Floor Seam */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 border-t border-black/[0.06]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 border-t border-white/[0.06]"
           style={{
             background:
-              "linear-gradient(180deg, rgba(235,233,226,0.45) 0%, rgba(227,225,216,0.92) 100%)",
+              "linear-gradient(180deg, rgba(10,10,12,0.35) 0%, rgba(0,0,0,0.92) 100%)",
           }}
         />
       </div>
@@ -254,13 +254,13 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
       {/* Centered Active Artwork Placard + Navigation Controls */}
       <div className="relative z-20 px-6 sm:px-10 pt-5 pb-8 sm:pb-10 flex flex-col items-center text-center gap-4">
         <div className="space-y-1.5 max-w-xl">
-          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#706d64]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
             {activeProject.kicker} · {activeProject.year} · {activeProject.status}
           </p>
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#141413]">
+          <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
             {activeProject.title}
           </h3>
-          <p className="text-xs sm:text-sm text-[#57544c] leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
             {activeProject.summary}
           </p>
         </div>
@@ -271,7 +271,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
             type="button"
             onClick={() => stepBy(-1)}
             aria-label="Previous project"
-            className="size-10 rounded-full border border-black/15 bg-white text-[#141413] hover:bg-[#141413] hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+            className="size-10 rounded-full border border-white/15 bg-white/[0.03] text-white hover:bg-white hover:text-black transition-colors flex items-center justify-center cursor-pointer"
           >
             ←
           </button>
@@ -279,14 +279,14 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
           <button
             type="button"
             onClick={() => setSelectedIdx(activeIndex)}
-            className="rounded-full bg-[#141413] text-[#f7f7f4] px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-black/80 transition-colors cursor-pointer"
+            className="rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors cursor-pointer"
           >
             Inspect Work &amp; Workflow
           </button>
 
           <a
             href={`${baseUrl}/work/${activeProject.slug}`}
-            className="rounded-full border border-black/15 bg-white text-[#141413] px-4 py-2.5 text-xs sm:text-sm font-medium hover:border-black/40 transition-colors"
+            className="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2.5 text-xs sm:text-sm font-medium hover:border-white/45 transition-colors"
           >
             Case Study ↗
           </a>
@@ -295,7 +295,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
             type="button"
             onClick={() => stepBy(1)}
             aria-label="Next project"
-            className="size-10 rounded-full border border-black/15 bg-white text-[#141413] hover:bg-[#141413] hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+            className="size-10 rounded-full border border-white/15 bg-white/[0.03] text-white hover:bg-white hover:text-black transition-colors flex items-center justify-center cursor-pointer"
           >
             →
           </button>
@@ -313,33 +313,33 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
               onClick={() => goToIndex(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                 idx === activeIndex
-                  ? "w-7 bg-[#141413]"
-                  : "w-1.5 bg-black/20 hover:bg-black/45"
+                  ? "w-7 bg-white"
+                  : "w-1.5 bg-white/20 hover:bg-white/45"
               }`}
             />
           ))}
         </div>
       </div>
 
-      {/* Museum Artwork Detail Modal (Click active frame / Inspect Work) */}
+      {/* Pure-Dark Artwork Detail Modal (Click active frame / Inspect Work) */}
       {modalProject && (
         <div
-          className="fixed inset-0 z-[220] bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[220] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setSelectedIdx(null)}
           role="dialog"
           aria-modal="true"
           aria-label={modalProject.title}
         >
           <div
-            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-[#f7f7f4] text-[#141413] border border-black/10 shadow-[0_30px_90px_rgba(0,0,0,0.45)] p-5 sm:p-8 space-y-6"
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-[#08080a] text-white border border-white/12 shadow-[0_30px_90px_rgba(0,0,0,0.85)] p-5 sm:p-8 space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#6d6a62]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
                   {modalProject.kicker} · {modalProject.year} · {modalProject.status}
                 </p>
-                <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#141413] mt-1">
+                <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-white mt-1">
                   {modalProject.title}
                 </h3>
               </div>
@@ -347,13 +347,13 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
                 type="button"
                 onClick={() => setSelectedIdx(null)}
                 aria-label="Close detail view"
-                className="size-9 rounded-full border border-black/15 bg-white text-[#141413] hover:bg-[#141413] hover:text-white transition-colors shrink-0 cursor-pointer"
+                className="size-9 rounded-full border border-white/15 bg-white/[0.04] text-white hover:bg-white hover:text-black transition-colors shrink-0 cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-white border border-black/10 p-1.5">
+            <div className="aspect-[16/9] w-full rounded-xl overflow-hidden bg-black border border-white/10 p-1.5">
               <img
                 src={`${baseUrl}${modalProject.image}`}
                 alt={modalProject.title}
@@ -365,25 +365,25 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
               />
             </div>
 
-            <p className="text-sm sm:text-base text-[#48463f] leading-relaxed">
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed">
               {modalProject.summary}
             </p>
 
             {/* Step-by-Step Build Workflow */}
             {modalProject.steps.length > 0 && (
-              <div className="space-y-3 pt-2 border-t border-black/10">
-                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#6d6a62]">
+              <div className="space-y-3 pt-4 border-t border-white/10">
+                <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
                   Build Workflow
                 </p>
                 <ol className="space-y-2.5">
                   {modalProject.steps.map((step, i) => (
                     <li key={step.label} className="flex gap-3 text-sm">
-                      <span className="font-mono text-xs text-[#706d64] pt-0.5 shrink-0">
+                      <span className="font-mono text-xs text-white/40 pt-0.5 shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div>
-                        <p className="font-semibold text-[#141413]">{step.label}</p>
-                        <p className="text-xs text-[#5c5951] mt-0.5 leading-relaxed">{step.detail}</p>
+                        <p className="font-semibold text-white">{step.label}</p>
+                        <p className="text-xs text-white/60 mt-0.5 leading-relaxed">{step.detail}</p>
                       </div>
                     </li>
                   ))}
@@ -396,7 +396,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
               {modalProject.tech.map((t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-black/12 bg-white px-3 py-1 text-[11px] font-medium text-[#2c2b27]"
+                  className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-white/75"
                 >
                   {t}
                 </span>
@@ -404,10 +404,10 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
             </div>
 
             {/* Links */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-black/10">
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
               <a
                 href={`${baseUrl}/work/${modalProject.slug}`}
-                className="rounded-full bg-[#141413] text-[#f7f7f4] px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-black/80 transition-colors"
+                className="rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors"
               >
                 Open Full Case Study →
               </a>
@@ -416,7 +416,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
                   href={modalProject.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-black/15 bg-white text-[#141413] px-4 py-2.5 text-xs sm:text-sm font-medium hover:border-black/45 transition-colors"
+                  className="rounded-full border border-white/15 bg-white/[0.04] text-white px-4 py-2.5 text-xs sm:text-sm font-medium hover:border-white/45 transition-colors"
                 >
                   Live Demo ↗
                 </a>
@@ -426,7 +426,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
                   href={modalProject.codeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-black/15 bg-white text-[#141413] px-4 py-2.5 text-xs sm:text-sm font-medium hover:border-black/45 transition-colors"
+                  className="rounded-full border border-white/15 bg-white/[0.04] text-white px-4 py-2.5 text-xs sm:text-sm font-medium hover:border-white/45 transition-colors"
                 >
                   GitHub ↗
                 </a>
