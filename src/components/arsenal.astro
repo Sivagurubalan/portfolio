@@ -1,6 +1,5 @@
 ---
-import { site } from "@/data/site";
-import MovableObjects from "@/React/MovableObjects";
+import SkillsCapsule3D from "@/React/SkillsCapsule3D";
 
 const domains = [
   {
@@ -260,76 +259,9 @@ const domains = [
     }
   </div>
 
-  <!-- Technical Ecosystem — Responsive Capability Grid -->
-  <div class="eco-section mb-16 md:mb-20">
-    <div class="flex flex-wrap items-end justify-between gap-3 mb-6 sm:mb-8">
-      <div class="space-y-0.5">
-        <h3 class="text-lg sm:text-xl font-semibold text-white tracking-tight">
-          Technical Ecosystem
-        </h3>
-        <p class="text-xs text-[var(--white-icon)]">Verified from real builds</p>
-      </div>
-      <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--sec-2)]">
-        05 groups · hands-on
-      </span>
-    </div>
-
-    <div
-      data-eco-stack
-      class="eco-grid grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5"
-    >
-      {site.arsenal.map((group, gi) => {
-        const dotColor =
-          group.title === "Programming"
-            ? "#a855f7"
-            : group.title === "Web & applications"
-              ? "#38bdf8"
-              : group.title === "AI & data"
-                ? "#c084fc"
-                : group.title === "Robotics & embedded"
-                  ? "#22d3ee"
-                  : "#e879f9";
-        return (
-          <div
-            data-eco-card
-            style={`--eco-delay: ${gi * 70}ms;`}
-            class="eco-card liquid-glass flex flex-col rounded-[22px] border border-white/[0.10] bg-[#101218]/70 backdrop-blur-xl p-4 sm:p-5 lg:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
-          >
-            <div class="flex items-center gap-2 mb-3">
-              <span
-                class="size-2.5 rounded-full shrink-0"
-                style={`background: ${dotColor}; box-shadow: 0 0 12px ${dotColor}66;`}
-                aria-hidden="true"
-              ></span>
-              <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[var(--sec-2)] leading-tight">
-                {group.title}
-              </p>
-            </div>
-            <ul class="space-y-1.5 text-[11px] sm:text-xs lg:text-[13px] text-white/80 leading-snug">
-              {group.items.map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="size-1 mt-1.5 rounded-full bg-white/30 shrink-0"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}
-    </div>
-  </div>
-
-  <!-- Interactive Movable Physics Stack Playground -->
-  <div data-reveal="card" class="space-y-4">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 class="text-lg sm:text-xl font-semibold text-white tracking-tight">
-        Interactive Stack Playground
-      </h3>
-      <p class="text-xs text-[var(--white-icon)]">
-        Grab, drag, toss, or filter any tech stack, AI tool, or robotics concept.
-      </p>
-    </div>
-    <MovableObjects client:visible />
+  <!-- DesignUp Decade-Inspired 3D Skills & Knowledge Capsule (Replaces Technical Ecosystem & Interactive Stack Playground) -->
+  <div data-reveal="card" class="mt-6">
+    <SkillsCapsule3D client:visible />
   </div>
 </section>
 
