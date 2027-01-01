@@ -69,11 +69,13 @@ const chapterGlows = [
         </div>
       </header>
 
-      <!-- Project Tilt Cards (Left) + Step-by-Step Build & Features Timeline (Right) -->
+      <!-- Alternating Showcase: (Image - Workflow) / (Workflow - Image) -->
       <div class="space-y-16 md:space-y-24" id="cine-chapters">
         {
           allProjects.map((project, index) => {
+            const isEven = index % 2 === 1;
             const isFinal = index === allProjects.length - 1;
+            const isLogoCard = project.image.includes("scamshield-brand");
             const glow = chapterGlows[index % chapterGlows.length];
             const words = project.title.split(" ");
             const chapterNum = String(index + 1).padStart(2, "0");
@@ -84,7 +86,7 @@ const chapterGlows = [
               <article
                 data-cats={project.cats.join(",")}
                 data-cine-chapter
-                data-mask-dir={isFinal ? "bottom" : "left"}
+                data-mask-dir={isFinal ? "bottom" : isEven ? "right" : "left"}
                 style={`--chapter-glow: ${glow};`}
                 class:list={[
                   "cine-chapter relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch",
@@ -97,22 +99,31 @@ const chapterGlows = [
                   aria-hidden="true"
                 ></div>
 
-                <!-- LEFT SIDE: Liquid Glass 3D Tilt Project Card -->
+                <!-- Liquid Glass 3D Tilt Project Card (Alternates Left/Right on Desktop) -->
                 <div
                   data-tilt
                   data-tilt-max="4"
-                  class="tilt-card liquid-glass lg:col-span-6 relative rounded-[24px] p-4 sm:p-5 flex flex-col gap-5 overflow-hidden"
+                  class:list={[
+                    "tilt-card liquid-glass lg:col-span-6 relative rounded-[24px] p-4 sm:p-5 flex flex-col gap-5 overflow-hidden",
+                    isEven && "lg:order-2",
+                  ]}
                 >
                   <a
                     href={`${baseUrl}/work/${project.slug}`}
-                    class="cine-frame group block relative overflow-hidden rounded-2xl border border-white/12 bg-[#090a0f] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)] aspect-[16/9]"
+                    class:list={[
+                      "cine-frame group block relative overflow-hidden rounded-2xl border border-white/12 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.95)] aspect-[16/9]",
+                      isLogoCard ? "bg-white" : "bg-[#090a0f]",
+                    ]}
                     data-parallax-frame
                   >
                     <div class="cine-mask absolute inset-0 overflow-hidden rounded-2xl">
                       <img
                         src={`${baseUrl}${project.image}`}
                         alt={`${project.title} — ${project.kicker}`}
-                        class="cine-img w-full h-full object-cover"
+                        class:list={[
+                          "cine-img w-full h-full",
+                          isLogoCard ? "object-contain p-6 sm:p-10" : "object-cover",
+                        ]}
                         loading={index === 0 ? "eager" : "lazy"}
                         decoding="async"
                         width="1344"
@@ -219,8 +230,13 @@ const chapterGlows = [
                   </div>
                 </div>
 
-                <!-- RIGHT SIDE: Step-by-Step Build & Features Timeline -->
-                <div class="liquid-glass lg:col-span-6 rounded-[24px] p-5 sm:p-7 flex flex-col gap-5">
+                <!-- Step-by-Step Build & Features Timeline (Alternates Right/Left on Desktop) -->
+                <div
+                  class:list={[
+                    "liquid-glass lg:col-span-6 rounded-[24px] p-5 sm:p-7 flex flex-col gap-5",
+                    isEven && "lg:order-1",
+                  ]}
+                >
                   <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
                     <div>
                       <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--sec-2)]">
