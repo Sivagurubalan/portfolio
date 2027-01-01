@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 
-const FALLBACK_SITE = "https://portfolio-techpark.vercel.app";
+const FALLBACK_SITE = "https://portfolio-blue-omega-64.vercel.app";
 
 export function GET({ site: astroSite }: { site?: URL }): Response {
   const base = (astroSite?.toString() ?? FALLBACK_SITE).replace(/\/$/, "");
