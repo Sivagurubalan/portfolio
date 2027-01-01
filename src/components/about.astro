@@ -3,49 +3,20 @@ import { site } from "@/data/site";
 const { about } = site;
 ---
 
-<section id="about" class="py-12 md:py-16 border-t border-[#ffffff10] text-[var(--white)]">
-  <div class="w-full grid gap-8 lg:grid-cols-[1.35fr_1fr] items-start">
-    <div>
-      <p class="text-xs uppercase tracking-[0.3em] text-[var(--sec)] mb-3">
-        01 — About
-      </p>
-      <h2 class="text-2xl md:text-4xl font-medium leading-snug text-pretty">
-        {about.lead}
-      </h2>
-      <div class="mt-5 space-y-4 text-sm md:text-base leading-relaxed text-[var(--white-icon)]">
-        {about.body.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
-      <div
-        data-reveal="card"
-        style="--reveal-delay: 80ms"
-        class="liquid-glass mt-6 rounded-[22px] p-5 sm:p-6"
-      >
-        <p class="text-[10px] uppercase tracking-[0.2em] text-[var(--sec)]">
-          Building right now
-        </p>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--white-icon)]">
-          {about.currently}
-        </p>
-      </div>
-    </div>
-
-    <dl
-      data-reveal="card"
-      data-tilt
-      data-tilt-max="4"
-      style="--reveal-delay: 140ms"
-      class="liquid-glass tilt-card self-start rounded-[24px] divide-y divide-[#ffffff0d]"
-    >
-      {
-        about.facts.map((fact) => (
-          <div class="p-5">
-            <dt class="text-[10px] uppercase tracking-[0.2em] text-[#7d858d]">
-              {fact.label}
-            </dt>
-            <dd class="mt-1.5 text-sm text-[var(--white)]">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </div>
+<section id="about" class="py-8 md:py-12 border-t border-white/[0.08] text-[var(--white)]">
+  <dl
+    data-reveal="card"
+    class="liquid-glass grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] rounded-[24px] overflow-hidden"
+  >
+    {
+      about.facts.map((fact) => (
+        <div class="p-5 sm:p-6">
+          <dt class="text-[10px] font-mono uppercase tracking-[0.22em] text-[var(--sec)]">
+            {fact.label}
+          </dt>
+          <dd class="mt-1.5 text-sm font-medium text-[var(--white)]">{fact.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
 </section>

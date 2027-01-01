@@ -1,11 +1,11 @@
 ---
 import { site } from "@/data/site";
 
-const { hero } = site;
+const { about } = site;
 ---
 
 <section id="home" class="pb-12 sm:pb-16 pt-2">
-  <!-- Signature NeuriaAI Framed Obsidian Hero Container -->
+  <!-- Framed Dark Crimson Obsidian Hero Container -->
   <div class="liquid-glass relative rounded-[24px] sm:rounded-[30px] overflow-hidden p-7 sm:p-12 lg:p-16">
     <!-- Cinematic Crimson Rim Radial Glow -->
     <div
@@ -18,80 +18,40 @@ const { hero } = site;
     ></div>
 
     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Column: Monumental Editorial Intro -->
-      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <div
-          class="hero-enter inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--sec-2)]"
+      <!-- Left Column: About Introduction (replaces previous hero text) -->
+      <div class="lg:col-span-7 space-y-5 text-left">
+        <p
+          class="hero-enter text-xs font-mono uppercase tracking-[0.3em] text-[var(--sec)]"
           style="--hero-delay: 20ms"
         >
-          <span class="relative flex size-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
-          </span>
-          {hero.eyebrow} · {hero.edition}
-        </div>
-
-        <h1
-          class="hero-enter text-4xl sm:text-5xl lg:text-6xl xl:text-[72px] font-extrabold uppercase tracking-[-0.04em] leading-[1.02] text-[#f2eeea] text-balance"
-          style="--hero-delay: 90ms"
-        >
-          Engineering <span class="custom-heading-bg">intelligent</span> systems<span class="text-[#e8321e]">.</span>
-        </h1>
-
-        <p
-          class="hero-enter text-base sm:text-lg leading-[1.6] text-[var(--white-icon)] max-w-2xl mx-auto lg:mx-0"
-          style="--hero-delay: 160ms"
-        >
-          {hero.subheadline}
+          01 — About
         </p>
 
-        <div
-          class="hero-enter flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2"
-          style="--hero-delay: 230ms"
+        <h1
+          class="hero-enter text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-[-0.03em] leading-[1.12] text-[#f2eeea] text-pretty"
+          style="--hero-delay: 80ms"
         >
-          <a
-            href="#work"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-[#e8321e] px-6 py-3 text-sm font-semibold text-[#f2eeea] transition duration-200 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(232,50,30,0.45)]"
-          >
-            <span>Explore Projects</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          {about.lead}
+        </h1>
 
-          <a
-            href="#stack"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white transition duration-200 hover:border-[var(--sec-2)]/60 hover:-translate-y-0.5"
-          >
-            <span>Skills &amp; Tech Stack</span>
-          </a>
-
-          <button
-            type="button"
-            id="recruiter-toggle-btn"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-white/12 px-5 py-3 text-sm font-medium text-[var(--white-icon)] transition duration-200 hover:border-[var(--sec)]/60 hover:text-white cursor-pointer"
-          >
-            <span class="size-1.5 rounded-full bg-[var(--sec)]"></span>
-            <span id="recruiter-toggle-label">Recruiter Mode</span>
-          </button>
+        <div
+          class="hero-enter space-y-4 text-sm sm:text-base leading-relaxed text-[var(--white-icon)]"
+          style="--hero-delay: 150ms"
+        >
+          {about.body.map((paragraph) => <p>{paragraph}</p>)}
         </div>
 
-        <!-- Subtle Key Stats Row -->
-        <dl
-          class="hero-enter grid grid-cols-3 gap-4 pt-6 mt-4 border-t border-white/[0.08] max-w-lg mx-auto lg:mx-0"
-          style="--hero-delay: 300ms"
+        <div
+          class="hero-enter rounded-2xl border border-[var(--sec)]/25 bg-black/35 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
+          style="--hero-delay: 220ms"
         >
-          <div>
-            <dt class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">Projects</dt>
-            <dd class="text-xl sm:text-2xl font-medium text-white mt-0.5">{site.projects.length}</dd>
-          </div>
-          <div>
-            <dt class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">Focus</dt>
-            <dd class="text-xl sm:text-2xl font-medium text-white mt-0.5">AI · Robo</dd>
-          </div>
-          <div>
-            <dt class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">Based</dt>
-            <dd class="text-xl sm:text-2xl font-medium text-white mt-0.5">Chennai</dd>
-          </div>
-        </dl>
+          <p class="text-[10px] font-mono uppercase tracking-[0.24em] text-[var(--sec)]">
+            Building right now
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--white-icon)]">
+            {about.currently}
+          </p>
+        </div>
       </div>
 
       <!-- Right Column: Studio Portrait with Concentric Rings & Orange-Red Rim Light -->
@@ -139,28 +99,6 @@ const { hero } = site;
     </div>
   </div>
 </section>
-
-<script>
-  const btn = document.getElementById("recruiter-toggle-btn");
-  const label = document.getElementById("recruiter-toggle-label");
-
-  const syncLabel = (active: boolean) => {
-    if (label) label.textContent = active ? "Exit Recruiter Mode" : "Recruiter Mode";
-    btn?.classList.toggle("border-[var(--sec)]", active);
-    btn?.classList.toggle("text-white", active);
-  };
-
-  btn?.addEventListener("click", () => {
-    const active = document.documentElement.toggleAttribute("data-recruiter");
-    syncLabel(active);
-    window.dispatchEvent(new CustomEvent("recruiter-mode-change", { detail: active }));
-  });
-
-  window.addEventListener("recruiter-mode-change", (e: Event) => {
-    const active = Boolean((e as CustomEvent).detail);
-    syncLabel(active);
-  });
-</script>
 
 <style is:global>
   .hero-enter {
