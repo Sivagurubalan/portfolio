@@ -1,97 +1,69 @@
 ---
 import { site } from "@/data/site";
-
-const { about } = site;
 ---
 
-<section id="home" class="pb-12 sm:pb-16 pt-2">
-  <!-- Framed Pure Dark Hero Container -->
-  <div class="liquid-glass relative rounded-[24px] sm:rounded-[30px] overflow-hidden p-7 sm:p-12 lg:p-16">
+<section id="home" class="relative min-h-[78vh] lg:min-h-[84vh] flex flex-col justify-center pb-10 pt-4">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- Left Column: Monumental Bold Name Only (Webflow Cover Intro) -->
+    <div class="lg:col-span-7 space-y-6">
+      <p
+        class="hero-enter text-xs font-mono uppercase tracking-[0.34em] text-[var(--white-icon)]"
+        style="--hero-delay: 40ms"
+      >
+        Portfolio · 2026
+      </p>
 
-    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Column: About Introduction (replaces previous hero text) -->
-      <div class="lg:col-span-7 space-y-5 text-left">
-        <p
-          class="hero-enter text-xs font-mono uppercase tracking-[0.3em] text-[var(--sec)]"
-          style="--hero-delay: 20ms"
-        >
-          01 — About
-        </p>
+      <h1
+        class="hero-enter font-display text-5xl sm:text-7xl lg:text-[84px] xl:text-[102px] font-black uppercase tracking-[-0.045em] leading-[0.94] text-white"
+        style="--hero-delay: 120ms"
+      >
+        R. Siva<span class="block custom-heading-bg">gurubalan.</span>
+      </h1>
+    </div>
 
-        <h1
-          class="hero-enter text-2xl sm:text-3xl lg:text-4xl font-extrabold uppercase tracking-[-0.03em] leading-[1.12] text-[#f2eeea] text-pretty"
-          style="--hero-delay: 80ms"
-        >
-          {about.lead}
-        </h1>
-
-        <div
-          class="hero-enter space-y-4 text-sm sm:text-base leading-relaxed text-[var(--white-icon)]"
-          style="--hero-delay: 150ms"
-        >
-          {about.body.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-
-        <div
-          class="hero-enter rounded-2xl border border-[var(--sec)]/25 bg-black/35 p-5 shadow-[0_8px_30px_rgba(0,0,0,0.4)]"
-          style="--hero-delay: 220ms"
-        >
-          <p class="text-[10px] font-mono uppercase tracking-[0.24em] text-[var(--sec)]">
-            Building right now
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--white-icon)]">
-            {about.currently}
-          </p>
-        </div>
-      </div>
-
-      <!-- Right Column: Studio Portrait with Subtle Monochrome Framing -->
-      <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end relative" style="--hero-delay: 140ms">
-        <div
-          data-tilt
-          data-tilt-max="4"
-          class="tilt-card relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] rounded-[24px] border border-white/12 bg-[#0a0a0a] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.98)] overflow-hidden"
-        >
-          <div class="w-full h-full rounded-[18px] overflow-hidden relative">
-            <img
-              src={site.avatar}
-              alt="R. Sivagurubalan — Robotics & Automation Engineer"
-              class="w-full h-full object-cover object-[50%_15%]"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              width="768"
-              height="1024"
-            />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-              <div>
-                <p class="text-sm font-medium text-white leading-tight">{site.name}</p>
-                <p class="text-[11px] font-mono text-[var(--sec-2)] mt-0.5">Robotics · AI · Full-Stack</p>
-              </div>
-              <a
-                href={site.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                class="size-8 rounded-full border border-white/25 bg-black/55 backdrop-blur-md text-white hover:border-[var(--sec)] hover:text-[var(--sec-2)] flex items-center justify-center text-xs transition-colors"
-              >
-                ↗
-              </a>
-            </div>
-          </div>
+    <!-- Right Column: Studio Portrait Card -->
+    <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end" style="--hero-delay: 200ms">
+      <div
+        data-tilt
+        data-tilt-max="4"
+        class="tilt-card relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[390px] aspect-[4/5] rounded-[24px] border border-white/12 bg-[#0a0a0a] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.98)] overflow-hidden"
+      >
+        <div class="w-full h-full rounded-[18px] overflow-hidden relative">
+          <img
+            src={site.avatar}
+            alt="R. Sivagurubalan — Robotics & Automation Engineer"
+            class="w-full h-full object-cover object-[50%_15%]"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            width="768"
+            height="1024"
+          />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent"></div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Minimal Scroll Transition Cue -->
+  <a
+    href="#about"
+    aria-label="Scroll to About"
+    class="hero-enter mt-10 lg:mt-14 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors w-fit"
+    style="--hero-delay: 360ms"
+  >
+    <span class="inline-block h-px w-10 bg-white/30"></span>
+    <span>Scroll</span>
+    <span class="animate-bounce" aria-hidden="true">↓</span>
+  </a>
 </section>
 
 <style is:global>
   .hero-enter {
     opacity: 0;
-    filter: blur(6px);
-    transform: translate3d(0, 14px, 0);
-    animation: heroBlurFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    filter: blur(8px);
+    transform: translate3d(0, 24px, 0);
+    animation: heroBlurFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     animation-delay: var(--hero-delay, 0ms);
   }
 
