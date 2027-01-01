@@ -33,7 +33,7 @@ const chapterGlows = [
         <div class="flex items-center gap-3 w-full max-w-md">
           <span class="flex-1 h-px bg-gradient-to-r from-transparent to-white/20"></span>
           <span class="font-mono text-[11px] uppercase tracking-[0.38em] text-[var(--sec-2)]">
-            Selected Works · 01 — {String(allProjects.length).padStart(2, "0")}
+            03 — Selected Works · 01 — {String(allProjects.length).padStart(2, "0")}
           </span>
           <span class="flex-1 h-px bg-gradient-to-l from-transparent to-white/20"></span>
         </div>
@@ -115,6 +115,8 @@ const chapterGlows = [
                         class="cine-img w-full h-full object-cover"
                         loading={index === 0 ? "eager" : "lazy"}
                         decoding="async"
+                        width="1344"
+                        height="756"
                       />
                     </div>
 

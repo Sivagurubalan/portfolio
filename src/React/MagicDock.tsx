@@ -73,7 +73,7 @@ function DockSvg({ icon }: { icon: DockItem["icon"] }) {
     case "mail":
       return (
         <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="currentColor">
-          <path d="m18.73 5.41l-1.28 1L12 10.46L6.55 6.37l-1.28-1A2 2 0 0 0 2 7.05v11.59A1.36 1.36 0 0 0 3.36 20h3.19v-7.72L12 16.37l5.45-4.09V20h3.19A1.36 1.36 0 0 0 22 18.64V7.05a2 2 0 0 0-3.27-1.64" />
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.11-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
         </svg>
       );
   }
@@ -90,11 +90,20 @@ export default function MagicDock({
   const itemRefs = useRef<(HTMLAnchorElement | HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
-    const current =
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? "light"
-        : "dark";
-    setTheme(current);
+    const syncTheme = () => {
+      setTheme(
+        document.documentElement.getAttribute("data-theme") === "light"
+          ? "light"
+          : "dark"
+      );
+    };
+    syncTheme();
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {
@@ -217,6 +226,8 @@ export default function MagicDock({
                 itemRefs.current[i] = el;
               }}
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "light"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               style={{
                 transform: `scale(${scale.toFixed(3)}) translateY(${((1 - scale) * 14).toFixed(1)}px)`,
                 transformOrigin: "bottom center",

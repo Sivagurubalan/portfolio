@@ -1,0 +1,18 @@
+{
+  "name": "R. Sivagurubalan — Robotics & Automation Engineer",
+  "short_name": "Sivagurubalan",
+  "description": "Portfolio of R. Sivagurubalan — robotics, AI systems, and full-stack engineering projects.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#121316",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

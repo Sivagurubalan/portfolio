@@ -1,0 +1,23 @@
+/*
+ * Self-hosted variable fonts — latin subsets only.
+ * The site copy is English, so shipping the cyrillic/greek/vietnamese/extra
+ * subsets would add >200 KB of unused downloads. Arrows and symbols fall back
+ * to the system UI font.
+ */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")
+    format("woff2-variations");
+}

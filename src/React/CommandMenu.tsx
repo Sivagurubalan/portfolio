@@ -82,8 +82,10 @@ export default function CommandMenu({
   const commands = useMemo<CommandItem[]>(() => {
     return [
       { id: "home", label: "Go to Home", hint: "#home", group: "Navigate", action: () => jump("#home") },
+      { id: "about", label: "About Me", hint: "#about", group: "Navigate", action: () => jump("#about") },
       { id: "stack", label: "Technology Universe & Stack", hint: "#stack", group: "Navigate", action: () => jump("#stack") },
       { id: "work", label: "Cinematic Projects", hint: "#work", group: "Navigate", action: () => jump("#work") },
+      { id: "recognition", label: "Recognition & Award", hint: "#achievements", group: "Navigate", action: () => jump("#achievements") },
       { id: "journey", label: "Engineering Journey", hint: "#journey", group: "Navigate", action: () => jump("#journey") },
       { id: "contact", label: "Contact Me", hint: "#contact", group: "Navigate", action: () => jump("#contact") },
       { id: "recruiter", label: "Toggle Recruiter Mode", hint: "Condensed view", group: "Actions", action: toggleRecruiter },

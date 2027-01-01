@@ -102,11 +102,12 @@ const { hero } = site;
         >
           <div class="w-full h-full rounded-full overflow-hidden bg-[#1a1b22]">
             <img
-              src="/images/sivagurubalan.jpg"
+              src={site.avatar}
               alt="R. Sivagurubalan — Robotics & Automation Engineer"
               class="w-full h-full object-cover object-[50%_18%] scale-[1.08]"
               loading="eager"
-              decoding="sync"
+              fetchpriority="high"
+              decoding="async"
               width="768"
               height="1024"
             />

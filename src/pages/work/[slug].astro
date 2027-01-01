@@ -34,6 +34,16 @@ const sections = [
   "Testing & results",
   "Future improvements",
 ];
+
+const sectionIds = [
+  "overview",
+  "problem",
+  "architecture",
+  "technologies",
+  "contribution",
+  "testing",
+  "future",
+];
 ---
 
 <Layout
@@ -42,7 +52,7 @@ const sections = [
 >
   <Nav prefix="/" />
 
-  <main class="text-[var(--white)] pt-4 md:pt-8">
+  <main id="main-content" tabindex="-1" class="text-[var(--white)] pt-4 md:pt-8">
     <div class="max-w-5xl mx-auto">
       <a
         href={`${baseUrl}/#work`}
@@ -148,6 +158,8 @@ const sections = [
           class="w-full aspect-[16/9] object-cover"
           loading="eager"
           decoding="async"
+          width="1344"
+          height="756"
         />
       </div>
 
@@ -163,10 +175,17 @@ const sections = [
           {
             sections.map((section, i) => (
               <li class="text-sm text-[var(--white-icon)]">
-                <span class="font-mono text-[11px] text-[var(--sec)] mr-2">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {section}
+                <a
+                  href={`#${sectionIds[i]}`}
+                  class="group inline-flex items-baseline gap-2 rounded transition-colors hover:text-white"
+                >
+                  <span class="font-mono text-[11px] text-[var(--sec)]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span class="underline-offset-4 group-hover:underline">
+                    {section}
+                  </span>
+                </a>
               </li>
             ))
           }
@@ -174,7 +193,7 @@ const sections = [
       </nav>
 
       <div class="mt-12 space-y-12">
-        <section data-reveal="up">
+        <section id="overview" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">01</span>
             Overview
@@ -188,7 +207,7 @@ const sections = [
           </p>
         </section>
 
-        <section data-reveal="up">
+        <section id="problem" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">02</span>
             Problem
@@ -198,7 +217,7 @@ const sections = [
           </p>
         </section>
 
-        <section data-reveal="up">
+        <section id="architecture" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">03</span>
             System architecture
@@ -226,7 +245,7 @@ const sections = [
           </ol>
         </section>
 
-        <section data-reveal="up">
+        <section id="technologies" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">04</span>
             Technologies
@@ -243,7 +262,7 @@ const sections = [
           </dl>
         </section>
 
-        <section data-reveal="up">
+        <section id="contribution" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">05</span>
             What I built
@@ -260,7 +279,7 @@ const sections = [
           </ul>
         </section>
 
-        <section data-reveal="up">
+        <section id="testing" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">06</span>
             Testing &amp; results
@@ -285,7 +304,7 @@ const sections = [
           }
         </section>
 
-        <section data-reveal="up">
+        <section id="future" data-reveal="up" class="scroll-mt-10">
           <h2 class="flex items-baseline gap-3 text-xl md:text-2xl font-semibold">
             <span class="font-mono text-xs text-[var(--sec)]">07</span>
             Future improvements

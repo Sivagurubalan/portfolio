@@ -73,7 +73,7 @@ export const site = {
   firstName: "Sivagurubalan",
   role: "Robotics & Automation Engineer · AI Systems Developer",
   shortRole: "Robotics · AI · Software · Automation",
-  avatar: "/images/sivagurubalan.jpg",
+  avatar: "/images/sivagurubalan.webp",
 
   metaDescription:
     "R. Sivagurubalan is a Robotics & Automation engineering student and full-stack developer building intelligent systems across AI, software, IoT and industrial automation.",
@@ -155,7 +155,7 @@ export const site = {
         "Scam messages arrive as polished, plausible copy. Judging them by gut fails exactly when the stakes are highest — a fake internship offer, a lookalike bank link, a courier payment SMS.",
       contribution:
         "Interface, analysis flow and the API boundary that keeps the model key off the client.",
-      image: "/projects/scamshield.jpg",
+      image: "/projects/scamshield.webp",
       tech: [
         "React",
         "TypeScript",
@@ -244,7 +244,7 @@ export const site = {
         "Keyboard and joystick control keep a robot tied to a controller. A robot that reads a visual command closes the full loop from perception to motion.",
       contribution:
         "Chassis and driver wiring, the Wi-Fi command protocol, and the recognition-to-motion pipeline.",
-      image: "/projects/omnidirectional-robot.jpg",
+      image: "/projects/omnidirectional-robot.webp",
       tech: [
         "ESP8266",
         "Motor driver",
@@ -329,7 +329,7 @@ export const site = {
         "Plant data usually lives in disconnected systems, so a failing machine is discovered when production stops rather than when the vibration changed.",
       contribution:
         "System model, dashboard architecture, alert rules and the decision to label simulated data as simulated.",
-      image: "/projects/industry-os.jpg",
+      image: "/projects/industry-os.webp",
       tech: ["React", "TypeScript", "Three.js", "Gemini API", "Data visualisation"],
       cats: ["IoT", "Industry 4.0", "Web", "AI"],
       codeUrl: "https://github.com/Sivagurubalan/industry-operating-system",
@@ -405,7 +405,7 @@ export const site = {
         "Choosing parts means ten tabs, mismatched specs and a spreadsheet that goes stale before the build starts.",
       contribution:
         "Product model, comparison flow, BOM generation and the responsive interface.",
-      image: "/projects/electropro.jpg",
+      image: "/projects/electropro.webp",
       tech: ["React", "TypeScript", "Express", "Gemini API"],
       cats: ["Web", "Hardware"],
       codeUrl: "https://github.com/Sivagurubalan/electropro",
@@ -474,7 +474,7 @@ export const site = {
         "Learning tools test recall in one flat mode, so practice stops being interesting long before it stops being useful.",
       contribution:
         "Question bank, round and scoring logic, streak and analytics views, audio and canvas interactions.",
-      image: "/projects/bloomyourbrain.jpg",
+      image: "/projects/bloomyourbrain.webp",
       tech: ["HTML5", "CSS3", "JavaScript", "Canvas", "Web Audio"],
       cats: ["Web", "AI"],
       codeUrl: "https://github.com/Sivagurubalan/AI-based-web-platforms",
@@ -618,7 +618,7 @@ export const site = {
         "Fraud is rare. A model that answers “legitimate” every time already scores over 99% accuracy and catches nothing.",
       contribution:
         "Data audit, preprocessing pipeline, baseline model and the evaluation that replaced accuracy with precision and recall.",
-      image: "/projects/fraud-detection.jpg",
+      image: "/projects/fraud-detection.webp",
       tech: ["Python", "pandas", "scikit-learn", "Logistic regression"],
       cats: ["ML", "AI"],
       caseStudy: {

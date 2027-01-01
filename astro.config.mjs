@@ -6,6 +6,7 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://portfolio-techpark.vercel.app",
   integrations: [tailwind(), react()],
   server: {
     host: true,
