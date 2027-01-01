@@ -57,7 +57,7 @@ export default function EmberField() {
     };
     resize();
 
-    const palette = ["#E8321E", "#FF5A36", "#B91C1C", "#FF8A65"];
+    const palette = ["#ffffff", "#d4d4d8", "#a1a1aa", "#71717a"];
     const embers: Ember[] = Array.from({ length: count }, () => {
       const z = 0.2 + Math.random() * 0.8;
       return {
@@ -148,10 +148,10 @@ export default function EmberField() {
             continue;
           }
           ctx.save();
-          ctx.globalAlpha = s.life * 0.65;
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = "#E8321E";
-          ctx.fillStyle = "#FF8A65";
+          ctx.globalAlpha = s.life * 0.35;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = "#ffffff";
+          ctx.fillStyle = "#e4e4e7";
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
           ctx.fill();
