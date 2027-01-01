@@ -452,19 +452,12 @@ const chapterGlows = [
   }
 
   .cine-backdrop {
-    background:
-      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(168, 85, 247, 0.08), transparent 70%),
-      linear-gradient(180deg, #121316 0%, #07080d 8%, #090b12 50%, #06070c 92%, #121316 100%);
+    background: #000000;
   }
 
-  /* Ultra-subtle cinema star/grain texture */
+  /* Pure dark mode — no dotted overlay */
   .cine-stars {
-    opacity: 0.35;
-    background-image:
-      radial-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-      radial-gradient(rgba(192, 132, 252, 0.22) 1px, transparent 1px);
-    background-size: 92px 92px, 148px 148px;
-    background-position: 0 0, 44px 62px;
+    display: none;
   }
 
   .cine-filter.is-active {
