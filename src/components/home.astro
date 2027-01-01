@@ -4,62 +4,133 @@ import { site } from "@/data/site";
 const { hero } = site;
 ---
 
-<section class="pb-12 pt-2 sm:pt-6" id="home">
-  <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-7 sm:gap-10 lg:gap-14">
-    <!-- Left Column: Crisp Editorial Intro -->
-    <div class="flex-1 min-w-0 space-y-4 text-center sm:text-left">
-      <div
-        class="hero-enter inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#181920]/90 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--sec-2)]"
-        style="--hero-delay: 20ms"
-      >
-        <span class="relative flex size-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
-        </span>
-        {hero.eyebrow}
+<section id="home" class="pb-12 sm:pb-16 pt-2">
+  <!-- Signature NeuriaAI Framed Obsidian Hero Container -->
+  <div class="liquid-glass relative rounded-[24px] sm:rounded-[30px] overflow-hidden p-7 sm:p-12 lg:p-16">
+    <!-- Subtle Warm Bronze Radial Light at Top -->
+    <div
+      class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-[var(--sec)]/[0.11] blur-[110px]"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Column: Monumental Editorial Intro -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div
+          class="hero-enter inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--sec-2)]"
+          style="--hero-delay: 20ms"
+        >
+          <span class="relative flex size-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
+          </span>
+          {hero.eyebrow} · {hero.edition}
+        </div>
+
+        <h1
+          class="hero-enter text-4xl sm:text-5xl lg:text-6xl xl:text-[66px] font-normal tracking-[-0.04em] leading-[1.08] text-white text-balance"
+          style="--hero-delay: 90ms"
+        >
+          <span class="custom-heading-bg">Engineering</span> intelligent systems &amp;{" "}
+          <span class="text-[var(--sec-2)]">automation</span>
+        </h1>
+
+        <p
+          class="hero-enter text-base sm:text-lg leading-[1.6] text-[var(--white-icon)] max-w-2xl mx-auto lg:mx-0"
+          style="--hero-delay: 160ms"
+        >
+          {hero.subheadline}
+        </p>
+
+        <div
+          class="hero-enter flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2"
+          style="--hero-delay: 230ms"
+        >
+          <a
+            href="#work"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--sec)] px-6 py-3 text-sm font-medium text-[#020100] transition duration-200 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(206,146,73,0.28)]"
+          >
+            <span>Explore Projects</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href="#stack"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white transition duration-200 hover:border-[var(--sec-2)]/60 hover:-translate-y-0.5"
+          >
+            <span>Skills &amp; Tech Stack</span>
+          </a>
+
+          <button
+            type="button"
+            id="recruiter-toggle-btn"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-white/12 px-5 py-3 text-sm font-medium text-[var(--white-icon)] transition duration-200 hover:border-[var(--sec)]/60 hover:text-white cursor-pointer"
+          >
+            <span class="size-1.5 rounded-full bg-[var(--sec)]"></span>
+            <span id="recruiter-toggle-label">Recruiter Mode</span>
+          </button>
+        </div>
+
+        <!-- Subtle Key Stats Row -->
+        <dl
+          class="hero-enter grid grid-cols-3 gap-4 pt-6 mt-4 border-t border-white/[0.08] max-w-lg mx-auto lg:mx-0"
+          style="--hero-delay: 300ms"
+        >
+          <div>
+            <dt class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">Projects</dt>
+            <dd class="text-xl sm:text-2xl font-medium text-white mt-0.5">{site.projects.length}</dd>
+          </div>
+          <div>
+            <dt class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">Focus</dt>
+            <dd class="text-xl sm:text-2xl font-medium text-white mt-0.5">AI · Robo</dd>
+          </div>
+          <div>
+            <dt class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">Based</dt>
+            <dd class="text-xl sm:text-2xl font-medium text-white mt-0.5">Chennai</dd>
+          </div>
+        </dl>
       </div>
 
-      <h1
-        class="hero-enter text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold tracking-tight leading-[1.08] text-white text-balance"
-        style="--hero-delay: 90ms"
-      >
-        Hi, I&apos;m <span class="shiny-sec">{site.firstName}</span>
-      </h1>
-
-      <p
-        class="hero-enter text-sm sm:text-base md:text-lg leading-relaxed text-[var(--white-icon)] max-w-2xl mx-auto sm:mx-0"
-        style="--hero-delay: 160ms"
-      >
-        {hero.subheadline}
-      </p>
-
-      <div
-        class="hero-enter flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center sm:justify-start gap-2.5 pt-2"
-        style="--hero-delay: 230ms"
-      >
-        <a
-          href="#work"
-          class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--sec)] px-5 py-2.5 text-sm font-semibold text-[#0d0e12] transition duration-200 hover:brightness-110 hover:-translate-y-0.5 shadow-[0_0_20px_rgba(168,85,247,0.35)]"
+      <!-- Right Column: Studio Portrait Framed in Rounded Obsidian Card -->
+      <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end" style="--hero-delay: 140ms">
+        <div
+          data-tilt
+          data-tilt-max="4"
+          class="tilt-card relative w-full max-w-[340px] sm:max-w-[380px] aspect-[4/5] rounded-[24px] border border-white/15 bg-[#0a0b0b] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.9)] overflow-hidden"
         >
-          View Projects
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a
-          href="#stack"
-          class="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/12 bg-[#181920] px-5 py-2.5 text-sm font-medium text-[var(--white)] transition duration-200 hover:border-[var(--sec)]/60 hover:-translate-y-0.5"
-        >
-          Play with Tech Stack
-        </a>
-        <button
-          type="button"
-          id="recruiter-toggle-btn"
-          class="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2.5 text-xs sm:text-sm font-medium text-white/75 transition duration-200 hover:border-[var(--sec)]/60 hover:text-white cursor-pointer"
-        >
-          <span class="size-1.5 rounded-full bg-[var(--sec)]"></span>
-          <span id="recruiter-toggle-label">Recruiter Mode</span>
-        </button>
+          <div class="w-full h-full rounded-[18px] overflow-hidden relative">
+            <img
+              src={site.avatar}
+              alt="R. Sivagurubalan — Robotics & Automation Engineer"
+              class="w-full h-full object-cover object-[50%_15%]"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              width="768"
+              height="1024"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-medium text-white leading-tight">{site.name}</p>
+                <p class="text-[11px] font-mono text-[var(--sec-2)] mt-0.5">Robotics · AI · Full-Stack</p>
+              </div>
+              <a
+                href={site.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="size-8 rounded-full border border-white/25 bg-black/55 backdrop-blur-md text-white hover:border-[var(--sec)] hover:text-[var(--sec-2)] flex items-center justify-center text-xs transition-colors"
+              >
+                ↗
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
 
 <script>
   const btn = document.getElementById("recruiter-toggle-btn");
@@ -83,61 +154,7 @@ const { hero } = site;
   });
 </script>
 
-    <!-- Right Column: Large, Crisp High-Res Studio Portrait Circle -->
-    <div
-      class="hero-enter shrink-0 self-center sm:self-auto"
-      style="--hero-delay: 110ms"
-    >
-      <div class="relative flex items-center justify-center">
-        <!-- Soft outer neon-purple ambient halo -->
-        <div
-          class="pointer-events-none absolute -inset-3 rounded-full bg-gradient-to-tr from-[var(--sec)]/30 via-[var(--sec-2)]/15 to-transparent blur-2xl"
-          aria-hidden="true"
-        ></div>
-
-        <div
-          data-tilt
-          data-tilt-max="6"
-          class="tilt-card relative size-44 sm:size-56 md:size-64 lg:size-72 xl:size-80 rounded-full border-2 border-[var(--sec)]/45 bg-[#181920] p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.65),0_0_38px_rgba(168,85,247,0.28)] ring-4 ring-white/[0.06]"
-        >
-          <div class="w-full h-full rounded-full overflow-hidden bg-[#1a1b22]">
-            <img
-              src={site.avatar}
-              alt="R. Sivagurubalan — Robotics & Automation Engineer"
-              class="w-full h-full object-cover object-[50%_18%] scale-[1.08]"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-              width="768"
-              height="1024"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <style is:global>
-  .shiny-sec {
-    background: linear-gradient(135deg, #c084fc 15%, #ffffff 50%, #a855f7 85%);
-    background-size: 350% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 3.6s linear infinite;
-  }
-
-  @keyframes shine {
-    0% {
-      background-position: 100% 50%;
-    }
-    30%,
-    70% {
-      background-position: 0% 50%;
-    }
-  }
-
   .hero-enter {
     opacity: 0;
     filter: blur(6px);

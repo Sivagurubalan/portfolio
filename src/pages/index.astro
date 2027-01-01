@@ -20,6 +20,7 @@ const cmdProjects = site.projects.map((p) => ({
 ---
 
 <Layout>
+  <Nav />
   <main id="main-content" tabindex="-1">
     <Home />
     <About />
@@ -30,7 +31,6 @@ const cmdProjects = site.projects.map((p) => ({
     <Contact />
   </main>
   <Footer />
-  <Nav />
   <CommandMenu
     client:load
     projects={cmdProjects}
