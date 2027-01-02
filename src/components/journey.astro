@@ -13,9 +13,9 @@ const total = site.journey.length;
       How the work has moved.
     </h2>
 
-    <!-- Diagonal Left-to-Right Curly Kite-Rope Stage -->
+    <!-- Diagonal Left-to-Right Twisted Braided Rope Stage -->
     <div id="journey-stage" class="mt-12 md:mt-16 relative">
-      <!-- Dynamic SVG Curly Rope Layer (computed from exact dot coordinates) -->
+      <!-- Dynamic SVG Realistic Twisted White Braided Rope Layer -->
       <svg
         id="journey-svg"
         aria-hidden="true"
@@ -23,60 +23,97 @@ const total = site.journey.length;
         fill="none"
       >
         <defs>
-          <linearGradient id="kiteRopeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
-            <stop offset="55%" stop-color="rgba(255,255,255,0.78)" />
-            <stop offset="100%" stop-color="#ffffff" />
+          <linearGradient id="braidBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c8c8c3" />
+            <stop offset="50%" stop-color="#eaeae6" />
+            <stop offset="100%" stop-color="#f7f7f4" />
           </linearGradient>
-          <filter id="kiteGlow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="2.8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+          <filter id="ropeDrop" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.7" />
           </filter>
         </defs>
 
-        <!-- Faint dashed guide thread -->
+        <!-- Faint dashed guide path showing where the rope will travel -->
         <path
           id="journey-rope-guide"
-          stroke="rgba(255,255,255,0.12)"
-          stroke-width="1.25"
-          stroke-dasharray="4 6"
-          stroke-linecap="round"
-        />
-
-        <!-- Active curly rope drawing diagonally & curling on scroll -->
-        <path
-          id="journey-rope-active"
-          stroke="url(#kiteRopeGrad)"
+          stroke="rgba(255,255,255,0.10)"
           stroke-width="2"
+          stroke-dasharray="4 7"
           stroke-linecap="round"
-          stroke-linejoin="round"
-          filter="url(#kiteGlow)"
         />
 
-        <!-- Rotating Diamond Kite Marker riding the exact rope tangent -->
-        <g id="journey-kite-group" style="opacity: 0; will-change: transform;">
-          <polygon
-            points="0,-9 6.5,0 0,9 -6.5,0"
-            fill="var(--background)"
-            stroke="#ffffff"
-            stroke-width="1.5"
+        <!-- Active Multi-Layer Twisted Braided Rope (synchronized dashoffset) -->
+        <g filter="url(#ropeDrop)">
+          <!-- Dark outer rim for crisp separation on pure black -->
+          <path
+            id="rope-layer-rim"
+            stroke="#5c5c57"
+            stroke-width="10.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           />
-          <line x1="-6.5" y1="0" x2="6.5" y2="0" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" />
-          <line x1="0" y1="-9" x2="0" y2="9" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" />
-          <circle cx="0" cy="0" r="1.6" fill="#ffffff" />
+          <!-- Main off-white cotton body -->
+          <path
+            id="rope-layer-body"
+            stroke="url(#braidBaseGrad)"
+            stroke-width="8.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Twisted diagonal shadow grooves -->
+          <path
+            id="rope-layer-groove"
+            stroke="#7d7d77"
+            stroke-width="8.5"
+            stroke-linecap="butt"
+            stroke-linejoin="round"
+            stroke-dasharray="2.5 8.5"
+            stroke-opacity="0.58"
+          />
+          <!-- Raised bright twist highlight ridge -->
+          <path
+            id="rope-layer-shine"
+            stroke="#ffffff"
+            stroke-width="4.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="5 6"
+            stroke-opacity="0.88"
+          />
+        </g>
+
+        <!-- Realistic Tied Rope Knot + Frayed Tassel at the leading tip -->
+        <g id="journey-knot-tip" style="opacity: 0; will-change: transform;">
+          <!-- Frayed cotton tassel strands -->
+          <g stroke="#e8e8e4" stroke-linecap="round">
+            <path d="M-2,6 Q-7,15 -9,23" stroke-width="1.6" />
+            <path d="M-1,6 Q-4,16 -5,25" stroke-width="1.5" />
+            <path d="M0,6 Q-1,16 -1,26" stroke-width="1.7" />
+            <path d="M1,6 Q2,16 3,25" stroke-width="1.5" />
+            <path d="M2,6 Q5,15 7,24" stroke-width="1.6" />
+            <path d="M3,6 Q7,14 10,22" stroke-width="1.3" stroke-opacity="0.85" />
+          </g>
+          <g stroke="#a3a39d" stroke-linecap="round" stroke-width="0.9" stroke-opacity="0.6">
+            <path d="M-3,7 Q-6,15 -7,22" />
+            <path d="M0,7 Q1,15 1,24" />
+            <path d="M3,7 Q5,14 8,21" />
+          </g>
+          <!-- Tied braided knot coils -->
+          <ellipse cx="0" cy="0" rx="7.2" ry="5" fill="#d8d8d3" stroke="#666660" stroke-width="1" />
+          <path d="M-6,-2 C-2,-5.5 3,-5.5 6,-1.5" stroke="#f8f8f5" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M-6.2,1.5 C-2,4.5 3,4.5 6.2,1" stroke="#a6a69f" stroke-width="2" stroke-linecap="round" />
+          <path d="M-3,-4.2 C0,-1 2,2 4.5,4.2" stroke="#6f6f69" stroke-width="1.2" stroke-linecap="round" />
+          <ellipse cx="-1.5" cy="-1.2" rx="3.4" ry="2.2" fill="#f5f5f2" opacity="0.8" />
         </g>
       </svg>
 
-      <!-- Timeline Entries flowing diagonally from Left Edge -> Right Edge -->
+      <!-- Timeline Entries flowing diagonally from Left Edge -> Inner Right (never touching edge) -->
       <ol id="journey-list" class="relative z-10 flex flex-col gap-12 md:gap-16 py-2">
         {
           site.journey.map((entry, index) => {
             const frac = total > 1 ? index / (total - 1) : 0;
-            // Steps smoothly from 0% (left side) to ~58% (so card reaches the right edge cleanly)
-            const offsetPct = (frac * 56).toFixed(1);
+            // Kept safely inward so rope turns well before the right edge of the website
+            const offsetPct = (frac * 44).toFixed(1);
             const isRightHalf = index >= Math.floor(total / 2);
 
             return (
@@ -84,7 +121,7 @@ const total = site.journey.length;
                 data-journey-item
                 data-index={index}
                 style={`--j-offset: ${offsetPct}%;`}
-                class="journey-item relative pl-9 md:pl-0 md:w-[44%] md:ml-[var(--j-offset)]"
+                class="journey-item relative pl-10 md:pl-0 md:w-[40%] md:ml-[var(--j-offset)]"
               >
                 <div
                   class:list={[
@@ -92,13 +129,13 @@ const total = site.journey.length;
                     isRightHalf && "md:items-end md:text-right",
                   ]}
                 >
-                  <!-- Knot Dot on the exact curly rope anchor -->
+                  <!-- Knot Dot on the exact braided rope anchor -->
                   <span
                     data-journey-dot
                     aria-hidden="true"
                     class:list={[
-                      "journey-dot absolute top-2 size-3 rounded-full border border-white/30 bg-[var(--background)] transition-all duration-500 -left-9",
-                      isRightHalf ? "md:left-auto md:-right-6" : "md:-left-6",
+                      "journey-dot absolute top-2 size-3 rounded-full border border-white/30 bg-[var(--background)] transition-all duration-500 -left-10",
+                      isRightHalf ? "md:left-auto md:-right-8" : "md:-left-8",
                     ]}
                   />
 
@@ -133,11 +170,10 @@ const total = site.journey.length;
       <!-- End of rope label right past the center point -->
       <div
         id="journey-end-label"
-        class="journey-end-label relative z-10 mt-10 md:mt-14 flex md:justify-center"
+        class="journey-end-label relative z-10 mt-12 md:mt-16 flex md:justify-center"
       >
-        <div class="pl-9 md:pl-14 inline-flex items-center gap-3">
-          <span class="size-2 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.7)]" aria-hidden="true"></span>
-          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.32em] text-white/90">
+        <div class="pl-10 md:pl-20 inline-flex items-center gap-3">
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.34em] text-white/95">
             To Be Continued
           </p>
         </div>
@@ -163,11 +199,11 @@ const total = site.journey.length;
     transform: translate3d(0, 0, 0);
   }
 
-  /* One-by-one blur-to-clear reveal with subtle diagonal settle */
+  /* One-by-one blur-to-clear reveal */
   .journey-item {
     opacity: 0.14;
     filter: blur(10px);
-    transform: translate3d(-16px, 20px, 0) rotate(-0.8deg);
+    transform: translate3d(-14px, 20px, 0) rotate(-0.6deg);
     transition:
       opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
       filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
@@ -183,9 +219,9 @@ const total = site.journey.length;
 
   .journey-item.is-clear .journey-dot {
     border-color: #ffffff;
-    background-color: #ffffff;
-    box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
-    transform: scale(1.18);
+    background-color: #f4f4f0;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+    transform: scale(1.16);
   }
 
   .journey-end-label {
@@ -206,13 +242,14 @@ const total = site.journey.length;
 
   @media (prefers-reduced-motion: reduce) {
     .journey-head,
-    .journey-item {
+    .journey-item,
+    .journey-end-label {
       opacity: 1 !important;
       filter: none !important;
       transform: none !important;
       transition: none !important;
     }
-    #journey-kite-group {
+    #journey-knot-tip {
       display: none !important;
     }
   }
@@ -223,36 +260,50 @@ const total = site.journey.length;
   const stage = document.getElementById("journey-stage");
   const svg = document.getElementById("journey-svg");
   const guidePath = document.getElementById("journey-rope-guide") as SVGPathElement | null;
-  const activePath = document.getElementById("journey-rope-active") as SVGPathElement | null;
-  const kiteGroup = document.getElementById("journey-kite-group");
+  const ropeRim = document.getElementById("rope-layer-rim") as SVGPathElement | null;
+  const ropeBody = document.getElementById("rope-layer-body") as SVGPathElement | null;
+  const ropeGroove = document.getElementById("rope-layer-groove") as SVGPathElement | null;
+  const ropeShine = document.getElementById("rope-layer-shine") as SVGPathElement | null;
+  const knotTip = document.getElementById("journey-knot-tip");
   const endLabel = document.getElementById("journey-end-label");
   const heads = document.querySelectorAll<HTMLElement>(".journey-head");
   const items = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-item]"));
   const dots = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-dot]"));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const ropeLayers = [ropeRim, ropeBody, ropeGroove, ropeShine].filter(
+    (el): el is SVGPathElement => el !== null
+  );
+
   let pathLength = 0;
   let dotProgressStops: number[] = [];
 
-  /** Build a curly diagonal bezier rope passing through every dot from left to right */
+  /** Clamp every X coordinate safely inside left and right margins so the rope turns before the edge */
+  const clampX = (x: number, minX: number, maxX: number) =>
+    Math.max(minX, Math.min(maxX, x));
+
   const buildRopePath = () => {
-    if (!stage || !svg || !guidePath || !activePath || dots.length === 0) return;
+    if (!stage || !svg || !guidePath || !ropeBody || dots.length === 0) return;
     const sRect = stage.getBoundingClientRect();
     const w = sRect.width;
     const h = sRect.height;
     svg.setAttribute("viewBox", `0 0 ${Math.max(1, w)} ${Math.max(1, h)}`);
 
+    const isMobile = window.innerWidth < 768;
+    const minX = isMobile ? 12 : 16;
+    // Strict safe right boundary — rope turns inward well before the right edge
+    const maxX = isMobile ? Math.max(minX + 60, w * 0.86) : Math.max(minX + 180, w * 0.82);
+
     const pts = dots.map((dot) => {
       const r = dot.getBoundingClientRect();
       return {
-        x: r.left - sRect.left + r.width / 2,
+        x: clampX(r.left - sRect.left + r.width / 2, minX, maxX),
         y: r.top - sRect.top + r.height / 2,
       };
     });
 
-    const isMobile = window.innerWidth < 768;
     const first = pts[0];
-    let d = `M ${Math.max(2, first.x - (isMobile ? 0 : 12)).toFixed(1)} ${Math.max(0, first.y - 34).toFixed(1)} `;
+    let d = `M ${clampX(first.x - (isMobile ? 0 : 10), minX, maxX).toFixed(1)} ${Math.max(0, first.y - 36).toFixed(1)} `;
     d += `Q ${first.x.toFixed(1)} ${(first.y - 10).toFixed(1)}, ${first.x.toFixed(1)} ${first.y.toFixed(1)} `;
 
     for (let i = 0; i < pts.length - 1; i++) {
@@ -260,57 +311,72 @@ const total = site.journey.length;
       const b = pts[i + 1];
       const dy = b.y - a.y;
       const dx = b.x - a.x;
-      const swing = isMobile ? 22 : Math.min(120, Math.max(55, Math.abs(dx) * 0.65 + 48));
-      const dir = i % 2 === 0 ? 1 : -1;
+      const swing = isMobile ? 20 : Math.min(82, Math.max(38, Math.abs(dx) * 0.45 + 34));
+      // Turn inward away from the right edge whenever approaching maxX
+      let dir = i % 2 === 0 ? 1 : -1;
+      if (a.x > maxX - 110 || b.x > maxX - 110) dir = -1;
 
-      // Curly loop midpoint between a and b so the kite string swirls gracefully
-      const midX = (a.x + b.x) * 0.5 + dir * swing * 0.42;
+      const midX = clampX((a.x + b.x) * 0.5 + dir * swing * 0.45, minX, maxX);
       const midY = (a.y + b.y) * 0.5;
-      const loopR = isMobile ? 16 : 32;
+      const loopR = isMobile ? 14 : 24;
 
-      const cp1x = a.x + dir * swing;
-      const cp1y = a.y + dy * 0.24;
-      const cp2x = midX - dir * loopR;
-      const cp2y = midY - loopR * 0.9;
+      const cp1x = clampX(a.x + dir * swing, minX, maxX);
+      const cp1y = a.y + dy * 0.25;
+      const cp2x = clampX(midX - dir * loopR, minX, maxX);
+      const cp2y = midY - loopR * 0.85;
 
-      const cp3x = midX + dir * loopR * 1.15;
-      const cp3y = midY + loopR * 0.95;
-      const cp4x = b.x - dir * swing * 0.55;
-      const cp4y = b.y - dy * 0.22;
+      const cp3x = clampX(midX + dir * loopR * 1.1, minX, maxX);
+      const cp3y = midY + loopR * 0.9;
+      const cp4x = clampX(b.x - dir * swing * 0.48, minX, maxX);
+      const cp4y = b.y - dy * 0.24;
 
       d += `C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} `;
       d += `C ${cp3x.toFixed(1)} ${cp3y.toFixed(1)}, ${cp4x.toFixed(1)} ${cp4y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)} `;
     }
 
-    // Sweep the rope cleanly down to stop just past the horizontal center point
+    // Turn cleanly inward and end just past the center right above "To Be Continued"
     const last = pts[pts.length - 1];
-    const targetX = isMobile ? Math.max(24, first.x) : w * 0.54;
+    const targetX = clampX(isMobile ? Math.max(24, first.x) : w * 0.54, minX, maxX);
     const endY = endLabel
-      ? endLabel.getBoundingClientRect().top - sRect.top - 10
-      : last.y + 68;
-    const c1x = isMobile ? last.x + 28 : last.x + 24;
+      ? endLabel.getBoundingClientRect().top - sRect.top - 28
+      : last.y + 72;
+    const c1x = clampX(last.x - (isMobile ? 10 : 32), minX, maxX);
     const c1y = last.y + (endY - last.y) * 0.45;
-    const c2x = isMobile ? targetX + 18 : targetX + 64;
-    const c2y = endY - 22;
+    const c2x = clampX(targetX + (isMobile ? 14 : 26), minX, maxX);
+    const c2y = endY - 26;
     d += `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${targetX.toFixed(1)} ${endY.toFixed(1)}`;
 
     guidePath.setAttribute("d", d);
-    activePath.setAttribute("d", d);
+    ropeLayers.forEach((layer) => layer.setAttribute("d", d));
 
-    pathLength = activePath.getTotalLength();
-    activePath.style.strokeDasharray = `${pathLength}`;
-    activePath.style.strokeDashoffset = prefersReduced ? "0" : `${pathLength}`;
-
-    // Precompute rough vertical fraction for each dot along the total path
-    dotProgressStops = pts.map((p) => {
-      const yFrac = Math.max(0, Math.min(1, p.y / Math.max(1, h)));
-      return yFrac;
+    pathLength = ropeBody.getTotalLength();
+    ropeLayers.forEach((layer) => {
+      if (layer === ropeGroove) {
+        layer.style.strokeDasharray = "2.5 8.5";
+        layer.style.strokeDashoffset = "0";
+      } else if (layer === ropeShine) {
+        layer.style.strokeDasharray = "5 6";
+        layer.style.strokeDashoffset = "1.5";
+      } else {
+        layer.style.strokeDasharray = `${pathLength}`;
+        layer.style.strokeDashoffset = prefersReduced ? "0" : `${pathLength}`;
+      }
     });
+
+    // Use a mask-free clip approach for groove & shine so their repeating braid pattern stays crisp
+    const ensureClip = () => {
+      if (!ropeRim || !ropeBody) return;
+      ropeRim.style.strokeDasharray = `${pathLength}`;
+      ropeBody.style.strokeDasharray = `${pathLength}`;
+    };
+    ensureClip();
+
+    dotProgressStops = pts.map((p) => Math.max(0, Math.min(1, p.y / Math.max(1, h))));
   };
 
   let raf = 0;
   const updateOnScroll = () => {
-    if (!section || !stage || !activePath || !kiteGroup) return;
+    if (!section || !stage || !ropeBody || !knotTip) return;
     const vh = window.innerHeight;
     const sRect = section.getBoundingClientRect();
 
@@ -320,46 +386,52 @@ const total = site.journey.length;
 
     if (prefersReduced) {
       items.forEach((el) => el.classList.add("is-clear"));
-      activePath.style.strokeDashoffset = "0";
+      endLabel?.classList.add("is-clear");
+      ropeLayers.forEach((layer) => (layer.style.strokeDashoffset = "0"));
       return;
     }
 
     const stRect = stage.getBoundingClientRect();
     const triggerY = vh * 0.66;
     const progress = Math.max(0, Math.min(1, (triggerY - stRect.top) / Math.max(1, stRect.height)));
-
     const drawLen = pathLength * progress;
-    activePath.style.strokeDashoffset = `${Math.max(0, pathLength - drawLen)}`;
+    const remain = Math.max(0, pathLength - drawLen);
 
-    // Position & rotate diamond kite along the exact curve tangent
-    if (pathLength > 0 && progress > 0.005) {
-      const pt = activePath.getPointAtLength(Math.min(pathLength, drawLen));
-      const ahead = activePath.getPointAtLength(Math.min(pathLength, drawLen + 2));
-      const behind = activePath.getPointAtLength(Math.max(0, drawLen - 2));
-      const angleDeg = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
-      const sway = Math.sin(progress * Math.PI * 10) * 6;
+    if (ropeRim) ropeRim.style.strokeDashoffset = `${remain}`;
+    ropeBody.style.strokeDashoffset = `${remain}`;
 
-      kiteGroup.setAttribute(
-        "transform",
-        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${(angleDeg + 90 + sway).toFixed(1)})`
-      );
-      kiteGroup.style.opacity = progress < 0.995 ? "1" : "0.85";
-    } else {
-      kiteGroup.style.opacity = "0";
+    // Keep braid texture grooves/shine smoothly visible up to the drawn length using dashoffset on an SVG mask or opacity fallback
+    if (ropeGroove && ropeShine) {
+      const pct = Math.min(100, progress * 100);
+      ropeGroove.style.clipPath = `inset(0 0 ${Math.max(0, 100 - pct - 2).toFixed(1)}% 0)`;
+      ropeShine.style.clipPath = `inset(0 0 ${Math.max(0, 100 - pct - 2).toFixed(1)}% 0)`;
     }
 
-    // Progressively sharpen each timeline item one by one as the rope reaches it
+    // Position & rotate the tied rope knot + frayed tassel along the exact tangent
+    if (pathLength > 0 && progress > 0.006) {
+      const pt = ropeBody.getPointAtLength(Math.min(pathLength, drawLen));
+      const ahead = ropeBody.getPointAtLength(Math.min(pathLength, drawLen + 2));
+      const behind = ropeBody.getPointAtLength(Math.max(0, drawLen - 2));
+      const angleDeg = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI - 90;
+      const sway = Math.sin(progress * Math.PI * 8) * 5;
+
+      knotTip.setAttribute(
+        "transform",
+        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${(angleDeg + sway).toFixed(1)})`
+      );
+      knotTip.style.opacity = "1";
+    } else {
+      knotTip.style.opacity = "0";
+    }
+
     items.forEach((item, idx) => {
       const stop = dotProgressStops[idx] ?? idx / Math.max(1, items.length - 1);
-      if (progress + 0.04 >= stop) {
-        item.classList.add("is-clear");
-      } else {
-        item.classList.remove("is-clear");
-      }
+      if (progress + 0.04 >= stop) item.classList.add("is-clear");
+      else item.classList.remove("is-clear");
     });
 
     if (endLabel) {
-      if (progress >= 0.92) endLabel.classList.add("is-clear");
+      if (progress >= 0.9) endLabel.classList.add("is-clear");
       else endLabel.classList.remove("is-clear");
     }
 
@@ -375,7 +447,6 @@ const total = site.journey.length;
     onScroll();
   };
 
-  // Initialize after fonts/layout settle
   requestAnimationFrame(() => {
     buildRopePath();
     updateOnScroll();
