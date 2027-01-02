@@ -232,6 +232,97 @@ export const site = {
       },
     },
     {
+      slug: "day-to-dech",
+      title: "Day-to-Dech",
+      kicker: "AI Ecosystem · Full-Stack PWA",
+      tier: 1,
+      status: "Live",
+      year: "2026",
+      summary:
+        "One Life, One Ecosystem — a privacy-first PWA unifying daily focus, PIN-protected email vault, live news & weather, escalating reminders, and an AI companion.",
+      problem:
+        "Daily productivity, email triage, local updates, and reminders end up fragmented across half a dozen apps that scatter personal data and break offline.",
+      contribution:
+        "Designed and built the unified React/TypeScript ecosystem, Express + Gemini API backend, Firebase/Supabase persistence, and Vercel/Docker deployment.",
+      image: "/projects/day-to-dech-logo.png",
+      tech: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Express",
+        "Firebase",
+        "Supabase",
+        "Gemini API",
+        "Three.js",
+        "Leaflet",
+      ],
+      cats: ["AI", "Web"],
+      codeUrl: "https://github.com/Sivagurubalan/Day-TO-Dech-final",
+      liveUrl: "https://day-to-dech-final.vercel.app",
+      caseStudy: {
+        overview:
+          "Day-to-Dech (Day-2-Dech) is an offline-first progressive web app built around the idea of One Life, One Ecosystem, One App. It brings daily focus routines, a PIN-protected email vault with category analysis, local news and weather, escalating reminder alerts, and a server-side Gemini AI companion into a single interface.",
+        reasoning:
+          "I wanted to ship a complete everyday ecosystem rather than another single-purpose demo — combining real authentication, offline resilience, geolocation-aware services, and server-side AI boundaries.",
+        problem:
+          "Managing focus sessions, important emails, local updates, and reminders across separate apps adds friction and forces repeated context switching throughout the day.",
+        architecture: [
+          {
+            label: "Unified PWA shell",
+            detail:
+              "React + TypeScript + Vite frontend styled with Tailwind CSS, installable as a progressive web app with offline-first state.",
+          },
+          {
+            label: "Protected email vault",
+            detail:
+              "PIN-locked workspace organising messages across 23 categories so important alerts stay separated from noise.",
+          },
+          {
+            label: "Server-side AI companion",
+            detail:
+              "Express API layer proxies Gemini requests so model keys remain off the client bundle.",
+          },
+          {
+            label: "Live context & alerts",
+            detail:
+              "Combines geolocation, Leaflet mapping, news, weather, and escalating reminder notifications in one daily flow.",
+          },
+          {
+            label: "Cloud sync & deployment",
+            detail:
+              "Backed by Firebase/Firestore and Supabase, deployed via Vercel with Docker and Render configs for server portability.",
+          },
+        ],
+        tech: [
+          { name: "React + TypeScript", use: "Core UI, state flows, and interactive modules" },
+          { name: "Vite + Tailwind CSS", use: "Fast builds and responsive PWA interface" },
+          { name: "Express + Gemini API", use: "Server-side AI companion and API boundary" },
+          { name: "Firebase & Supabase", use: "Auth, Firestore rules, and backend persistence" },
+          { name: "Three.js & Leaflet", use: "Visual depth layer and geolocation mapping" },
+          { name: "Vercel & Docker", use: "Production deployment and containerised server setup" },
+        ],
+        contribution: [
+          "Built the unified Day-to-Dech frontend, daily focus tools, rituals, and escalating reminder flows.",
+          "Implemented the PIN-protected email vault with 23-category analysis and Gmail setup workflow.",
+          "Connected server-side Gemini API endpoints through Express alongside Firebase/Supabase storage.",
+          "Shipped installable PWA icons, Vercel deployment, and containerised Render configuration.",
+        ],
+        testing: [
+          "Verified live deployment on Vercel across desktop and mobile viewports.",
+          "Checked geolocation permissions, offline PWA loading, and server-side API key separation.",
+          "Iterated from the initial TypeScript/Express repo (Day-to-Dech) to the streamlined final deployment (Day-TO-Dech-final).",
+        ],
+        caveat:
+          "Active personal ecosystem project iterating rapidly across two repositories; some Gmail and local-news integrations depend on user-supplied environment configuration.",
+        future: [
+          "Consolidate both repositories into one versioned release pipeline.",
+          "Expand automated unit and end-to-end tests across email vault categories.",
+          "Package native mobile builds using Capacitor for deeper push-notification support.",
+        ],
+      },
+    },
+    {
       slug: "omnidirectional-robot",
       title: "AI Omnidirectional Robot",
       kicker: "Robotics · Embedded AI",

@@ -171,7 +171,9 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
           {projects.map((project, idx) => {
             const itemAngle = idx * stepAngle;
             const isFront = idx === activeIndex;
-            const isLogo = project.image.includes("scamshield-brand");
+            const isLogo =
+              project.image.includes("scamshield-brand") ||
+              project.image.includes("day-to-dech-logo");
 
             return (
               <button
@@ -358,7 +360,8 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
                 src={`${baseUrl}${modalProject.image}`}
                 alt={modalProject.title}
                 className={`w-full h-full rounded-lg ${
-                  modalProject.image.includes("scamshield-brand")
+                  modalProject.image.includes("scamshield-brand") ||
+                  modalProject.image.includes("day-to-dech-logo")
                     ? "object-contain p-6 bg-white"
                     : "object-cover"
                 }`}

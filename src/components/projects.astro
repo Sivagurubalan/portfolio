@@ -40,7 +40,9 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
     <div class="space-y-10 md:space-y-14">
       {allProjects.map((project, index) => {
         const isEven = index % 2 === 1;
-        const isLogo = project.image.includes("scamshield-brand");
+        const isLogo =
+          project.image.includes("scamshield-brand") ||
+          project.image.includes("day-to-dech-logo");
         const chapterNum = String(index + 1).padStart(2, "0");
 
         return (
