@@ -1,8 +1,10 @@
 ---
 import { site } from "@/data/site";
+
+const total = site.journey.length;
 ---
 
-<section id="journey" class="py-12 md:py-16 border-t border-[#ffffff10] text-[var(--white)]">
+<section id="journey" class="py-16 md:py-24 border-t border-[#ffffff10] text-[var(--white)] overflow-x-clip">
   <div class="w-full">
     <p class="journey-head text-xs uppercase tracking-[0.3em] text-[var(--sec)] mb-3">
       05 — Engineering journey
@@ -11,66 +13,120 @@ import { site } from "@/data/site";
       How the work has moved.
     </h2>
 
-    <div id="journey-track" class="mt-10 md:mt-12 relative pl-8 md:pl-11">
-      <!-- Faint static vertical guide thread -->
-      <div
+    <!-- Diagonal Left-to-Right Curly Kite-Rope Stage -->
+    <div id="journey-stage" class="mt-12 md:mt-16 relative">
+      <!-- Dynamic SVG Curly Rope Layer (computed from exact dot coordinates) -->
+      <svg
+        id="journey-svg"
         aria-hidden="true"
-        class="pointer-events-none absolute left-[7px] top-1 bottom-1 w-px border-l border-dashed border-white/15"
-      ></div>
-
-      <!-- Animated Kite Rope drawing downward on scroll -->
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute left-[7px] top-1 bottom-1 w-[2px]"
+        class="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+        fill="none"
       >
-        <div
-          id="journey-rope"
-          class="w-full h-full origin-top scale-y-0"
-          style="background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.75) 75%, #ffffff 100%); box-shadow: 0 0 10px rgba(255,255,255,0.32);"
-        ></div>
+        <defs>
+          <linearGradient id="kiteRopeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.28)" />
+            <stop offset="55%" stop-color="rgba(255,255,255,0.78)" />
+            <stop offset="100%" stop-color="#ffffff" />
+          </linearGradient>
+          <filter id="kiteGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-        <!-- Subtle Leading Diamond Kite Marker at rope tip -->
-        <div
-          id="journey-kite"
-          class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 top-0"
-          style="will-change: transform;"
-        >
-          <span
-            class="block size-2.5 rotate-45 border border-white/90 bg-[var(--background)] shadow-[0_0_12px_rgba(255,255,255,0.7)]"
-          ></span>
-        </div>
-      </div>
+        <!-- Faint dashed guide thread -->
+        <path
+          id="journey-rope-guide"
+          stroke="rgba(255,255,255,0.12)"
+          stroke-width="1.25"
+          stroke-dasharray="4 6"
+          stroke-linecap="round"
+        />
 
-      <ol class="space-y-10 md:space-y-12">
+        <!-- Active curly rope drawing diagonally & curling on scroll -->
+        <path
+          id="journey-rope-active"
+          stroke="url(#kiteRopeGrad)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#kiteGlow)"
+        />
+
+        <!-- Rotating Diamond Kite Marker riding the exact rope tangent -->
+        <g id="journey-kite-group" style="opacity: 0; will-change: transform;">
+          <polygon
+            points="0,-9 6.5,0 0,9 -6.5,0"
+            fill="var(--background)"
+            stroke="#ffffff"
+            stroke-width="1.5"
+          />
+          <line x1="-6.5" y1="0" x2="6.5" y2="0" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" />
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="rgba(255,255,255,0.6)" stroke-width="0.9" />
+          <circle cx="0" cy="0" r="1.6" fill="#ffffff" />
+        </g>
+      </svg>
+
+      <!-- Timeline Entries flowing diagonally from Left Edge -> Right Edge -->
+      <ol id="journey-list" class="relative z-10 flex flex-col gap-12 md:gap-16 py-2">
         {
-          site.journey.map((entry, index) => (
-            <li
-              data-journey-item
-              style={`--j-index: ${index};`}
-              class="journey-item relative"
-            >
-              <!-- Timeline Knot Dot -->
-              <span
-                aria-hidden="true"
-                class="journey-dot absolute -left-[2.02rem] md:-left-[2.77rem] top-1.5 size-3 rounded-full border border-white/25 bg-[var(--background)] transition-all duration-500"
-              ></span>
+          site.journey.map((entry, index) => {
+            const frac = total > 1 ? index / (total - 1) : 0;
+            // Steps smoothly from 0% (left side) to ~58% (so card reaches the right edge cleanly)
+            const offsetPct = (frac * 56).toFixed(1);
+            const isRightHalf = index >= Math.floor(total / 2);
 
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--sec)]">
-                  {entry.period}
-                </span>
-                <span class="rounded border border-[#ffffff12] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#8d949c]">
-                  {entry.tag}
-                </span>
-              </div>
-              <h3 class="mt-2 text-lg md:text-xl font-semibold text-white">
-                {entry.title}
-              </h3>
-              <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--white-icon)]">
-                {entry.detail}
-              </p>
-            </li>
-          ))
+            return (
+              <li
+                data-journey-item
+                data-index={index}
+                style={`--j-offset: ${offsetPct}%;`}
+                class="journey-item relative pl-9 md:pl-0 md:w-[44%] md:ml-[var(--j-offset)]"
+              >
+                <div
+                  class:list={[
+                    "relative flex flex-col",
+                    isRightHalf && "md:items-end md:text-right",
+                  ]}
+                >
+                  <!-- Knot Dot on the exact curly rope anchor -->
+                  <span
+                    data-journey-dot
+                    aria-hidden="true"
+                    class:list={[
+                      "journey-dot absolute top-2 size-3 rounded-full border border-white/30 bg-[var(--background)] transition-all duration-500 -left-9",
+                      isRightHalf ? "md:left-auto md:-right-6" : "md:-left-6",
+                    ]}
+                  />
+
+                  <div
+                    class:list={[
+                      "flex flex-wrap items-baseline gap-x-3 gap-y-1",
+                      isRightHalf && "md:justify-end",
+                    ]}
+                  >
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--sec)]">
+                      {entry.period}
+                    </span>
+                    <span class="rounded border border-[#ffffff14] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#8d949c]">
+                      {entry.tag}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-2 text-lg md:text-xl font-semibold text-white">
+                    {entry.title}
+                  </h3>
+
+                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--white-icon)]">
+                    {entry.detail}
+                  </p>
+                </div>
+              </li>
+            );
+          })
         }
       </ol>
     </div>
@@ -78,7 +134,6 @@ import { site } from "@/data/site";
 </section>
 
 <style>
-  /* Blur-to-clear reveal for heading */
   .journey-head {
     opacity: 0;
     filter: blur(10px);
@@ -95,29 +150,29 @@ import { site } from "@/data/site";
     transform: translate3d(0, 0, 0);
   }
 
-  /* Blur-to-clear one-by-one reveal for each timeline entry */
+  /* One-by-one blur-to-clear reveal with subtle diagonal settle */
   .journey-item {
-    opacity: 0.16;
-    filter: blur(9px);
-    transform: translate3d(0, 18px, 0);
+    opacity: 0.14;
+    filter: blur(10px);
+    transform: translate3d(-16px, 20px, 0) rotate(-0.8deg);
     transition:
-      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, filter, transform;
   }
 
   .journey-item.is-clear {
     opacity: 1;
     filter: blur(0px);
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
 
   .journey-item.is-clear .journey-dot {
     border-color: #ffffff;
     background-color: #ffffff;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
-    transform: scale(1.1);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+    transform: scale(1.18);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -128,10 +183,7 @@ import { site } from "@/data/site";
       transform: none !important;
       transition: none !important;
     }
-    #journey-rope {
-      transform: scaleY(1) !important;
-    }
-    #journey-kite {
+    #journey-kite-group {
       display: none !important;
     }
   }
@@ -139,59 +191,155 @@ import { site } from "@/data/site";
 
 <script>
   const section = document.getElementById("journey");
-  const track = document.getElementById("journey-track");
-  const rope = document.getElementById("journey-rope");
-  const kite = document.getElementById("journey-kite");
+  const stage = document.getElementById("journey-stage");
+  const svg = document.getElementById("journey-svg");
+  const guidePath = document.getElementById("journey-rope-guide") as SVGPathElement | null;
+  const activePath = document.getElementById("journey-rope-active") as SVGPathElement | null;
+  const kiteGroup = document.getElementById("journey-kite-group");
   const heads = document.querySelectorAll<HTMLElement>(".journey-head");
   const items = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-item]"));
+  const dots = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-dot]"));
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (prefersReduced) {
-    heads.forEach((h) => h.classList.add("is-clear"));
-    items.forEach((el) => el.classList.add("is-clear"));
-    if (rope) rope.style.transform = "scaleY(1)";
-  } else if (section && track && rope && kite) {
-    let raf = 0;
+  let pathLength = 0;
+  let dotProgressStops: number[] = [];
 
-    const update = () => {
-      const vh = window.innerHeight;
-      const sRect = section.getBoundingClientRect();
+  /** Build a curly diagonal bezier rope passing through every dot from left to right */
+  const buildRopePath = () => {
+    if (!stage || !svg || !guidePath || !activePath || dots.length === 0) return;
+    const sRect = stage.getBoundingClientRect();
+    const w = sRect.width;
+    const h = sRect.height;
+    svg.setAttribute("viewBox", `0 0 ${Math.max(1, w)} ${Math.max(1, h)}`);
 
-      // Reveal heading cleanly as section enters viewport
-      if (sRect.top < vh * 0.85) {
-        heads.forEach((h) => h.classList.add("is-clear"));
+    const pts = dots.map((dot) => {
+      const r = dot.getBoundingClientRect();
+      return {
+        x: r.left - sRect.left + r.width / 2,
+        y: r.top - sRect.top + r.height / 2,
+      };
+    });
+
+    const isMobile = window.innerWidth < 768;
+    const first = pts[0];
+    let d = `M ${Math.max(2, first.x - (isMobile ? 0 : 12)).toFixed(1)} ${Math.max(0, first.y - 34).toFixed(1)} `;
+    d += `Q ${first.x.toFixed(1)} ${(first.y - 10).toFixed(1)}, ${first.x.toFixed(1)} ${first.y.toFixed(1)} `;
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const dy = b.y - a.y;
+      const dx = b.x - a.x;
+      const swing = isMobile ? 22 : Math.min(120, Math.max(55, Math.abs(dx) * 0.65 + 48));
+      const dir = i % 2 === 0 ? 1 : -1;
+
+      // Curly loop midpoint between a and b so the kite string swirls gracefully
+      const midX = (a.x + b.x) * 0.5 + dir * swing * 0.42;
+      const midY = (a.y + b.y) * 0.5;
+      const loopR = isMobile ? 16 : 32;
+
+      const cp1x = a.x + dir * swing;
+      const cp1y = a.y + dy * 0.24;
+      const cp2x = midX - dir * loopR;
+      const cp2y = midY - loopR * 0.9;
+
+      const cp3x = midX + dir * loopR * 1.15;
+      const cp3y = midY + loopR * 0.95;
+      const cp4x = b.x - dir * swing * 0.55;
+      const cp4y = b.y - dy * 0.22;
+
+      d += `C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} `;
+      d += `C ${cp3x.toFixed(1)} ${cp3y.toFixed(1)}, ${cp4x.toFixed(1)} ${cp4y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)} `;
+    }
+
+    // Trailing diagonal exit tail ending on the right edge
+    const last = pts[pts.length - 1];
+    const tailX = Math.min(w - 8, last.x + (isMobile ? 28 : 42));
+    const tailY = last.y + 38;
+    d += `Q ${(last.x + 14).toFixed(1)} ${(last.y + 24).toFixed(1)}, ${tailX.toFixed(1)} ${tailY.toFixed(1)}`;
+
+    guidePath.setAttribute("d", d);
+    activePath.setAttribute("d", d);
+
+    pathLength = activePath.getTotalLength();
+    activePath.style.strokeDasharray = `${pathLength}`;
+    activePath.style.strokeDashoffset = prefersReduced ? "0" : `${pathLength}`;
+
+    // Precompute rough vertical fraction for each dot along the total path
+    dotProgressStops = pts.map((p) => {
+      const yFrac = Math.max(0, Math.min(1, p.y / Math.max(1, h)));
+      return yFrac;
+    });
+  };
+
+  let raf = 0;
+  const updateOnScroll = () => {
+    if (!section || !stage || !activePath || !kiteGroup) return;
+    const vh = window.innerHeight;
+    const sRect = section.getBoundingClientRect();
+
+    if (sRect.top < vh * 0.85) {
+      heads.forEach((h) => h.classList.add("is-clear"));
+    }
+
+    if (prefersReduced) {
+      items.forEach((el) => el.classList.add("is-clear"));
+      activePath.style.strokeDashoffset = "0";
+      return;
+    }
+
+    const stRect = stage.getBoundingClientRect();
+    const triggerY = vh * 0.66;
+    const progress = Math.max(0, Math.min(1, (triggerY - stRect.top) / Math.max(1, stRect.height)));
+
+    const drawLen = pathLength * progress;
+    activePath.style.strokeDashoffset = `${Math.max(0, pathLength - drawLen)}`;
+
+    // Position & rotate diamond kite along the exact curve tangent
+    if (pathLength > 0 && progress > 0.005) {
+      const pt = activePath.getPointAtLength(Math.min(pathLength, drawLen));
+      const ahead = activePath.getPointAtLength(Math.min(pathLength, drawLen + 2));
+      const behind = activePath.getPointAtLength(Math.max(0, drawLen - 2));
+      const angleDeg = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
+      const sway = Math.sin(progress * Math.PI * 10) * 6;
+
+      kiteGroup.setAttribute(
+        "transform",
+        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${(angleDeg + 90 + sway).toFixed(1)})`
+      );
+      kiteGroup.style.opacity = progress < 0.995 ? "1" : "0.85";
+    } else {
+      kiteGroup.style.opacity = "0";
+    }
+
+    // Progressively sharpen each timeline item one by one as the rope reaches it
+    items.forEach((item, idx) => {
+      const stop = dotProgressStops[idx] ?? idx / Math.max(1, items.length - 1);
+      if (progress + 0.04 >= stop) {
+        item.classList.add("is-clear");
+      } else {
+        item.classList.remove("is-clear");
       }
+    });
 
-      // Calculate rope downward growth based on scroll position
-      const tRect = track.getBoundingClientRect();
-      const triggerY = vh * 0.68;
-      const raw = (triggerY - tRect.top) / Math.max(1, tRect.height);
-      const progress = Math.max(0, Math.min(1, raw));
+    raf = 0;
+  };
 
-      rope.style.transform = `scaleY(${progress.toFixed(4)})`;
-      kite.style.top = `${(progress * 100).toFixed(2)}%`;
+  const onScroll = () => {
+    if (!raf) raf = requestAnimationFrame(updateOnScroll);
+  };
 
-      // Progressively sharpen each timeline item one-by-one as the kite rope passes it
-      const ropeTipY = tRect.top + tRect.height * progress;
-      items.forEach((item) => {
-        const iRect = item.getBoundingClientRect();
-        const itemMid = iRect.top + 18;
-        if (ropeTipY >= itemMid || itemMid < vh * 0.72) {
-          item.classList.add("is-clear");
-        } else {
-          item.classList.remove("is-clear");
-        }
-      });
+  const onResize = () => {
+    buildRopePath();
+    onScroll();
+  };
 
-      raf = 0;
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    update();
-  }
+  // Initialize after fonts/layout settle
+  requestAnimationFrame(() => {
+    buildRopePath();
+    updateOnScroll();
+  });
+  window.addEventListener("load", onResize);
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
 </script>
