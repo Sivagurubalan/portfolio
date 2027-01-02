@@ -19,21 +19,21 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
 }));
 ---
 
-<section id="work" class="py-12 md:py-20 border-t border-white/[0.08] text-white">
-  <!-- 3D Round Gallery -->
+<section id="work" class="bg-black py-12 md:py-20 border-t border-white/[0.08] text-white">
+  <!-- 3D Round Gallery (Pure Dark) -->
   <RoundGallery client:visible projects={allProjects} baseUrl={baseUrl} />
 
-  <!-- Stack-by-Stack Scrolling Project & Interactive Workflow Storytelling -->
+  <!-- Stack-by-Stack Scrolling Project & Workflow Showcase -->
   <div class="mt-20 md:mt-28 pt-14 md:pt-20 border-t border-white/[0.08]">
     <header class="flex flex-col items-center text-center gap-3 mb-14 md:mb-20">
-      <p class="font-mono text-[10px] uppercase tracking-[0.36em] text-cyan-300/80">
-        Project Architecture · 01 — {String(allProjects.length).padStart(2, "0")}
+      <p class="font-mono text-[10px] uppercase tracking-[0.36em] text-white/45">
+        Project Breakdown · 01 — {String(allProjects.length).padStart(2, "0")}
       </p>
-      <h3 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-white">
-        Engineering <span class="custom-heading-bg">Workflows</span>
+      <h3 class="text-2xl sm:text-4xl font-semibold tracking-[-0.03em] text-white">
+        Architecture &amp; Build Workflow
       </h3>
-      <p class="max-w-xl text-xs sm:text-sm text-slate-400 leading-relaxed">
-        Scroll through each project stack by stack — with its visual frame, connected architecture pipeline, step-by-step build workflow, and source links.
+      <p class="max-w-xl text-xs sm:text-sm text-white/55 leading-relaxed">
+        Scroll through each project stack by stack — with its visual frame, engineering workflow, key things built, and source links.
       </p>
     </header>
 
@@ -46,7 +46,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
         return (
           <article
             data-stack-card
-            class="stack-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch rounded-[26px] border border-white/[0.10] bg-[#070b14]/85 backdrop-blur-xl p-5 sm:p-7 lg:p-8 shadow-[0_28px_70px_-24px_rgba(2,6,23,0.9)]"
+            class="stack-card grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch rounded-[24px] border border-white/[0.08] bg-[#060608] p-5 sm:p-7 lg:p-8"
           >
             <!-- Project Visual & Summary Column -->
             <div
@@ -56,22 +56,22 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
               ]}
             >
               <div class="space-y-4">
-                <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.10] bg-[#05070c]">
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-black">
                   <img
                     src={`${baseUrl}${project.image}`}
                     alt={project.title}
                     loading="lazy"
                     class:list={[
-                      "w-full h-full transition-transform duration-700 hover:scale-[1.035]",
+                      "w-full h-full transition-transform duration-700 hover:scale-[1.03]",
                       isLogo ? "object-contain p-6 bg-white" : "object-cover",
                     ]}
                   />
                 </div>
 
                 <div class="space-y-2">
-                  <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-slate-400">
-                    <span class="text-cyan-300 font-semibold">{chapterNum}</span>
-                    <span class="h-px w-5 bg-cyan-400/40"></span>
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
+                    <span class="text-white/80 font-semibold">{chapterNum}</span>
+                    <span class="h-px w-5 bg-white/20"></span>
                     <span>{project.kicker}</span>
                     <span>·</span>
                     <span>{project.year}</span>
@@ -81,7 +81,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
                     {project.title}
                   </h4>
 
-                  <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  <p class="text-xs sm:text-sm text-white/60 leading-relaxed">
                     {project.summary}
                   </p>
                 </div>
@@ -90,7 +90,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
               <div class="space-y-4 pt-1">
                 <div class="flex flex-wrap gap-1.5">
                   {project.tech.map((t) => (
-                    <span class="rounded-full border border-white/[0.10] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-slate-300">
+                    <span class="rounded-full border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/70">
                       {t}
                     </span>
                   ))}
@@ -99,7 +99,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
                 <div class="flex flex-wrap items-center gap-2.5">
                   <a
                     href={`${baseUrl}/work/${project.slug}`}
-                    class="rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-950 px-4 py-2 text-xs font-semibold hover:brightness-110 transition-all"
+                    class="rounded-full bg-white text-black px-4 py-2 text-xs font-medium hover:bg-white/85 transition-colors"
                   >
                     Case Study →
                   </a>
@@ -108,7 +108,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2 text-xs font-medium hover:border-cyan-400/50 hover:text-cyan-200 transition-colors"
+                      class="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2 text-xs font-medium hover:border-white/45 transition-colors"
                     >
                       Live Demo ↗
                     </a>
@@ -118,7 +118,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
                       href={project.codeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2 text-xs font-medium hover:border-cyan-400/50 hover:text-cyan-200 transition-colors"
+                      class="rounded-full border border-white/15 bg-white/[0.03] text-white px-4 py-2 text-xs font-medium hover:border-white/45 transition-colors"
                     >
                       GitHub ↗
                     </a>
@@ -127,61 +127,42 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
               </div>
             </div>
 
-            <!-- Interactive Connected Workflow Pipeline Column -->
+            <!-- Step-by-Step Workflow Column -->
             <div
               class:list={[
-                "lg:col-span-6 flex flex-col justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#04060c]/85 p-5 sm:p-6",
+                "lg:col-span-6 flex flex-col justify-between gap-6 rounded-2xl border border-white/[0.06] bg-black/60 p-5 sm:p-6",
                 isEven && "lg:order-1",
               ]}
             >
               <div class="space-y-5">
                 <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
                   <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-cyan-300/80">
-                      Architecture Pipeline
+                    <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-white/45">
+                      Step-by-Step Build Workflow
                     </p>
                     <p class="text-sm sm:text-base font-semibold text-white mt-0.5">
                       How It Was Engineered
                     </p>
                   </div>
-                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                    {project.steps.length} stages
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                    {project.steps.length} steps
                   </span>
                 </div>
 
-                <!-- Visual Node Flow Strip (Input → Process → Output) -->
-                {project.steps.length > 1 && (
-                  <div class="flex flex-wrap items-center gap-1.5 pb-1" aria-label="Architecture flow">
-                    {project.steps.map((step, i) => (
-                      <>
-                        <span
-                          class="wf-pill rounded-full border border-cyan-400/25 bg-cyan-400/[0.07] px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.08em] text-cyan-100"
-                          style={`--wf-i: ${i};`}
-                        >
-                          {step.label}
-                        </span>
-                        {i < project.steps.length - 1 && (
-                          <span class="text-cyan-400/60 text-xs" aria-hidden="true">→</span>
-                        )}
-                      </>
-                    ))}
-                  </div>
-                )}
-
                 {project.steps.length > 0 && (
-                  <ol class="relative border-l border-cyan-400/25 pl-5 space-y-4">
+                  <ol class="relative border-l border-white/[0.12] pl-5 space-y-4">
                     {project.steps.map((step, stepIdx) => (
-                      <li class="wf-step relative" style={`--wf-i: ${stepIdx};`}>
+                      <li class="relative">
                         <span
                           aria-hidden="true"
-                          class="absolute -left-[29px] top-0.5 size-4 rounded-full border border-cyan-400/60 bg-[#05070c] flex items-center justify-center font-mono text-[9px] text-cyan-200 shadow-[0_0_10px_rgba(34,211,238,0.35)]"
+                          class="absolute -left-[29px] top-0.5 size-4 rounded-full border border-white/25 bg-black flex items-center justify-center font-mono text-[9px] text-white/75"
                         >
                           {stepIdx + 1}
                         </span>
                         <p class="text-sm font-medium text-white leading-snug">
                           {step.label}
                         </p>
-                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                        <p class="text-xs text-white/55 mt-1 leading-relaxed">
                           {step.detail}
                         </p>
                       </li>
@@ -192,13 +173,13 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
 
               {project.built.length > 0 && (
                 <div class="pt-4 border-t border-white/[0.08] space-y-2">
-                  <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-slate-400">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-white/45">
                     Key Things Built
                   </p>
                   <ul class="space-y-1.5">
                     {project.built.map((item) => (
-                      <li class="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
-                        <span class="text-cyan-400 mt-0.5">•</span>
+                      <li class="flex items-start gap-2 text-xs text-white/65 leading-relaxed">
+                        <span class="text-white/40 mt-0.5">•</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -216,7 +197,7 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
 <style>
   .stack-card {
     opacity: 0;
-    transform: translate3d(0, 30px, 0);
+    transform: translate3d(0, 28px, 0);
     transition:
       opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
@@ -227,26 +208,8 @@ const allProjects = [...featuredProjects, ...supportingProjects].map((p) => ({
     transform: translate3d(0, 0, 0);
   }
 
-  .wf-pill,
-  .wf-step {
-    opacity: 0;
-    transform: translate3d(10px, 6px, 0);
-    transition:
-      opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(180ms + var(--wf-i, 0) * 90ms);
-  }
-
-  .stack-card.is-visible .wf-pill,
-  .stack-card.is-visible .wf-step {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .stack-card,
-    .wf-pill,
-    .wf-step {
+    .stack-card {
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;

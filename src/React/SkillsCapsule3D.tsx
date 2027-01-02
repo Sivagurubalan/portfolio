@@ -251,7 +251,7 @@ export default function SkillsCapsule3D() {
         const dy = prefersReduced ? 0 : Math.cos(time * p.speed + p.phase * 1.2) * 4;
         ctx.beginPath();
         ctx.arc(p.bx + dx, p.by + dy, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.phase > 3.1 ? `rgba(96,165,250,${p.a})` : p.phase > 1.6 ? `rgba(34,211,238,${p.a})` : `rgba(226,232,240,${p.a})`;
+        ctx.fillStyle = `rgba(255,255,255,${p.a})`;
         ctx.fill();
       }
 
@@ -346,7 +346,7 @@ export default function SkillsCapsule3D() {
   });
 
   return (
-    <div className="relative overflow-hidden rounded-[30px] border border-white/[0.10] bg-[#060911] text-white">
+    <div className="relative overflow-hidden rounded-[30px] border border-white/[0.08] bg-black text-white">
       {/* Particle-X Depth Canvas */}
       <canvas
         ref={canvasRef}
@@ -357,10 +357,10 @@ export default function SkillsCapsule3D() {
       {/* Subtle Ambient Radial Core */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[230px] -translate-x-1/2 -translate-y-1/2 h-[440px] w-[440px] rounded-full"
+        className="pointer-events-none absolute left-1/2 top-[230px] -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(34,211,238,0.14) 0%, rgba(59,130,246,0.06) 42%, rgba(129,140,248,0.02) 60%, transparent 74%)",
+            "radial-gradient(circle, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 45%, transparent 72%)",
         }}
       />
 
@@ -398,21 +398,21 @@ export default function SkillsCapsule3D() {
         {/* Inner Dark Globe Core + Equator Rings */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative h-[220px] w-[220px] sm:h-[260px] sm:w-[260px] rounded-full border border-cyan-400/20"
+          className="pointer-events-none relative h-[220px] w-[220px] sm:h-[260px] sm:w-[260px] rounded-full border border-white/[0.10]"
           style={{
             background:
-              "radial-gradient(circle at 38% 34%, rgba(56,189,248,0.16) 0%, rgba(11,16,27,0.92) 48%, rgba(4,6,11,0.98) 100%)",
+              "radial-gradient(circle at 38% 34%, rgba(255,255,255,0.08) 0%, rgba(12,12,16,0.92) 48%, rgba(0,0,0,0.98) 100%)",
             boxShadow:
-              "inset 0 0 60px rgba(34,211,238,0.09), 0 0 90px rgba(2,6,23,0.95)",
+              "inset 0 0 60px rgba(255,255,255,0.05), 0 0 80px rgba(0,0,0,0.9)",
           }}
         >
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-cyan-300/20" />
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-white/[0.08]" />
           <div
-            className="absolute inset-0 rounded-full border border-blue-400/18"
+            className="absolute inset-0 rounded-full border border-white/[0.06]"
             style={{ transform: "rotateX(68deg)" }}
           />
           <div
-            className="absolute inset-0 rounded-full border border-indigo-400/16"
+            className="absolute inset-0 rounded-full border border-white/[0.06]"
             style={{ transform: "rotateY(68deg)" }}
           />
         </div>

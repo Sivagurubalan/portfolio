@@ -57,7 +57,7 @@ export default function EmberField() {
     };
     resize();
 
-    const palette = ["#e2e8f0", "#60a5fa", "#22d3ee", "#818cf8"];
+    const palette = ["#ffffff", "#d4d4d8", "#a1a1aa", "#71717a"];
     const embers: Ember[] = Array.from({ length: count }, () => {
       const z = 0.2 + Math.random() * 0.8;
       return {
