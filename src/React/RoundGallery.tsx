@@ -106,20 +106,20 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[28px] border border-white/[0.08]"
+      className="relative w-full overflow-hidden rounded-[28px] border border-white/[0.10]"
       style={{
         background:
-          "linear-gradient(180deg, #050506 0%, #000000 58%, #070709 76%, #020203 100%)",
-        color: "#f2f2f0",
+          "linear-gradient(180deg, #070b14 0%, #05070c 58%, #0a101d 76%, #04060b 100%)",
+        color: "#f1f5f9",
       }}
     >
-      {/* Overhead Pure-Dark Gallery Spotlight Glow */}
+      {/* Overhead Midnight Spotlight Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] max-w-[110vw] h-[440px]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[820px] max-w-[110vw] h-[440px]"
         style={{
           background:
-            "radial-gradient(ellipse 52% 65% at 50% 0%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 45%, transparent 75%)",
+            "radial-gradient(ellipse 52% 65% at 50% 0%, rgba(56,189,248,0.16) 0%, rgba(59,130,246,0.06) 42%, transparent 75%)",
         }}
       />
 
@@ -279,7 +279,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
           <button
             type="button"
             onClick={() => setSelectedIdx(activeIndex)}
-            className="rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors cursor-pointer"
+            className="rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-950 px-5 py-2.5 text-xs sm:text-sm font-semibold hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(34,211,238,0.5)] cursor-pointer"
           >
             Inspect Work &amp; Workflow
           </button>

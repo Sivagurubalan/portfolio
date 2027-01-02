@@ -1,47 +1,71 @@
 ---
 import { site } from "@/data/site";
+import HeroCore3D from "@/React/HeroCore3D";
 ---
 
-<section id="home" class="relative min-h-[78vh] lg:min-h-[84vh] flex flex-col justify-center pb-10 pt-4">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-    <!-- Left Column: Monumental Bold Name Only (Webflow Cover Intro) -->
-    <div class="lg:col-span-7 space-y-6">
-      <p
-        class="hero-enter text-xs font-mono uppercase tracking-[0.34em] text-[var(--white-icon)]"
+<section id="home" class="relative min-h-[84vh] lg:min-h-[88vh] flex flex-col justify-center pb-10 pt-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+    <!-- Left Column: Monumental Name + Identity + CTAs -->
+    <div class="lg:col-span-6 space-y-6">
+      <div
+        class="hero-enter inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-[#0b101b]/80 backdrop-blur-md px-3.5 py-1.5"
         style="--hero-delay: 40ms"
       >
-        Portfolio · 2026
-      </p>
+        <img
+          src={site.avatar}
+          alt={site.name}
+          width="24"
+          height="24"
+          class="size-6 rounded-full object-cover object-top border border-cyan-400/40"
+        />
+        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-slate-300">
+          Robotics &amp; Automation · AI Systems
+        </span>
+      </div>
 
       <h1
-        class="hero-enter font-display text-5xl sm:text-7xl lg:text-[84px] xl:text-[102px] font-black uppercase tracking-[-0.045em] leading-[0.94] text-white"
+        class="hero-enter font-display text-5xl sm:text-7xl lg:text-[78px] xl:text-[94px] font-black uppercase tracking-[-0.045em] leading-[0.94] text-white"
         style="--hero-delay: 120ms"
       >
         R. Siva<span class="block custom-heading-bg">gurubalan.</span>
       </h1>
+
+      <p
+        class="hero-enter max-w-xl text-sm sm:text-base leading-relaxed text-slate-400"
+        style="--hero-delay: 200ms"
+      >
+        Building intelligent software, autonomous machines, and connected hardware systems — from AI-powered web platforms to embedded robotics prototypes.
+      </p>
+
+      <div
+        class="hero-enter flex flex-wrap items-center gap-3 pt-1"
+        style="--hero-delay: 280ms"
+      >
+        <a
+          href="#work"
+          class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-950 px-6 py-3 text-xs sm:text-sm font-semibold shadow-[0_0_28px_-6px_rgba(34,211,238,0.55)] hover:brightness-110 transition-all"
+        >
+          <span>Explore Projects</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="#stack"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b101b]/75 text-white px-5 py-3 text-xs sm:text-sm font-medium hover:border-cyan-400/50 hover:text-cyan-200 transition-colors"
+        >
+          <span>3D Skills Universe</span>
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-3 text-xs sm:text-sm text-slate-300 hover:text-white hover:border-white/25 transition-colors"
+        >
+          <span>Let&apos;s Talk</span>
+        </a>
+      </div>
     </div>
 
-    <!-- Right Column: Studio Portrait Card -->
-    <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end" style="--hero-delay: 200ms">
-      <div
-        data-tilt
-        data-tilt-max="4"
-        class="tilt-card relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[390px] aspect-[4/5] rounded-[24px] border border-white/12 bg-[#0a0a0a] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.98)] overflow-hidden"
-      >
-        <div class="w-full h-full rounded-[18px] overflow-hidden relative">
-          <img
-            src={site.avatar}
-            alt="R. Sivagurubalan — Robotics & Automation Engineer"
-            class="w-full h-full object-cover object-[50%_15%]"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            width="768"
-            height="1024"
-          />
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent"></div>
-        </div>
-      </div>
+    <!-- Right Column: Interactive 3D Engineering Core -->
+    <div class="hero-enter lg:col-span-6 flex items-center justify-center" style="--hero-delay: 180ms">
+      <HeroCore3D client:load />
     </div>
   </div>
 
@@ -49,10 +73,10 @@ import { site } from "@/data/site";
   <a
     href="#about"
     aria-label="Scroll to About"
-    class="hero-enter mt-10 lg:mt-14 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors w-fit"
-    style="--hero-delay: 360ms"
+    class="hero-enter mt-10 lg:mt-12 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.3em] text-slate-400 hover:text-cyan-300 transition-colors w-fit"
+    style="--hero-delay: 380ms"
   >
-    <span class="inline-block h-px w-10 bg-white/30"></span>
+    <span class="inline-block h-px w-10 bg-gradient-to-r from-blue-500/60 to-cyan-400/60"></span>
     <span>Scroll</span>
     <span class="animate-bounce" aria-hidden="true">↓</span>
   </a>
