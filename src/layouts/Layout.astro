@@ -108,7 +108,7 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
       sameAs: [site.githubUrl, site.linkedinUrl].filter(Boolean),
     })} />
   </head>
-  <body class="relative bg-[--background] pt-20 md:pt-24 pb-16 px-4 sm:px-6 lg:px-10 xl:px-14 text-[var(--white)] selection:bg-[var(--sec)] selection:text-[#020100] overflow-x-clip min-h-screen">
+  <body class="relative bg-[--background] pt-20 md:pt-24 pb-16 px-4 sm:px-6 lg:px-10 xl:px-14 text-[var(--white)] overflow-x-clip min-h-screen">
     <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Pure Black Canvas + Subtle Silver Ambient Particles -->
@@ -408,8 +408,13 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
   }
 
   *::selection {
-    background-color: var(--sec);
-    color: #0d0e12;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #050505;
+  }
+
+  :root[data-theme="light"] *::selection {
+    background-color: #141413;
+    color: #ffffff;
   }
 
   /* Scrollbar styles */
@@ -517,6 +522,15 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
   }
   :root[data-theme="light"] .text-white\/15 {
     color: rgba(17, 19, 26, 0.14) !important;
+  }
+
+  /* Ensure Contact Send Message button has high contrast in Light Mode */
+  :root[data-theme="light"] .contact-submit-btn {
+    background-color: #141413 !important;
+    color: #ffffff !important;
+  }
+  :root[data-theme="light"] .contact-submit-btn:hover {
+    background-color: #27272a !important;
   }
 
   /* Keep text pinned inside dark photography overlays bright white */
