@@ -106,17 +106,17 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[28px] border border-white/[0.08]"
+      className="rg-shell relative w-full overflow-hidden rounded-[28px] border border-white/[0.08]"
       style={{
         background:
           "linear-gradient(180deg, #050506 0%, #000000 58%, #070709 76%, #020203 100%)",
         color: "#f2f2f0",
       }}
     >
-      {/* Overhead Pure-Dark Gallery Spotlight Glow */}
+      {/* Overhead Gallery Spotlight Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] max-w-[110vw] h-[440px]"
+        className="rg-spotlight pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] max-w-[110vw] h-[440px]"
         style={{
           background:
             "radial-gradient(ellipse 52% 65% at 50% 0%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 45%, transparent 75%)",
@@ -242,10 +242,10 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
           })}
         </div>
 
-        {/* Polished Dark Gallery Floor Seam */}
+        {/* Polished Gallery Floor Seam */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 border-t border-white/[0.06]"
+          className="rg-floor pointer-events-none absolute inset-x-0 bottom-0 h-20 border-t border-white/[0.06]"
           style={{
             background:
               "linear-gradient(180deg, rgba(10,10,12,0.35) 0%, rgba(0,0,0,0.92) 100%)",
@@ -281,7 +281,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
           <button
             type="button"
             onClick={() => setSelectedIdx(activeIndex)}
-            className="rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors cursor-pointer"
+            className="rg-primary-btn rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors cursor-pointer"
           >
             Inspect Work &amp; Workflow
           </button>
@@ -410,7 +410,7 @@ export default function RoundGallery({ projects, baseUrl = "" }: RoundGalleryPro
             <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
               <a
                 href={`${baseUrl}/work/${modalProject.slug}`}
-                className="rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors"
+                className="rg-primary-btn rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-white/85 transition-colors"
               >
                 Open Full Case Study →
               </a>
