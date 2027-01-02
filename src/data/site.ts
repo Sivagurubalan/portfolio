@@ -777,10 +777,17 @@ export const site = {
       tag: "Recognition",
     },
     {
-      period: "Now · Nov 2026",
-      title: "ScamShield AI and this portfolio",
+      period: "2026",
+      title: "ScamShield AI",
       detail:
-        "Current focus: AI features with a server-side key boundary and honest limits, presented as case studies rather than screenshots.",
+        "Built a live AI screener for scam URLs, emails, offer letters and SMS with a server-side key boundary, structured risk verdict and honest failure states.",
+      tag: "AI + security",
+    },
+    {
+      period: "Now · 2026",
+      title: "This portfolio",
+      detail:
+        "Current focus: presenting every build as an honest engineering case study with architecture workflows, real limitations and interactive 3D showcases.",
       tag: "Now",
     },
   ],
