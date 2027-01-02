@@ -3,25 +3,17 @@ import { site } from "@/data/site";
 const { about } = site;
 ---
 
-<section id="about" class="py-16 md:py-28 border-t border-white/[0.08] text-[var(--white)]">
-  <!-- Part 1: Monumental Bold Defining Statement (Webflow Scroll Reveal) -->
-  <div class="max-w-5xl space-y-6 mb-14 md:mb-20">
+<section id="about" class="py-16 md:py-24 border-t border-white/[0.08] text-[var(--white)]">
+  <div class="mb-8 md:mb-10">
     <p
       data-reveal="up"
       class="text-xs font-mono uppercase tracking-[0.34em] text-[var(--white-icon)]"
     >
       01 — About
     </p>
-    <h2
-      data-reveal="card"
-      style="--reveal-delay: 80ms"
-      class="font-display text-3xl sm:text-5xl lg:text-6xl xl:text-[62px] font-black uppercase tracking-[-0.035em] leading-[1.06] text-white text-pretty"
-    >
-      {about.lead}
-    </h2>
   </div>
 
-  <!-- Part 2: Detailed Story, Building Right Now & Key Facts Below -->
+  <!-- Detailed Story, Building Right Now & Key Facts -->
   <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr] items-start">
     <div class="space-y-5">
       <div

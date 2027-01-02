@@ -3,8 +3,8 @@ import { site } from "@/data/site";
 ---
 
 <section id="home" class="relative min-h-[78vh] lg:min-h-[84vh] flex flex-col justify-center pb-10 pt-4">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-    <!-- Left Column: Monumental Bold Name Only (Webflow Cover Intro) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+    <!-- Left Column: Single-Line Name + Defining Statement -->
     <div class="lg:col-span-7 space-y-6">
       <p
         class="hero-enter text-xs font-mono uppercase tracking-[0.34em] text-[var(--white-icon)]"
@@ -14,48 +14,70 @@ import { site } from "@/data/site";
       </p>
 
       <h1
-        class="hero-enter font-display text-5xl sm:text-7xl lg:text-[84px] xl:text-[102px] font-black uppercase tracking-[-0.045em] leading-[0.94] text-white"
+        class="hero-enter font-display text-[clamp(2.35rem,5.2vw,5.4rem)] font-black uppercase tracking-[-0.04em] leading-[1.02] text-white whitespace-nowrap"
         style="--hero-delay: 120ms"
       >
-        R. Siva<span class="block custom-heading-bg">gurubalan.</span>
+        R. <span class="custom-heading-bg">Sivagurubalan.</span>
       </h1>
+
+      <p
+        class="hero-enter max-w-2xl text-base sm:text-xl lg:text-2xl font-medium leading-relaxed text-white/80 text-pretty"
+        style="--hero-delay: 200ms"
+      >
+        {site.about.lead}
+      </p>
+
+      <!-- Minimal Scroll Transition Cue -->
+      <a
+        href="#about"
+        aria-label="Scroll to About"
+        class="hero-enter pt-4 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors w-fit"
+        style="--hero-delay: 300ms"
+      >
+        <span class="inline-block h-px w-10 bg-white/30"></span>
+        <span>Scroll</span>
+        <span class="animate-bounce" aria-hidden="true">↓</span>
+      </a>
     </div>
 
-    <!-- Right Column: Studio Portrait Card -->
-    <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end" style="--hero-delay: 200ms">
-      <div
-        data-tilt
-        data-tilt-max="4"
-        class="tilt-card relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[390px] aspect-[4/5] rounded-[24px] border border-white/12 bg-[#0a0a0a] p-2 shadow-[0_28px_70px_-20px_rgba(0,0,0,0.98)] overflow-hidden"
-      >
-        <div class="w-full h-full rounded-[18px] overflow-hidden relative">
-          <img
-            src={site.avatar}
-            alt="R. Sivagurubalan — Robotics & Automation Engineer"
-            class="w-full h-full object-cover object-[50%_15%]"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            width="768"
-            height="1024"
-          />
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 to-transparent"></div>
-        </div>
+    <!-- Right Column: Seamless Frameless Portrait Blended into Pure Black Background -->
+    <div class="hero-enter lg:col-span-5 flex justify-center lg:justify-end" style="--hero-delay: 180ms">
+      <div class="hero-portrait-blend relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] aspect-[4/5]">
+        <img
+          src={site.avatar}
+          alt="R. Sivagurubalan — Robotics & Automation Engineer"
+          class="hero-portrait-img w-full h-full object-cover object-[50%_15%]"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          width="768"
+          height="1024"
+        />
+        <!-- Seamless Pure-Black Edge Feathers -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: radial-gradient(ellipse 68% 72% at 50% 42%, transparent 45%, rgba(0,0,0,0.72) 78%, #000000 100%);"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/75 to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-black to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-black to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black to-transparent"
+        ></div>
       </div>
     </div>
   </div>
-
-  <!-- Minimal Scroll Transition Cue -->
-  <a
-    href="#about"
-    aria-label="Scroll to About"
-    class="hero-enter mt-10 lg:mt-14 inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors w-fit"
-    style="--hero-delay: 360ms"
-  >
-    <span class="inline-block h-px w-10 bg-white/30"></span>
-    <span>Scroll</span>
-    <span class="animate-bounce" aria-hidden="true">↓</span>
-  </a>
 </section>
 
 <style is:global>
@@ -65,6 +87,23 @@ import { site } from "@/data/site";
     transform: translate3d(0, 24px, 0);
     animation: heroBlurFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     animation-delay: var(--hero-delay, 0ms);
+  }
+
+  .hero-portrait-img {
+    filter: contrast(1.18) brightness(0.84) saturate(0.92);
+    mask-image: radial-gradient(ellipse 72% 76% at 50% 44%, #000 50%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 44%, #000 50%, transparent 100%);
+  }
+
+  /* Light mode safety: fade portrait edges cleanly without black box */
+  :root[data-theme="light"] .hero-portrait-blend > div {
+    display: none;
+  }
+  :root[data-theme="light"] .hero-portrait-img {
+    filter: none;
+    border-radius: 20px;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 
   @keyframes heroBlurFade {
