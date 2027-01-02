@@ -1,7 +1,5 @@
 ---
 import { site } from "@/data/site";
-
-const total = site.journey.length;
 ---
 
 <section id="journey" class="py-16 md:py-24 border-t border-[#ffffff10] text-[var(--white)] overflow-x-clip">
@@ -13,9 +11,9 @@ const total = site.journey.length;
       How the work has moved.
     </h2>
 
-    <!-- Diagonal Left-to-Right Twisted Braided Rope Stage -->
+    <!-- Clean Center-Channel Braided Rope + Alternating Unobstructed Text Lanes -->
     <div id="journey-stage" class="mt-12 md:mt-16 relative">
-      <!-- Dynamic SVG Realistic Twisted White Braided Rope Layer -->
+      <!-- Dynamic SVG Realistic Twisted White Braided Rope (flows strictly inside center channel on desktop, left gutter on mobile) -->
       <svg
         id="journey-svg"
         aria-hidden="true"
@@ -24,67 +22,62 @@ const total = site.journey.length;
       >
         <defs>
           <linearGradient id="braidBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#c8c8c3" />
-            <stop offset="50%" stop-color="#eaeae6" />
-            <stop offset="100%" stop-color="#f7f7f4" />
+            <stop offset="0%" stop-color="#cfcfca" />
+            <stop offset="50%" stop-color="#ecece8" />
+            <stop offset="100%" stop-color="#f9f9f6" />
           </linearGradient>
           <filter id="ropeDrop" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.7" />
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.72" />
           </filter>
         </defs>
 
-        <!-- Faint dashed guide path showing where the rope will travel -->
+        <!-- Faint dashed guide thread -->
         <path
           id="journey-rope-guide"
-          stroke="rgba(255,255,255,0.10)"
-          stroke-width="2"
+          stroke="rgba(255,255,255,0.12)"
+          stroke-width="1.5"
           stroke-dasharray="4 7"
           stroke-linecap="round"
         />
 
-        <!-- Active Multi-Layer Twisted Braided Rope (synchronized dashoffset) -->
+        <!-- Active Multi-Layer Twisted Braided Rope -->
         <g filter="url(#ropeDrop)">
-          <!-- Dark outer rim for crisp separation on pure black -->
           <path
             id="rope-layer-rim"
-            stroke="#5c5c57"
-            stroke-width="10.5"
+            stroke="#5a5a55"
+            stroke-width="10"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-          <!-- Main off-white cotton body -->
           <path
             id="rope-layer-body"
             stroke="url(#braidBaseGrad)"
-            stroke-width="8.5"
+            stroke-width="8"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-          <!-- Twisted diagonal shadow grooves -->
           <path
             id="rope-layer-groove"
-            stroke="#7d7d77"
-            stroke-width="8.5"
+            stroke="#787872"
+            stroke-width="8"
             stroke-linecap="butt"
             stroke-linejoin="round"
             stroke-dasharray="2.5 8.5"
             stroke-opacity="0.58"
           />
-          <!-- Raised bright twist highlight ridge -->
           <path
             id="rope-layer-shine"
             stroke="#ffffff"
-            stroke-width="4.2"
+            stroke-width="4"
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-dasharray="5 6"
-            stroke-opacity="0.88"
+            stroke-opacity="0.9"
           />
         </g>
 
         <!-- Realistic Tied Rope Knot + Frayed Tassel at the leading tip -->
         <g id="journey-knot-tip" style="opacity: 0; will-change: transform;">
-          <!-- Frayed cotton tassel strands -->
           <g stroke="#e8e8e4" stroke-linecap="round">
             <path d="M-2,6 Q-7,15 -9,23" stroke-width="1.6" />
             <path d="M-1,6 Q-4,16 -5,25" stroke-width="1.5" />
@@ -98,69 +91,112 @@ const total = site.journey.length;
             <path d="M0,7 Q1,15 1,24" />
             <path d="M3,7 Q5,14 8,21" />
           </g>
-          <!-- Tied braided knot coils -->
-          <ellipse cx="0" cy="0" rx="7.2" ry="5" fill="#d8d8d3" stroke="#666660" stroke-width="1" />
-          <path d="M-6,-2 C-2,-5.5 3,-5.5 6,-1.5" stroke="#f8f8f5" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M-6.2,1.5 C-2,4.5 3,4.5 6.2,1" stroke="#a6a69f" stroke-width="2" stroke-linecap="round" />
-          <path d="M-3,-4.2 C0,-1 2,2 4.5,4.2" stroke="#6f6f69" stroke-width="1.2" stroke-linecap="round" />
-          <ellipse cx="-1.5" cy="-1.2" rx="3.4" ry="2.2" fill="#f5f5f2" opacity="0.8" />
+          <ellipse cx="0" cy="0" rx="7" ry="4.8" fill="#d8d8d3" stroke="#666660" stroke-width="1" />
+          <path d="M-5.8,-2 C-2,-5.5 3,-5.5 5.8,-1.5" stroke="#f8f8f5" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M-6,1.5 C-2,4.5 3,4.5 6,1" stroke="#a6a69f" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M-3,-4 C0,-1 2,2 4.5,4" stroke="#6f6f69" stroke-width="1.2" stroke-linecap="round" />
+          <ellipse cx="-1.5" cy="-1.2" rx="3.2" ry="2" fill="#f5f5f2" opacity="0.8" />
         </g>
       </svg>
 
-      <!-- Timeline Entries flowing diagonally from Left Edge -> Inner Right (never touching edge) -->
+      <!-- Alternating Left / Right Unobstructed Text Entries (never crossed by the rope) -->
       <ol id="journey-list" class="relative z-10 flex flex-col gap-12 md:gap-16 py-2">
         {
           site.journey.map((entry, index) => {
-            const frac = total > 1 ? index / (total - 1) : 0;
-            // Kept safely inward so rope turns well before the right edge of the website
-            const offsetPct = (frac * 44).toFixed(1);
-            const isRightHalf = index >= Math.floor(total / 2);
+            const isRight = index % 2 === 1;
 
             return (
               <li
                 data-journey-item
                 data-index={index}
-                style={`--j-offset: ${offsetPct}%;`}
-                class="journey-item relative pl-10 md:pl-0 md:w-[40%] md:ml-[var(--j-offset)]"
+                class="journey-item relative pl-12 md:pl-0 md:grid md:grid-cols-[1fr_96px_1fr] md:items-start"
               >
+                <!-- Left Lane (even milestones) -->
                 <div
                   class:list={[
-                    "relative flex flex-col",
-                    isRightHalf && "md:items-end md:text-right",
+                    isRight
+                      ? "hidden md:block"
+                      : "md:text-right md:pr-2",
                   ]}
                 >
-                  <!-- Knot Dot on the exact braided rope anchor -->
+                  {!isRight && (
+                    <div class="space-y-2">
+                      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:justify-end">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-white/90 font-medium">
+                          {entry.period}
+                        </span>
+                        <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/65">
+                          {entry.tag}
+                        </span>
+                      </div>
+                      <h3 class="text-lg md:text-xl font-semibold text-white leading-snug">
+                        {entry.title}
+                      </h3>
+                      <p class="text-sm leading-relaxed text-white/75">
+                        {entry.detail}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <!-- Dedicated Center Rope Channel & Anchor Dot -->
+                <div
+                  class="absolute left-3 top-2 md:static md:flex md:justify-center md:pt-2"
+                  aria-hidden="true"
+                >
                   <span
                     data-journey-dot
-                    aria-hidden="true"
-                    class:list={[
-                      "journey-dot absolute top-2 size-3 rounded-full border border-white/30 bg-[var(--background)] transition-all duration-500 -left-10",
-                      isRightHalf ? "md:left-auto md:-right-8" : "md:-left-8",
-                    ]}
+                    class="journey-dot block size-3 rounded-full border border-white/35 bg-[var(--background)] transition-all duration-500"
                   />
-
-                  <div
-                    class:list={[
-                      "flex flex-wrap items-baseline gap-x-3 gap-y-1",
-                      isRightHalf && "md:justify-end",
-                    ]}
-                  >
-                    <span class="font-mono text-[11px] uppercase tracking-wider text-[var(--sec)]">
-                      {entry.period}
-                    </span>
-                    <span class="rounded border border-[#ffffff14] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#8d949c]">
-                      {entry.tag}
-                    </span>
-                  </div>
-
-                  <h3 class="mt-2 text-lg md:text-xl font-semibold text-white">
-                    {entry.title}
-                  </h3>
-
-                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--white-icon)]">
-                    {entry.detail}
-                  </p>
                 </div>
+
+                <!-- Right Lane (odd milestones + all mobile text) -->
+                <div
+                  class:list={[
+                    !isRight
+                      ? "hidden md:block"
+                      : "md:text-left md:pl-2",
+                  ]}
+                >
+                  {isRight && (
+                    <div class="space-y-2">
+                      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-white/90 font-medium">
+                          {entry.period}
+                        </span>
+                        <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/65">
+                          {entry.tag}
+                        </span>
+                      </div>
+                      <h3 class="text-lg md:text-xl font-semibold text-white leading-snug">
+                        {entry.title}
+                      </h3>
+                      <p class="text-sm leading-relaxed text-white/75">
+                        {entry.detail}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <!-- Mobile-only text for even entries (keeps everything cleanly to the right of the left rope) -->
+                {!isRight && (
+                  <div class="md:hidden space-y-2">
+                    <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span class="font-mono text-[11px] uppercase tracking-wider text-white/90 font-medium">
+                        {entry.period}
+                      </span>
+                      <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 text-[10px] uppercase tracking-wider text-white/65">
+                        {entry.tag}
+                      </span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white leading-snug">
+                      {entry.title}
+                    </h3>
+                    <p class="text-sm leading-relaxed text-white/75">
+                      {entry.detail}
+                    </p>
+                  </div>
+                )}
               </li>
             );
           })
@@ -170,13 +206,11 @@ const total = site.journey.length;
       <!-- End of rope label right past the center point -->
       <div
         id="journey-end-label"
-        class="journey-end-label relative z-10 mt-12 md:mt-16 flex md:justify-center"
+        class="journey-end-label relative z-10 mt-14 md:mt-16 flex md:justify-center"
       >
-        <div class="pl-10 md:pl-20 inline-flex items-center gap-3">
-          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.34em] text-white/95">
-            To Be Continued
-          </p>
-        </div>
+        <p class="pl-12 md:pl-0 font-mono text-xs sm:text-sm uppercase tracking-[0.34em] text-white/95">
+          To Be Continued
+        </p>
       </div>
     </div>
   </div>
@@ -185,12 +219,12 @@ const total = site.journey.length;
 <style>
   .journey-head {
     opacity: 0;
-    filter: blur(10px);
-    transform: translate3d(0, 14px, 0);
+    filter: blur(8px);
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .journey-head.is-clear {
@@ -199,39 +233,39 @@ const total = site.journey.length;
     transform: translate3d(0, 0, 0);
   }
 
-  /* One-by-one blur-to-clear reveal */
+  /* Gentle blur-to-clear reveal that stays readable throughout */
   .journey-item {
-    opacity: 0.14;
-    filter: blur(10px);
-    transform: translate3d(-14px, 20px, 0) rotate(-0.6deg);
+    opacity: 0.32;
+    filter: blur(5px);
+    transform: translate3d(0, 16px, 0);
     transition:
-      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, filter, transform;
   }
 
   .journey-item.is-clear {
     opacity: 1;
     filter: blur(0px);
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0);
   }
 
   .journey-item.is-clear .journey-dot {
     border-color: #ffffff;
     background-color: #f4f4f0;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
-    transform: scale(1.16);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+    transform: scale(1.18);
   }
 
   .journey-end-label {
     opacity: 0;
-    filter: blur(8px);
-    transform: translate3d(0, 14px, 0);
+    filter: blur(6px);
+    transform: translate3d(0, 12px, 0);
     transition:
       opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      filter 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .journey-end-label.is-clear {
@@ -278,10 +312,6 @@ const total = site.journey.length;
   let pathLength = 0;
   let dotProgressStops: number[] = [];
 
-  /** Clamp every X coordinate safely inside left and right margins so the rope turns before the edge */
-  const clampX = (x: number, minX: number, maxX: number) =>
-    Math.max(minX, Math.min(maxX, x));
-
   const buildRopePath = () => {
     if (!stage || !svg || !guidePath || !ropeBody || dots.length === 0) return;
     const sRect = stage.getBoundingClientRect();
@@ -290,61 +320,52 @@ const total = site.journey.length;
     svg.setAttribute("viewBox", `0 0 ${Math.max(1, w)} ${Math.max(1, h)}`);
 
     const isMobile = window.innerWidth < 768;
-    const minX = isMobile ? 12 : 16;
-    // Strict safe right boundary — rope turns inward well before the right edge
-    const maxX = isMobile ? Math.max(minX + 60, w * 0.86) : Math.max(minX + 180, w * 0.82);
-
     const pts = dots.map((dot) => {
       const r = dot.getBoundingClientRect();
       return {
-        x: clampX(r.left - sRect.left + r.width / 2, minX, maxX),
+        x: r.left - sRect.left + r.width / 2,
         y: r.top - sRect.top + r.height / 2,
       };
     });
 
     const first = pts[0];
-    let d = `M ${clampX(first.x - (isMobile ? 0 : 10), minX, maxX).toFixed(1)} ${Math.max(0, first.y - 36).toFixed(1)} `;
-    d += `Q ${first.x.toFixed(1)} ${(first.y - 10).toFixed(1)}, ${first.x.toFixed(1)} ${first.y.toFixed(1)} `;
+    // Stay strictly inside the dedicated center channel (never crossing text or touching right edge)
+    const swing = isMobile ? 10 : 28;
+    const loopR = isMobile ? 6 : 12;
+
+    let d = `M ${first.x.toFixed(1)} ${Math.max(0, first.y - 30).toFixed(1)} `;
+    d += `L ${first.x.toFixed(1)} ${first.y.toFixed(1)} `;
 
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i];
       const b = pts[i + 1];
       const dy = b.y - a.y;
-      const dx = b.x - a.x;
-      const swing = isMobile ? 20 : Math.min(82, Math.max(38, Math.abs(dx) * 0.45 + 34));
-      // Turn inward away from the right edge whenever approaching maxX
-      let dir = i % 2 === 0 ? 1 : -1;
-      if (a.x > maxX - 110 || b.x > maxX - 110) dir = -1;
+      const dir = i % 2 === 0 ? 1 : -1;
 
-      const midX = clampX((a.x + b.x) * 0.5 + dir * swing * 0.45, minX, maxX);
+      const midX = (a.x + b.x) * 0.5 + dir * swing * 0.65;
       const midY = (a.y + b.y) * 0.5;
-      const loopR = isMobile ? 14 : 24;
 
-      const cp1x = clampX(a.x + dir * swing, minX, maxX);
-      const cp1y = a.y + dy * 0.25;
-      const cp2x = clampX(midX - dir * loopR, minX, maxX);
-      const cp2y = midY - loopR * 0.85;
+      const cp1x = a.x + dir * swing;
+      const cp1y = a.y + dy * 0.28;
+      const cp2x = midX - dir * loopR;
+      const cp2y = midY - loopR * 0.8;
 
-      const cp3x = clampX(midX + dir * loopR * 1.1, minX, maxX);
-      const cp3y = midY + loopR * 0.9;
-      const cp4x = clampX(b.x - dir * swing * 0.48, minX, maxX);
-      const cp4y = b.y - dy * 0.24;
+      const cp3x = midX + dir * loopR;
+      const cp3y = midY + loopR * 0.8;
+      const cp4x = b.x - dir * swing * 0.55;
+      const cp4y = b.y - dy * 0.28;
 
       d += `C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)} `;
       d += `C ${cp3x.toFixed(1)} ${cp3y.toFixed(1)}, ${cp4x.toFixed(1)} ${cp4y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)} `;
     }
 
-    // Turn cleanly inward and end just past the center right above "To Be Continued"
+    // End cleanly right above "To Be Continued" at the center point
     const last = pts[pts.length - 1];
-    const targetX = clampX(isMobile ? Math.max(24, first.x) : w * 0.54, minX, maxX);
+    const targetX = isMobile ? last.x : w * 0.5;
     const endY = endLabel
-      ? endLabel.getBoundingClientRect().top - sRect.top - 28
-      : last.y + 72;
-    const c1x = clampX(last.x - (isMobile ? 10 : 32), minX, maxX);
-    const c1y = last.y + (endY - last.y) * 0.45;
-    const c2x = clampX(targetX + (isMobile ? 14 : 26), minX, maxX);
-    const c2y = endY - 26;
-    d += `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${targetX.toFixed(1)} ${endY.toFixed(1)}`;
+      ? endLabel.getBoundingClientRect().top - sRect.top - 26
+      : last.y + 68;
+    d += `C ${(last.x + (isMobile ? 10 : 18)).toFixed(1)} ${(last.y + (endY - last.y) * 0.45).toFixed(1)}, ${(targetX - (isMobile ? 8 : 14)).toFixed(1)} ${(endY - 22).toFixed(1)}, ${targetX.toFixed(1)} ${endY.toFixed(1)}`;
 
     guidePath.setAttribute("d", d);
     ropeLayers.forEach((layer) => layer.setAttribute("d", d));
@@ -363,14 +384,6 @@ const total = site.journey.length;
       }
     });
 
-    // Use a mask-free clip approach for groove & shine so their repeating braid pattern stays crisp
-    const ensureClip = () => {
-      if (!ropeRim || !ropeBody) return;
-      ropeRim.style.strokeDasharray = `${pathLength}`;
-      ropeBody.style.strokeDasharray = `${pathLength}`;
-    };
-    ensureClip();
-
     dotProgressStops = pts.map((p) => Math.max(0, Math.min(1, p.y / Math.max(1, h))));
   };
 
@@ -380,7 +393,7 @@ const total = site.journey.length;
     const vh = window.innerHeight;
     const sRect = section.getBoundingClientRect();
 
-    if (sRect.top < vh * 0.85) {
+    if (sRect.top < vh * 0.88) {
       heads.forEach((h) => h.classList.add("is-clear"));
     }
 
@@ -392,7 +405,7 @@ const total = site.journey.length;
     }
 
     const stRect = stage.getBoundingClientRect();
-    const triggerY = vh * 0.66;
+    const triggerY = vh * 0.68;
     const progress = Math.max(0, Math.min(1, (triggerY - stRect.top) / Math.max(1, stRect.height)));
     const drawLen = pathLength * progress;
     const remain = Math.max(0, pathLength - drawLen);
@@ -400,20 +413,18 @@ const total = site.journey.length;
     if (ropeRim) ropeRim.style.strokeDashoffset = `${remain}`;
     ropeBody.style.strokeDashoffset = `${remain}`;
 
-    // Keep braid texture grooves/shine smoothly visible up to the drawn length using dashoffset on an SVG mask or opacity fallback
     if (ropeGroove && ropeShine) {
       const pct = Math.min(100, progress * 100);
       ropeGroove.style.clipPath = `inset(0 0 ${Math.max(0, 100 - pct - 2).toFixed(1)}% 0)`;
       ropeShine.style.clipPath = `inset(0 0 ${Math.max(0, 100 - pct - 2).toFixed(1)}% 0)`;
     }
 
-    // Position & rotate the tied rope knot + frayed tassel along the exact tangent
     if (pathLength > 0 && progress > 0.006) {
       const pt = ropeBody.getPointAtLength(Math.min(pathLength, drawLen));
       const ahead = ropeBody.getPointAtLength(Math.min(pathLength, drawLen + 2));
       const behind = ropeBody.getPointAtLength(Math.max(0, drawLen - 2));
       const angleDeg = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI - 90;
-      const sway = Math.sin(progress * Math.PI * 8) * 5;
+      const sway = Math.sin(progress * Math.PI * 8) * 4;
 
       knotTip.setAttribute(
         "transform",
@@ -426,12 +437,12 @@ const total = site.journey.length;
 
     items.forEach((item, idx) => {
       const stop = dotProgressStops[idx] ?? idx / Math.max(1, items.length - 1);
-      if (progress + 0.04 >= stop) item.classList.add("is-clear");
+      if (progress + 0.05 >= stop) item.classList.add("is-clear");
       else item.classList.remove("is-clear");
     });
 
     if (endLabel) {
-      if (progress >= 0.9) endLabel.classList.add("is-clear");
+      if (progress >= 0.88) endLabel.classList.add("is-clear");
       else endLabel.classList.remove("is-clear");
     }
 
