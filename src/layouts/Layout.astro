@@ -4,6 +4,7 @@ import "@/styles/fonts.css";
 import { site } from "@/data/site";
 import EmberField from "@/React/EmberField";
 import PullRopeTop from "@/React/PullRopeTop";
+import HangingLampToggle from "@/React/HangingLampToggle";
 
 interface Props {
   title?: string;
@@ -114,6 +115,7 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
     <div class="cinematic-atmos pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
     <EmberField client:load />
     <PullRopeTop client:load />
+    <HangingLampToggle client:load />
 
     <div class="relative z-10 w-full max-w-[1400px] 2xl:max-w-[1560px] mx-auto">
       <slot />
