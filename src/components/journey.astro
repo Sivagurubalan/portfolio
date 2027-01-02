@@ -129,6 +129,19 @@ const total = site.journey.length;
           })
         }
       </ol>
+
+      <!-- End of rope label right past the center point -->
+      <div
+        id="journey-end-label"
+        class="journey-end-label relative z-10 mt-10 md:mt-14 flex md:justify-center"
+      >
+        <div class="pl-9 md:pl-14 inline-flex items-center gap-3">
+          <span class="size-2 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.7)]" aria-hidden="true"></span>
+          <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.32em] text-white/90">
+            To Be Continued
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -175,6 +188,22 @@ const total = site.journey.length;
     transform: scale(1.18);
   }
 
+  .journey-end-label {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .journey-end-label.is-clear {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .journey-head,
     .journey-item {
@@ -196,6 +225,7 @@ const total = site.journey.length;
   const guidePath = document.getElementById("journey-rope-guide") as SVGPathElement | null;
   const activePath = document.getElementById("journey-rope-active") as SVGPathElement | null;
   const kiteGroup = document.getElementById("journey-kite-group");
+  const endLabel = document.getElementById("journey-end-label");
   const heads = document.querySelectorAll<HTMLElement>(".journey-head");
   const items = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-item]"));
   const dots = Array.from(document.querySelectorAll<HTMLElement>("[data-journey-dot]"));
@@ -252,11 +282,17 @@ const total = site.journey.length;
       d += `C ${cp3x.toFixed(1)} ${cp3y.toFixed(1)}, ${cp4x.toFixed(1)} ${cp4y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)} `;
     }
 
-    // Trailing diagonal exit tail ending on the right edge
+    // Sweep the rope cleanly down to stop just past the horizontal center point
     const last = pts[pts.length - 1];
-    const tailX = Math.min(w - 8, last.x + (isMobile ? 28 : 42));
-    const tailY = last.y + 38;
-    d += `Q ${(last.x + 14).toFixed(1)} ${(last.y + 24).toFixed(1)}, ${tailX.toFixed(1)} ${tailY.toFixed(1)}`;
+    const targetX = isMobile ? Math.max(24, first.x) : w * 0.54;
+    const endY = endLabel
+      ? endLabel.getBoundingClientRect().top - sRect.top - 10
+      : last.y + 68;
+    const c1x = isMobile ? last.x + 28 : last.x + 24;
+    const c1y = last.y + (endY - last.y) * 0.45;
+    const c2x = isMobile ? targetX + 18 : targetX + 64;
+    const c2y = endY - 22;
+    d += `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${targetX.toFixed(1)} ${endY.toFixed(1)}`;
 
     guidePath.setAttribute("d", d);
     activePath.setAttribute("d", d);
@@ -321,6 +357,11 @@ const total = site.journey.length;
         item.classList.remove("is-clear");
       }
     });
+
+    if (endLabel) {
+      if (progress >= 0.92) endLabel.classList.add("is-clear");
+      else endLabel.classList.remove("is-clear");
+    }
 
     raf = 0;
   };
