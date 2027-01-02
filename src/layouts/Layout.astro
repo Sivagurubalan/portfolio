@@ -3,6 +3,7 @@ import interLatinUrl from "@fontsource-variable/inter/files/inter-latin-wght-nor
 import "@/styles/fonts.css";
 import { site } from "@/data/site";
 import EmberField from "@/React/EmberField";
+import PullRopeTop from "@/React/PullRopeTop";
 
 interface Props {
   title?: string;
@@ -112,6 +113,7 @@ const ogImage = `${siteUrl}${baseUrl}/og.png`;
     <!-- Pure Black Canvas + Subtle Silver Ambient Particles -->
     <div class="cinematic-atmos pointer-events-none fixed inset-0 -z-20" aria-hidden="true"></div>
     <EmberField client:load />
+    <PullRopeTop client:load />
 
     <div class="relative z-10 w-full max-w-[1400px] 2xl:max-w-[1560px] mx-auto">
       <slot />
